@@ -217,6 +217,11 @@
   .demo-cast img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 400ms ease; }
   .demo-cast img.is-now { opacity: 1; }
   html.no-js .demo-cast img { position: static; height: auto; opacity: 1; }
+  /* The screenshot's beat: the terminal under it leaves the page, not only the eye */
+  .demo-cast:has(img.is-now) .demo-player { visibility: hidden; }
+  /* The reading version and print: ink on the page, no terminal glass */
+  html.no-js .demo-cast { background: none; box-shadow: none; border-color: currentColor; }
+  html.no-js .demo-cast .demo-still { color: var(--ink-strong); }
   html.no-js .demo-player { display: none; }
   html.no-js .demo-cast .demo-still { display: block; }
   html.phone .demo-cast { display: none; }
@@ -299,6 +304,8 @@
 .demo-player .ap-wrapper { background: transparent; }
 .demo-player .ap-player { border-radius: 0; }
 .demo-player .ap-overlay-start { display: none; }
+/* Dim terminal text (the prompt sign, waits, the agents' steps) stays readable on the Dusk ground */
+.demo-player pre.ap-term-text .ap-faint { opacity: 1; color: #a9a2c4; }
 .ap-player.asciinema-player-theme-dusk {
   --term-color-foreground: #ece8f4;
   --term-color-background: #221a36;
