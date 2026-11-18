@@ -1,4 +1,4 @@
-# Launch the AI Native Factory
+# AI×PDLC: Spec-Driven Development at Enterprise Scale
 
 How to roll out an AI-for-PDLC transformation programme: three phases as rocket stages, four pillars, the cockpit for measure, the contract dial for delegation, the classroom and mission control. It runs on the augmented PDLC keynote's engine and sets (`../augmented-pdlc`).
 

@@ -234,26 +234,6 @@ export const EN = {
       "Capabilities",
       "what people do on the Spec"
     ],
-    "cart:tools": [
-      "Tooling",
-      "an AI coding assistant, in the IDE and the code forge"
-    ],
-    "cart:label": [
-      "Description",
-      "turn a Design Spec into working code"
-    ],
-    "cart:plug": [
-      "Platform",
-      "the AI gateway for models · the Context Nexus for context"
-    ],
-    "cart:clamp": [
-      "Guardrails",
-      "human review, a merge request and the full CI"
-    ],
-    "cart:dial": [
-      "Autonomy scoring",
-      "the criteria the contract reads"
-    ],
     "bay:manual": [
       "Picked by hand",
       "in the in-house chat assistant or another tool"
@@ -535,26 +515,6 @@ export const FR = {
     capabilities: [
       "Capabilities",
       "ce que les gens font sur la Spec"
-    ],
-    "cart:tools": [
-      "Outillage",
-      "un assistant de code IA, dans l'IDE et la forge"
-    ],
-    "cart:label": [
-      "Description",
-      "transformer une Design Spec en code qui marche"
-    ],
-    "cart:plug": [
-      "Plateforme",
-      "l'AI Gateway pour les modèles · le Context Nexus pour le contexte"
-    ],
-    "cart:clamp": [
-      "Garde-fous",
-      "relecture humaine, merge request et CI complète"
-    ],
-    "cart:dial": [
-      "Score d'autonomie",
-      "les critères que lit le contrat"
     ],
     "bay:manual": [
       "Choisi à la main",
