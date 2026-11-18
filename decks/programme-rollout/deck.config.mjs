@@ -12,7 +12,7 @@ export default {
   ],
   // A translation may also cite its sources in its own language
   parityIgnore: ["data-crumb", "data-source"],
-  // HUD modules, all shown unless turned off here or in a page's "hud" block (the seven AI capabilities have their own stop, 15)
+  // HUD modules, all shown unless turned off here or in a page's "hud" block (the seven AI capabilities have their own stop, 17)
   hud: { crumb: true, progress: true, questions: false, source: true, version: true, theme: true, fullscreen: true },
   // Sets: portals fly the camera from one set into another through a shot on each side;
   // pairs put two rooms back to back on a turntable pivoting at world z = pivot

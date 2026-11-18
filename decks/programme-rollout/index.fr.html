@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../../framework/css/components.css">
   <link rel="stylesheet" href="../augmented-pdlc/css/deck.css">
   <link rel="stylesheet" href="../../framework/css/hud.css">
+  <link rel="stylesheet" href="../../node_modules/asciinema-player/dist/bundle/asciinema-player.css">
   <link rel="stylesheet" href="css/deck.css">
   <link rel="stylesheet" href="../../framework/css/dark.css">
   <link rel="stylesheet" href="../../framework/css/fallback.css">
@@ -195,7 +196,68 @@
     </div>
   </section>
 
-  <!-- 10 · The contract -->
+  <!-- 10 · Demo: the gate -->
+  <section id="demo-gate" class="stop" data-source="Démo Zenika, novembre 2026" data-set="rocket" data-parts="wheel,cartridges" data-section="pdlc" data-shot="top-right" data-labels="phases"
+           data-focus="gates,idea" data-context="wheel,capabilities" data-crumb="Démo&#8239;: la gate" data-anchor="screen" data-side="left">
+    <div class="beat"></div>
+    <div class="beat" data-crumb="Le déroulé"></div>
+    <div class="card card-wide card-compact-title">
+      <p class="card-num">Démo</p>
+      <h2>Sept experts préparent la <em>gate</em></h2>
+      <dl class="tiles tiles-3 tiles-plain">
+        <div><dt>Le changement</dt><dd>Une prévision fiable&#8239;: chaque région testée sur ses 14 derniers jours.</dd></div>
+        <div><dt>Sept regards</dt><dd>Architecture, data, produit, UX, sécurité, exploitation et QA, en parallèle.</dd></div>
+        <div><dt>L'ordre du jour</dt><dd>Points bloquants, arbitrages, hypothèses&#8239;: des questions. Les personnes décident.</dd></div>
+      </dl>
+      <figure class="demo-cast" data-cast="gate" data-beat="1"><pre class="demo-still">38 points de 7 experts → 25 à trancher
+
+Blockers
+• Non-régression liée aux API live&#8239;: qui fige les
+  réponses réseau, ou quelle tolérance vaut «
+  identique&#8239;»&#8239;?
+• Fixture sans cas d'échec&#8239;: ajoute-t-on un fixture
+  dédié, ou des injections manuelles en console&#8239;?
+• «&#8239;Non fiable&#8239;» ou «&#8239;non vérifié&#8239;»&#8239;: K les inclut-il
+ &#8239;? Quel libellé fait foi&#8239;? Faut-il un rendu distinct
+ &#8239;?
+• Plage de la bande visible seulement au survol&#8239;: où
+  l'expose-t-on pour le clavier et les lecteurs
+  d'écran&#8239;?
+
+Trade-offs
+• Seuil de fiabilité&#8239;: 30 % générique, fondé sur le
+  coût, par famille de régions, ou à trois niveaux&#8239;?
+• Régions non backtestées&#8239;: exclues de la bande, ou
+  MAPE par défaut&#8239;?
+• Promesse de la bande&#8239;: la renommer, ou passer à un
+  quantile avec une couverture annoncée&#8239;?
+• MAPE dans la bande&#8239;: brute, plafonnée à 100 %, ou
+  WAPE&#8239;?
+• Erreur du backtest&#8239;: isoler chaque région, ou
+  laisser bloquer tout l'écran&#8239;?
+• Historique minimum du fit&#8239;: 8, 21 ou 28 lignes&#8239;?
+• «&#8239;Backtest MAPE&#8239;»&#8239;: infobulle, ou libellé en clair&#8239;?
+• Sens de l'erreur&#8239;: MAPE seule, MAPE + biais, ou WAPE
+ &#8239;?
+• Arrondi à 30 %&#8239;: classer sur la valeur arrondie, ou
+  sur la valeur brute avec epsilon&#8239;?
+• Fichier déposé pendant un traitement&#8239;: bloquer,
+  annuler, ou hors périmètre&#8239;?
+• Scripts CDN&#8239;: SRI, bibliothèques embarquées, ou
+  ticket séparé&#8239;?
+
+10 hypothèses à vérifier, dont les jours sans vente
+absents des données et une fenêtre de backtest vieille
+de six mois sur le fixture.
+
+L'ordre du jour est dans
+openspec/changes/forecast-reliability/gate-review.md.
+La réunion tranche, puis /opsx:apply peut démarrer.</pre></figure>
+      <p class="bar-note">Un vrai passage d'agent sur une application d'exemple, condensé.</p>
+    </div>
+  </section>
+
+  <!-- 11 · The contract -->
   <section id="contract" class="stop" data-set="contract" data-parts="none" data-section="pdlc" data-shot="contract"
            data-crumb="Le contrat" data-anchor="screen" data-side="left">
     <div class="beat" data-labels="zones"></div>
@@ -218,7 +280,62 @@
     </div>
   </section>
 
-  <!-- 11 · Workshop -->
+  <!-- 12 · Demo: the build -->
+  <section id="demo-build" class="stop" data-source="Démo Zenika, novembre 2026" data-set="contract" data-parts="none" data-section="pdlc" data-shot="contract" data-labels="zone:executed"
+           data-rings="score,rule,ceiling" data-score="86" data-rule="79" data-ceiling="65" data-focus="zone:executed,needle" data-context="autonomy" data-energize="zone:executed" data-crumb="Démo&#8239;: la réalisation" data-anchor="screen" data-side="left">
+    <div class="beat"></div>
+    <div class="beat" data-crumb="Le déroulé"></div>
+    <div class="beat" data-crumb="L'application"></div>
+    <div class="card card-wide card-compact-title">
+      <p class="card-num">Démo</p>
+      <h2>Des <em>agents</em> dédiés la construisent</h2>
+      <dl class="tiles tiles-3 tiles-plain">
+        <div><dt>La branche</dt><dd>Avec sa spec et les décisions de la gate.</dd></div>
+        <div><dt>Des agents dédiés</dt><dd>Modèle, graphique, tableau&#8239;; un agent QA vérifie.</dd></div>
+        <div><dt>La passation</dt><dd>Il dit ce qu'il n'a pas vérifié. Un humain relit.</dd></div>
+      </dl>
+      <figure class="demo-cast" data-cast="build" data-beat="1"><pre class="demo-still">Fiabilité des prévisions construite par l'agent modèle
+(backtest WAPE, bande), l'agent graphique, l'agent
+tableau et le QA. Un seul commit sur
+feat/forecast-reliability, sans push.
+
+Vérifié (Node sur le vrai script, avec un navigateur
+simulé)
+• Les 41 tests unitaires passent&#8239;: holdout de 14
+  jours, WAPE avec jours sans vente à 0, minimum de 21
+  jours, seuil de 30 % sur la valeur brute, trois
+  causes, bande 130/170.
+• La prévision est identique dans un même run avec le
+  backtest, sans lui et avec un backtest qui lève une
+  exception. Le QA a dû corriger deux assertions de
+  .verify/pipeline.js pour le démontrer.
+• Par lecture du code&#8239;: libellé «&#8239;Not reliable&#8239;»
+  unique avec la cause en tooltip, régions signalées
+  grisées avec leur prévision, bande limitée aux
+  régions vérifiées, «&#8239;typical error range&#8239;» partout.
+
+Non vérifié
+• Rendu Chart.js (remplissage de la bande, tooltip,
+  pas de doublon au second dépôt), contraste des
+  lignes grisées, fixture sample-sales.xlsx et APIs
+  réelles&#8239;: pas de navigateur. Les tâches 2.5, 3.x,
+  4.2, 4.3 et 5.1 restent donc non cochées.
+• openspec validate --strict (5.2)&#8239;: non exécuté.
+
+Écarts restants
+• Les tooltips disent «&#8239;past weeks&#8239;» alors que la
+  fenêtre est de 14 jours.
+• La légende dit «&#8239;no region could be verified&#8239;» quand
+  le backtest a levé une exception.
+• Les specs et tasks.md parlent encore de MAPE.
+• Un commentaire périmé reste dans forecast.html.
+
+Une revue humaine reste nécessaire avant livraison.</pre><img src="assets/demo-app.jpg" alt="L'application de prévision après la construction&#8239;: le total sur 7 jours et le tableau régional, avec l'erreur de backtest de chaque région et son indicateur de fiabilité&#8239;; 2 régions sur 64 sont fiables." data-beat="2"></figure>
+      <p class="bar-note">Un vrai passage d'agent sur une application d'exemple, condensé.</p>
+    </div>
+  </section>
+
+  <!-- 13 · Workshop -->
   <section id="workshop" class="stop" data-set="rocket" data-parts="wheel,cartridges" data-section="pdlc" data-shot="top-right" data-labels="phases"
            data-crumb="Atelier" data-anchor="screen" data-side="left">
     <div class="card card-wide card-compact-title">
@@ -233,7 +350,7 @@
     </div>
   </section>
 
-  <!-- 12 · The platform -->
+  <!-- 14 · The platform -->
   <section id="platform" class="stop" data-set="rocket" data-parts="wheel,nexus,bands" data-explode="1" data-section="platform" data-shot="side" data-labels="bands"
            data-crumb="Comment soutenir la transformation&#8239;?" data-anchor="band:contextualise" data-side="right">
     <div class="beat"></div>
@@ -255,7 +372,7 @@
     </div>
   </section>
 
-  <!-- 13 · Model selection -->
+  <!-- 15 · Model selection -->
   <section id="models" class="stop" data-set="rocket" data-parts="wheel,nexus,bands,bay" data-explode="1" data-section="platform" data-shot="model-bay"
            data-crumb="Le bon modèle au bon moment" data-anchor="screen" data-side="left">
     <div class="beat" data-select="0" data-focus="bay,layer:L3" data-context="bands,nexus" data-labels="bay:manual,notes" data-crumb="Premières itérations"></div>
@@ -274,7 +391,7 @@
     </div>
   </section>
 
-  <!-- 14 · Training -->
+  <!-- 16 · Training -->
   <section id="training" class="stop" data-set="classroom" data-parts="none" data-section="people" data-shot="classroom" data-labels="tiers"
            data-crumb="Focus sur la formation" data-anchor="screen" data-side="left">
     <div class="beat"></div>
@@ -294,7 +411,7 @@
     </div>
   </section>
 
-  <!-- 15 · What makes AI pay off (DORA 2025) -->
+  <!-- 17 · What makes AI pay off (DORA 2025) -->
   <section id="feedback" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission" data-focus="screen:list" data-context="mission"
            data-crumb="Ce qui fait la valeur de l'IA" data-source="DORA 2025" data-anchor="screen" data-side="center">
     <div class="card card-full card-compact-title">
@@ -314,7 +431,7 @@
     </div>
   </section>
 
-  <!-- 16 · Over to you #2, in mission control -->
+  <!-- 18 · Over to you #2, in mission control -->
   <section id="ask-2" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission-console"
            data-crumb="À vous" data-anchor="screen" data-side="left">
     <div class="card card-wide">
@@ -326,7 +443,7 @@
     </div>
   </section>
 
-  <!-- 17 · Engagement -->
+  <!-- 19 · Engagement -->
   <section id="engagement" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission-wall" data-focus="screen:site" data-context="mission"
            data-crumb="Focus sur l'engagement" data-anchor="screen" data-side="left">
     <div class="beat" data-crumb="Embarquement"></div>
@@ -343,7 +460,7 @@
     </div>
   </section>
 
-  <!-- 18 · Next steps -->
+  <!-- 20 · Next steps -->
   <section id="next" class="stop" data-set="rocket" data-parts="rocket,moon" data-section="next" data-shot="rocket-flight"
            data-crumb="Prochaines étapes" data-source="Durées&#8239;: estimation Zenika" data-anchor="screen" data-side="left">
     <div class="beat" data-crumb="Mois 1"></div>
@@ -364,7 +481,7 @@
     </div>
   </section>
 
-  <!-- 19 · Closing -->
+  <!-- 21 · Closing -->
   <section id="thanks" class="stop" data-set="rocket" data-parts="rocket,moon" data-section="next" data-shot="rocket-moon" data-idle
            data-hud="bare" data-anchor="screen" data-side="left">
     <div class="card card-hero card-closing">

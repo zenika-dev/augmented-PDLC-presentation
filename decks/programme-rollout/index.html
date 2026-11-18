@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../../framework/css/components.css">
   <link rel="stylesheet" href="../augmented-pdlc/css/deck.css">
   <link rel="stylesheet" href="../../framework/css/hud.css">
+  <link rel="stylesheet" href="../../node_modules/asciinema-player/dist/bundle/asciinema-player.css">
   <link rel="stylesheet" href="css/deck.css">
   <link rel="stylesheet" href="../../framework/css/dark.css">
   <link rel="stylesheet" href="../../framework/css/fallback.css">
@@ -211,7 +212,67 @@
     </div>
   </section>
 
-  <!-- 10 · The contract -->
+  <!-- 10 · Demo: the gate -->
+  <section id="demo-gate" class="stop" data-source="Zenika demo run, November 2026" data-set="rocket" data-parts="wheel,cartridges" data-section="pdlc" data-shot="top-right" data-labels="phases"
+           data-focus="gates,idea" data-context="wheel,capabilities" data-crumb="Demo: the gate" data-anchor="screen" data-side="left">
+    <div class="beat"></div>
+    <div class="beat" data-crumb="The run"></div>
+    <div class="card card-wide card-compact-title">
+      <p class="card-num">Demo</p>
+      <h2>Seven Experts Prepare the <em>Gate</em></h2>
+      <dl class="tiles tiles-3 tiles-plain">
+        <div><dt>The change</dt><dd>A forecast you can trust: each region's model tested on its last 14 days.</dd></div>
+        <div><dt>Seven lenses</dt><dd>Architecture, data science, product, UX, security, operations and QA review it in parallel.</dd></div>
+        <div><dt>The agenda</dt><dd>Blockers, trade-offs and assumptions: questions only. People decide at the gate.</dd></div>
+      </dl>
+      <figure class="demo-cast" data-cast="gate" data-beat="1"><pre class="demo-still">41 points from 7 experts → 28 to settle
+
+Blockers
+• Days without sales are never scored: count them as 0
+  units (and switch to WAPE), or as missing data?
+• One state has three labels: which exact wording for
+  each cause, including a singular matrix?
+• Flagged regions come with no action: use with a
+  margin, use a fallback, or grey them out?
+• Unverified regions make the band look tighter:
+  caption only, a penalty width, or hide the band?
+• The "forecast unchanged" check uses live AQI data:
+  replay recorded responses, set a tolerance, or
+  compare within one run?
+
+Trade-offs
+• What the band promises: plain "typical error"
+  wording, a percentile with stated coverage, or keep
+  "confidence"
+• Minimum fit-set size: more than 7 rows, 21–35 rows,
+  full weeks, or a "low confidence" mark
+• What "reliable" means: MAPE ≤ 30% only, add bias,
+  beat a naive forecast, or a borderline zone
+• The "Reliable" label overstates a best-case
+  backtest: keep it, rename it, or a stricter
+  threshold
+• Threshold on raw or rounded MAPE
+• "K of N reliable": count regions, share of sales
+  volume, or include regions dropped by geocoding/AQI
+• If the backtest crashes: show the forecast without
+  the band, or stop the run
+• Helper tests: copy-paste into Node, an exposed
+  global, or a separate script block
+• The fixture cannot trigger the not-reliable paths:
+  extend it, add a second fixture, Node only, or
+  DevTools
+• Chart.js from a CDN without integrity check: accept,
+  add SRI, or self-host
+
+13 assumptions to verify, listed in
+openspec/changes/forecast-reliability/gate-review.md
+
+The meeting decides, then /opsx:apply can start.</pre></figure>
+      <p class="bar-note">A real agent run on a sample forecasting app, condensed.</p>
+    </div>
+  </section>
+
+  <!-- 11 · The contract -->
   <section id="contract" class="stop" data-set="contract" data-parts="none" data-section="pdlc" data-shot="contract"
            data-crumb="The contract" data-anchor="screen" data-side="left">
     <div class="beat" data-labels="zones"></div>
@@ -234,7 +295,57 @@
     </div>
   </section>
 
-  <!-- 11 · Workshop -->
+  <!-- 12 · Demo: the build -->
+  <section id="demo-build" class="stop" data-source="Zenika demo run, November 2026" data-set="contract" data-parts="none" data-section="pdlc" data-shot="contract" data-labels="zone:executed"
+           data-rings="score,rule,ceiling" data-score="86" data-rule="79" data-ceiling="65" data-focus="zone:executed,needle" data-context="autonomy" data-energize="zone:executed" data-crumb="Demo: the build" data-anchor="screen" data-side="left">
+    <div class="beat"></div>
+    <div class="beat" data-crumb="The run"></div>
+    <div class="beat" data-crumb="The app"></div>
+    <div class="card card-wide card-compact-title">
+      <p class="card-num">Demo</p>
+      <h2>Dedicated <em>Agents</em> Build It</h2>
+      <dl class="tiles tiles-3 tiles-plain">
+        <div><dt>The feature branch</dt><dd>Pulled with its spec and the gate's decisions.</dd></div>
+        <div><dt>Dedicated agents</dt><dd>Model, chart, table; then a QA agent checks.</dd></div>
+        <div><dt>The handover</dt><dd>What it could not verify, said plainly. A human reviews.</dd></div>
+      </dl>
+      <figure class="demo-cast" data-cast="build" data-beat="1"><pre class="demo-still">Built and committed on feat/forecast-reliability (not
+pushed): the model agent did the backtest and WAPE
+logic, two UI agents did the chart band and the
+flagged table, and QA checked it separately.
+
+Verified
+• Tasks 2.1–2.4 and 4.1: constants, holdout split,
+  WAPE, backtestCluster and computeBand, run in Node
+  on the real function bodies. These cover the 21-day
+  minimum, the zero-sales days and the reliable-only
+  band.
+• Task 5.2: openspec validate forecast-reliability
+  --strict passes.
+
+Not verified
+• Tasks 1.1, 2.5, 3.1, 3.2, 4.2, 4.3 and 5.1 are
+  unticked: they were read in the code but never run,
+  because there is no browser here and the fixture
+  needs the network. This includes the claim that the
+  forecast is unchanged, the band and tooltip, and the
+  greyed rows.
+• Edge cases: the "degenerate model" branch is
+  code-read only, and if computeBand throws, nothing
+  is written to the progress log (minor).
+• tasks.md and the spec deltas still say MAPE and
+  "confidence", which contradicts decisions.md. They
+  need reconciling before archive.
+• Judgement call: I read "verified regions" as
+  reliable ones only, so the band leaves out flagged
+  regions.
+
+A human reviews before it ships.</pre><img src="assets/demo-app.jpg" alt="The forecasting app after the build: the 7-day total and the regional table, with each region's backtest error and its reliability flag; 2 of 64 regions are reliable." data-beat="2"></figure>
+      <p class="bar-note">A real agent run on a sample forecasting app, condensed.</p>
+    </div>
+  </section>
+
+  <!-- 13 · Workshop -->
   <section id="workshop" class="stop" data-set="rocket" data-parts="wheel,cartridges" data-section="pdlc" data-shot="top-right" data-labels="phases"
            data-crumb="Workshop" data-anchor="screen" data-side="left">
     <div class="card card-wide card-compact-title">
@@ -249,7 +360,7 @@
     </div>
   </section>
 
-  <!-- 12 · The platform -->
+  <!-- 14 · The platform -->
   <section id="platform" class="stop" data-set="rocket" data-parts="wheel,nexus,bands" data-explode="1" data-section="platform" data-shot="side" data-labels="bands"
            data-crumb="How do we support the transformation?" data-anchor="band:contextualise" data-side="right">
     <div class="beat"></div>
@@ -271,7 +382,7 @@
     </div>
   </section>
 
-  <!-- 13 · Model selection -->
+  <!-- 15 · Model selection -->
   <section id="models" class="stop" data-set="rocket" data-parts="wheel,nexus,bands,bay" data-explode="1" data-section="platform" data-shot="model-bay"
            data-crumb="The best model at the right time" data-anchor="screen" data-side="left">
     <div class="beat" data-select="0" data-focus="bay,layer:L3" data-context="bands,nexus" data-labels="bay:manual,notes" data-crumb="First iterations"></div>
@@ -290,7 +401,7 @@
     </div>
   </section>
 
-  <!-- 14 · Training -->
+  <!-- 16 · Training -->
   <section id="training" class="stop" data-set="classroom" data-parts="none" data-section="people" data-shot="classroom" data-labels="tiers"
            data-crumb="Focus on training" data-anchor="screen" data-side="left">
     <div class="beat"></div>
@@ -310,7 +421,7 @@
     </div>
   </section>
 
-  <!-- 15 · What makes AI pay off (DORA 2025) -->
+  <!-- 17 · What makes AI pay off (DORA 2025) -->
   <section id="feedback" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission" data-focus="screen:list" data-context="mission"
            data-crumb="What makes AI pay off" data-source="DORA 2025" data-anchor="screen" data-side="center">
     <div class="card card-full card-compact-title">
@@ -330,7 +441,7 @@
     </div>
   </section>
 
-  <!-- 16 · Over to you #2, in mission control -->
+  <!-- 18 · Over to you #2, in mission control -->
   <section id="ask-2" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission-console"
            data-crumb="Over to you" data-anchor="screen" data-side="left">
     <div class="card card-wide">
@@ -342,7 +453,7 @@
     </div>
   </section>
 
-  <!-- 17 · Engagement -->
+  <!-- 19 · Engagement -->
   <section id="engagement" class="stop" data-set="mission" data-parts="none" data-section="people" data-shot="mission-wall" data-focus="screen:site" data-context="mission"
            data-crumb="Focus on engagement" data-anchor="screen" data-side="left">
     <div class="beat" data-crumb="Onboarding"></div>
@@ -359,7 +470,7 @@
     </div>
   </section>
 
-  <!-- 18 · Next steps -->
+  <!-- 20 · Next steps -->
   <section id="next" class="stop" data-set="rocket" data-parts="rocket,moon" data-section="next" data-shot="rocket-flight"
            data-crumb="Next steps" data-source="Durations: Zenika estimate" data-anchor="screen" data-side="left">
     <div class="beat" data-crumb="Month 1"></div>
@@ -380,7 +491,7 @@
     </div>
   </section>
 
-  <!-- 19 · Closing -->
+  <!-- 21 · Closing -->
   <section id="thanks" class="stop" data-set="rocket" data-parts="rocket,moon" data-section="next" data-shot="rocket-moon" data-idle
            data-hud="bare" data-anchor="screen" data-side="left">
     <div class="card card-hero card-closing">

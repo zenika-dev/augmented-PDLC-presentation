@@ -70,7 +70,12 @@ A Spec-Driven Development framework moves AI from generating code to working ins
 *Shot: top-right; set: rocket; parts: wheel,cartridges; in focus: gates,idea; names: phases,gate-names,gate-notes.*
 The Definitions of Ready and Done become explicit and live in the workflow, so the Specs between phases meet set quality criteria.
 
-**s10: A Level of Delegation**
+**s10: Seven Experts Prepare the Gate**
+*Shot: top-right; set: rocket; parts: wheel,cartridges; in focus: gates,idea; names: phases.*
+Demo · a real agent run on a sample forecasting app, condensed.
+*Beat 2: The run.*
+
+**s11: A Level of Delegation**
 *Shot: contract; set: contract; parts: none.*
 Criteria specific to each task decide how much of it the machine may take. Example: the code assistant capability, with illustrative scores.
 *Beat 2: The score; energy on ring:score.*
@@ -79,13 +84,19 @@ Criteria specific to each task decide how much of it the machine may take. Examp
 *Beat 5: Human in the loop; energy on zone:executed.*
 *Beat 6: Human on the loop; energy on zone:autonomous.*
 
-**s11: What Are the Capabilities of Each Product Team, and What Gain Can We Expect From AI?**
+**s12: Dedicated Agents Build It**
+*Shot: contract; set: contract; parts: none; in focus: zone:executed,needle.*
+Demo · a real agent run on a sample forecasting app, condensed.
+*Beat 2: The run.*
+*Beat 3: The app.*
+
+**s13: What Are the Capabilities of Each Product Team, and What Gain Can We Expect From AI?**
 *Shot: top-right; set: rocket; parts: wheel,cartridges; names: phases.*
 The answers feed the capability catalogue the pilot starts from.
 
 ## Act: Platform
 
-**s12: How Do We Support the Transformation?**
+**s14: How Do We Support the Transformation?**
 *Shot: side; set: rocket; parts: wheel,nexus,bands; names: bands.*
 How do we support the transformation?
 *Beat 2: Discover; energy on band:discover.*
@@ -94,7 +105,7 @@ How do we support the transformation?
 *Beat 5: Measure; energy on band:measure.*
 *Beat 6: Platform; energy on band:platform.*
 
-**s13: How Do We Choose the Best Model at the Right Time?**
+**s15: How Do We Choose the Best Model at the Right Time?**
 *Shot: model-bay; set: rocket; parts: wheel,nexus,bands,bay.*
 The best model at the right time
 *Beat 2: Following iterations; energy on selector,indicator.*
@@ -102,7 +113,7 @@ The best model at the right time
 
 ## Act: People
 
-**s14: A Complete Support Programme, in Several Formats**
+**s16: A Complete Support Programme, in Several Formats**
 *Shot: classroom; set: classroom; parts: none; names: tiers.*
 Focus on training
 *Beat 2: Self-paced learning.*
@@ -110,27 +121,27 @@ Focus on training
 *Beat 4: Deep-dive sessions.*
 *Beat 5: Specialisation by profile.*
 
-**s15: Seven Capabilities Decide the Value of AI**
+**s17: Seven Capabilities Decide the Value of AI**
 *Shot: mission; set: mission; parts: none; in focus: screen:list.*
 What makes AI pay off: the seven capabilities of the DORA 2025 AI Capabilities Model · source: DORA 2025
 
-**s16: Which Questions Are Still Open?**
+**s18: Which Questions Are Still Open?**
 *Shot: mission-console; set: mission; parts: none.*
 What do you want to ask about the technical building blocks?
 
-**s17: One Site Runs the Whole Programme**
+**s19: One Site Runs the Whole Programme**
 *Shot: mission-wall; set: mission; parts: none; in focus: screen:site.*
 Focus on engagement
 *Beat 2: Outputs and outcomes.*
 
 ## Act: Next steps
 
-**s18: Rolling Out the Programme**
+**s20: Rolling Out the Programme**
 *Shot: rocket-flight; set: rocket; parts: rocket,moon.*
 Next steps · source: Durations: Zenika estimate
 *Beat 2: Months 2 and 3.*
 *Beat 3: Next quarter.*
 
-**s19: Fly Your Teams to the AI Moon**
+**s21: Fly Your Teams to the AI Moon**
 *Shot: rocket-moon; set: rocket; parts: rocket,moon.*
 undefined

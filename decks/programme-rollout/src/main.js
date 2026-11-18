@@ -2,5 +2,7 @@
 import { boot } from "../../../framework/core/boot.js";
 import scene from "./scene.js";
 import config from "../deck.config.mjs";
+import { mountDemos } from "./demos.js";
 
 boot(scene, config);
+mountDemos();
