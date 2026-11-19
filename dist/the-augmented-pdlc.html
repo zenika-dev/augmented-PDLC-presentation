@@ -116,19 +116,22 @@
     --question-now: var(--dark);
     /* Highlight tiles (.tiles). With beats, the lit tile fills; the others step back to the dim colours, which
        keep text contrast (4.5:1 on the card): a dim tile is never faded with opacity */
-    --tile-bg: var(--light-grey);
-    --tile-border: transparent;
+    /* A tile at rest is an outline on the card, no grey fill (the look a dim tile has, at full-strength text) */
+    --tile-bg: transparent;
+    --tile-border: var(--rule-grey);
     --tile-fg: var(--dark);
     --tile-muted: var(--grey);
     --tile-badge-bg: var(--dark);
     --tile-badge-fg: var(--white);
-    --tile-on-bg: var(--dark);
-    --tile-on-border: var(--dark);
-    --tile-on-fg: var(--white);
-    --tile-on-muted: rgb(255 255 255 / 0.8);
+    /* The lit tile stays light, a red tint inside a red outline: a dark fill washes out on a projector in a
+       bright room */
+    --tile-on-bg: #fdecee;
+    --tile-on-border: var(--red);
+    --tile-on-fg: var(--dark);
+    --tile-on-muted: #4a4648;
     --tile-on-badge-bg: var(--energy-text); /* white digits: 5.6:1 (on --red only 3.9:1) */
     --tile-on-badge-fg: var(--white);
-    --tile-on-emph: var(--accent-on-dark); /* the red words inside the lit (dark) tile */
+    --tile-on-emph: var(--red-text); /* the red words inside the lit tile */
     --tile-dim-bg: transparent;
     --tile-dim-border: var(--rule-grey);
     --tile-dim-fg: var(--ink-muted);
@@ -1436,8 +1439,8 @@
 
   /* Tiles */
   body[data-theme="dark"] {
-    --tile-bg: rgb(255 255 255 / 0.07);
-    --tile-border: rgb(255 255 255 / 0.12);
+    --tile-bg: transparent;
+    --tile-border: rgb(255 255 255 / 0.14);
     --tile-fg: var(--dark-ink);
     --tile-muted: var(--dark-muted);
     --tile-badge-bg: rgb(255 255 255 / 0.85);

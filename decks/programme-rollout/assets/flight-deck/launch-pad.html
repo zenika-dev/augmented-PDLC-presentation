@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Flight Deck · Launch pad</title><link rel="stylesheet" href="app.css"></head>
+<head><meta charset="utf-8"><title>Flight Deck · Launch pad</title><link rel="stylesheet" href="app.css"><script>if (location.hash === "#light") document.documentElement.classList.add("light");</script></head>
 <body>
-<div class="scene fade-left" style="background-image:url(illu-moon.jpg)"></div>
+<div class="scene scene-moon fade-left"></div>
 <div class="wrap">
   <div class="top">
     <div style="display:flex; align-items:center; gap:18px">
@@ -29,13 +29,13 @@
     <div class="panel">
       <h3>Maturity by phase</h3>
       <svg viewBox="-24 -12 268 186" width="100%" style="margin-top:6px" aria-hidden="true">
-        <g fill="none" stroke="rgb(242 238 248 / .3)" stroke-width="1">
+        <g fill="none" style="stroke:rgb(var(--ink-rgb) / .3)" stroke-width="1">
           <polygon points="110,12 196,62 196,138 110,168 24,138 24,62" transform="translate(0,-6) scale(1,.92)"/>
           <polygon points="110,45 167,78 167,128 110,148 53,128 53,78" transform="translate(0,-6) scale(1,.92)"/>
           <line x1="110" y1="6" x2="110" y2="149"/><line x1="24" y1="51" x2="196" y2="121"/><line x1="196" y1="51" x2="24" y2="121"/>
         </g>
-        <polygon points="110,30 176,62 160,120 110,122 62,112 52,66" fill="rgb(238 34 56 / .28)" stroke="#ff6b7a" stroke-width="2"/>
-        <g fill="#f2eef8" font-size="10" font-family="Nunito" font-weight="700" text-anchor="middle">
+        <polygon points="110,30 176,62 160,120 110,122 62,112 52,66" fill="rgb(238 34 56 / .28)" style="stroke:var(--emph)" stroke-width="2"/>
+        <g style="fill:var(--ink)" font-size="10" font-family="Nunito" font-weight="700" text-anchor="middle">
           <text x="110" y="4">Discover</text><text x="208" y="56">Design</text><text x="208" y="128">Develop</text><text x="110" y="166">Deploy</text><text x="14" y="128">Deepen</text><text x="14" y="56">Drop</text>
         </g>
       </svg>
@@ -44,13 +44,13 @@
       <h3>Delegation level</h3>
       <svg viewBox="0 0 280 150" width="100%" style="margin-top:8px" aria-hidden="true">
         <g fill="none" stroke-width="16">
-          <path d="M30 130 A110 110 0 0 1 57 58" stroke="rgb(242 238 248 / .22)"/>
-          <path d="M60 54 A110 110 0 0 1 137 20" stroke="rgb(242 238 248 / .38)"/>
+          <path d="M30 130 A110 110 0 0 1 57 58" style="stroke:rgb(var(--ink-rgb) / .22)"/>
+          <path d="M60 54 A110 110 0 0 1 137 20" style="stroke:rgb(var(--ink-rgb) / .38)"/>
           <path d="M142 20 A110 110 0 0 1 228 63" stroke="#ee2238"/>
-          <path d="M231 67 A110 110 0 0 1 250 130" stroke="rgb(242 238 248 / .22)" stroke-dasharray="3 4"/>
+          <path d="M231 67 A110 110 0 0 1 250 130" style="stroke:rgb(var(--ink-rgb) / .22)" stroke-dasharray="3 4"/>
         </g>
-        <line x1="140" y1="130" x2="196" y2="42" stroke="#f2eef8" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="140" cy="130" r="9" fill="#f2eef8"/>
+        <line x1="140" y1="130" x2="196" y2="42" style="stroke:var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="140" cy="130" r="9" style="fill:var(--ink)"/>
       </svg>
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px"><span style="font-size:22px; font-weight:800">AI-executed</span><span class="mono">65 / 100</span></div>
       <p>Human in the loop: the agent works, a person validates.</p>

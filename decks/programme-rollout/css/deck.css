@@ -1,7 +1,8 @@
 /* The programme rollout's own stylesheet, on top of framework/css/ and the keynote's (../augmented-pdlc/css/deck.css):
    its cards (plain lists, pills, tags, quotes, the bar note, the rollout plan, the themes board, the
    app screenshot, the closing pillars), which read the role tokens
-   (framework/css/tokens.css), and its theme in @layer deck: the Dusk dark backdrop and its tints. */
+   (framework/css/tokens.css), and its theme in @layer deck: the Dusk dark backdrop and its tints. Light blocks in
+   the light theme, never a dark fill: a projector in a bright room washes it out */
 
 @layer components {
   /* The title stop: a large name over the rocket */
@@ -62,8 +63,9 @@
     font-size: max(calc(13 * var(--fl)), calc(20 * var(--u)));
     font-weight: 800;
     text-align: center;
-    background: var(--dark);
-    color: var(--white);
+    border: 1px solid rgb(238 34 56 / 0.35);
+    background: #fdecee;
+    color: var(--dark);
   }
   .card-foot { margin: calc(10 * var(--u)) 0 0; font-size: max(calc(11 * var(--fl)), calc(16 * var(--u))); font-weight: 600; color: var(--ink-muted); }
 
@@ -84,8 +86,6 @@
   /* Next steps: four streams over three periods */
   .card-plan { width: calc(1120 * var(--u)); }
   .plan {
-    /* Darker than the muted ink: the columns not yet lit read over the rocket behind the glass */
-    --plan-muted: color-mix(in srgb, var(--ink-muted) 80%, var(--ink));
     width: 100%;
     margin-top: calc(18 * var(--u));
     border-collapse: collapse;
@@ -104,37 +104,39 @@
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--plan-muted);
+    color: var(--ink-strong);
+    box-shadow: inset 0 -3px var(--emph);
   }
   .plan tbody th { width: 18%; font-weight: 800; color: var(--ink-strong); }
-  .plan td { font-weight: 600; color: var(--plan-muted); transition: color 400ms ease, background-color 400ms ease; }
-  .plan [data-beat].is-now { color: var(--ink-strong); font-weight: 800; }
-  .plan td.is-now { background: rgb(238 34 56 / 0.08); }
-  /* The lit period: strong ink over a red rule (red text that small falls under 4.5:1 on the dark panel) */
-  .plan thead [data-beat].is-now { color: var(--ink-strong); box-shadow: inset 0 -3px var(--emph); }
-  /* Phones: the plan shows the lit period only, its four streams as a list */
-  html.phone .plan.beats:has(.is-now) [data-beat]:not(.is-now) { display: none; }
+  .plan td { font-weight: 600; color: var(--ink); }
 
   /* What makes AI pay off: the capabilities side by side, one column each */
   .card-full { width: calc(1500 * var(--u)); }
+  /* Each column spans the board's two rows on a subgrid: the names share the tallest one's height, the texts
+     start on one line */
   .themes {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    gap: calc(12 * var(--u));
+    grid-template-rows: auto auto;
+    gap: calc(8 * var(--u)) calc(12 * var(--u));
     margin: calc(18 * var(--u)) 0 0;
     font-size: max(calc(12 * var(--fl)), calc(19 * var(--u)));
   }
-  .themes section { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+  .themes section { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: inherit; }
   .themes h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
     padding: calc(12 * var(--u));
+    border: 1px solid rgb(238 34 56 / 0.35);
     border-radius: 10px;
     font-size: 1.05em;
     font-weight: 800;
     text-align: center;
-    background: var(--dark);
-    color: var(--white);
+    background: #fdecee;
+    color: var(--dark);
   }
   .themes p {
     margin: 0;
@@ -142,15 +144,14 @@
     border-radius: 8px;
     font-weight: 600;
     line-height: 1.3;
-    background: var(--light-grey);
+    border: 1px solid var(--rule-grey); /* an outline, like the tiles at rest: no grey fill */
     color: var(--dark);
   }
   /* The board waits for the rooms' turn to land before it covers the scene */
   .card-full.is-on { transition-delay: 1700ms; }
-  html.phone .themes { gap: 4px; margin-top: 6px; font-size: 9px; }
+  html.phone .themes { gap: 3px 4px; margin-top: 6px; font-size: 9px; }
   html.phone .themes h3,
   html.phone .themes p { padding: 4px 5px; }
-  html.phone .themes section { gap: 3px; }
   html.phone .card-full .bar-note { margin-top: 6px; padding: 4px 8px; }
   html.phone .card-full .card-foot { display: none; }
 
@@ -167,47 +168,52 @@
   html.phone .card-phone-short .card-desc,
   html.phone .card-phone-short .pills { display: none; }
 
-  /* The roll-out app, in a browser window frame; a beat swaps one view for the next */
-  /* Dark glass in both themes: the app itself is dark (assets/flight-deck/) */
+  /* The roll-out app, in a browser window frame; a beat swaps one view for the next. The app comes in both looks
+  (assets/flight-deck/): the frame and the views follow the theme. The first view of each look stays under the
+  next, so a swap never shows the frame through */
   .app-shot {
+    --shot-frame: rgb(30 30 30 / 0.14);
+    --shot-bar: #efe9f4;
+    --shot-dot: rgb(30 30 30 / 0.22);
     position: relative;
     margin: calc(18 * var(--u)) 0 0;
-    border: 1px solid rgb(255 255 255 / 0.16);
+    border: 1px solid var(--shot-frame);
     border-radius: 12px;
     overflow: hidden;
-    background: #2a2142;
-    box-shadow: 0 0 0 1px rgb(30 26 50 / 0.4), 0 calc(14 * var(--u)) calc(44 * var(--u)) rgb(238 34 56 / 0.18), 0 calc(6 * var(--u)) calc(18 * var(--u)) rgb(20 14 40 / 0.4);
+    background: var(--shot-bar);
+    box-shadow: 0 calc(10 * var(--u)) calc(32 * var(--u)) rgb(60 40 90 / 0.14);
   }
   .app-shot > span {
     display: block;
     height: calc(26 * var(--u));
     background:
       radial-gradient(circle, var(--red) 45%, transparent 50%) calc(14 * var(--u)) 50% / calc(12 * var(--u)) calc(12 * var(--u)) no-repeat,
-      radial-gradient(circle, rgb(255 255 255 / 0.3) 45%, transparent 50%) calc(32 * var(--u)) 50% / calc(12 * var(--u)) calc(12 * var(--u)) no-repeat,
-      radial-gradient(circle, rgb(255 255 255 / 0.3) 45%, transparent 50%) calc(50 * var(--u)) 50% / calc(12 * var(--u)) calc(12 * var(--u)) no-repeat,
-      #221a36;
+      radial-gradient(circle, var(--shot-dot) 45%, transparent 50%) calc(32 * var(--u)) 50% / calc(12 * var(--u)) calc(12 * var(--u)) no-repeat,
+      radial-gradient(circle, var(--shot-dot) 45%, transparent 50%) calc(50 * var(--u)) 50% / calc(12 * var(--u)) calc(12 * var(--u)) no-repeat,
+      var(--shot-bar);
   }
-  .app-shot img { display: block; width: 100%; height: auto; }
-  .app-shot img + img { position: absolute; left: 0; top: calc(26 * var(--u)); opacity: 0; transition: opacity 400ms ease; }
-  .app-shot img + img.is-now { opacity: 1; }
+  .app-shot img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity 400ms ease; }
+  .app-shot img + img { position: absolute; left: 0; top: calc(26 * var(--u)); }
+  body:not([data-theme="dark"]) .app-shot .shot-light:is([data-beat="0"], .is-now),
+  body[data-theme="dark"] .app-shot .shot-dark:is([data-beat="0"], .is-now) { opacity: 1; }
   /* Phones: the screenshot shows its top (the card cannot grow there) */
   html.phone .app-shot img { max-height: 22vh; object-fit: cover; object-position: top; }
 
-  /* A demo's recording (src/demos.js): a small terminal, so its type reads from the back of the room, in the
-     app shot's dark glass in both themes. The reading version and print show the run's last message instead;
-     phones show neither (the type would not read) */
+  /* A demo's recording (src/demos.js): a small terminal, so its type reads from the back of the room, light in the
+     light theme and dark glass in the dark one, like the app shot. The reading version and print show the run's
+     last message instead; phones show neither (the type would not read) */
   .demo-cast {
     margin: calc(14 * var(--u)) 0 0;
-    border: 1px solid rgb(255 255 255 / 0.16);
+    border: 1px solid rgb(30 30 30 / 0.14);
     border-radius: 12px;
     overflow: hidden;
-    background: #221a36;
-    box-shadow: 0 0 0 1px rgb(30 26 50 / 0.4), 0 calc(14 * var(--u)) calc(44 * var(--u)) rgb(238 34 56 / 0.18);
+    background: #f7f4fa;
+    box-shadow: 0 calc(10 * var(--u)) calc(32 * var(--u)) rgb(60 40 90 / 0.14);
   }
   .demo-still {
     margin: 0;
     padding: calc(12 * var(--u)) calc(16 * var(--u));
-    color: #ece8f4;
+    color: #2a2238;
     font: 0.72em/1.35 ui-monospace, Menlo, Consolas, monospace;
     white-space: pre-wrap;
   }
@@ -220,8 +226,6 @@
   /* The screenshot's beat: the terminal under it leaves the page, not only the eye */
   .demo-cast:has(img.is-now) .demo-player { visibility: hidden; }
   /* The reading version and print: ink on the page, no terminal glass */
-  html.no-js .demo-cast { background: none; box-shadow: none; border-color: currentColor; }
-  html.no-js .demo-cast .demo-still { color: var(--ink-strong); }
   html.no-js .demo-player { display: none; }
   html.no-js .demo-cast .demo-still { display: block; }
   html.phone .demo-cast { display: none; }
@@ -273,12 +277,23 @@
 @layer themes {
   body[data-theme="dark"] .pills li { color: var(--white); background: rgb(255 107 122 / 0.14); }
   body[data-theme="dark"] .bar-note,
-  body[data-theme="dark"] .themes h3 { background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); }
-  body[data-theme="dark"] .themes p { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); color: var(--dark-ink); }
-  body[data-theme="dark"] .plan td.is-now { background: rgb(255 107 122 / 0.12); }
-  /* The plan's muted cells keep 4.5:1 over the rocket's lines: a denser panel, a lighter muted ink */
+  body[data-theme="dark"] .themes h3 { background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); color: var(--white); }
+  body[data-theme="dark"] .themes p { border-color: rgb(255 255 255 / 0.14); color: var(--dark-ink); }
+  /* The plan keeps 4.5:1 over the rocket's lines: a denser panel */
   body[data-theme="dark"] .card-plan { background: rgb(48 34 66 / 0.94); }
-  body[data-theme="dark"] .plan :is(td, thead th):not(.is-now) { color: #cfcbd6; }
+  /* The app shot and the terminal: dark glass */
+  body[data-theme="dark"] .app-shot {
+    --shot-frame: rgb(255 255 255 / 0.16);
+    --shot-bar: #221a36;
+    --shot-dot: rgb(255 255 255 / 0.3);
+    background: #2a2142;
+  }
+  body[data-theme="dark"] :is(.app-shot, .demo-cast) {
+    border-color: rgb(255 255 255 / 0.16);
+    box-shadow: 0 0 0 1px rgb(30 26 50 / 0.4), 0 calc(14 * var(--u)) calc(44 * var(--u)) rgb(238 34 56 / 0.18), 0 calc(6 * var(--u)) calc(18 * var(--u)) rgb(20 14 40 / 0.4);
+  }
+  body[data-theme="dark"] .demo-cast { background: #221a36; }
+  body[data-theme="dark"] .demo-still { color: #ece8f4; }
   body[data-theme="dark"] .card-closing .tiles > * { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 }
 
@@ -286,6 +301,9 @@
    the Dusk gradient, so the dark cards and the white title sit on dark */
 @layer fallback {
   html.no-js body[data-theme="dark"] .backdrop-light { background: var(--grad-dark); }
+  /* The demos' still: ink on the page, no terminal glass */
+  html.no-js .demo-cast { background: none; box-shadow: none; border-color: currentColor; }
+  html.no-js .demo-cast .demo-still { color: var(--ink-strong); }
   html.no-js body[data-theme="dark"] .nojs-banner p,
   html.no-js body[data-theme="dark"] .nojs-footer { color: var(--footer-on-dark); }
 
@@ -299,8 +317,8 @@
   }
 }
 
-/* The terminal player's own stylesheet is unlayered, so what overrides it is too: the Dusk colours, no frame,
-   no start button (the beat starts it) */
+/* The terminal player's own stylesheet is unlayered, so what overrides it is too: the Dusk colours (light ones in
+   the light theme), no frame, no start button (the beat starts it) */
 .demo-player .ap-wrapper { background: transparent; }
 .demo-player .ap-player { border-radius: 0; }
 .demo-player .ap-overlay-start { display: none; }
@@ -325,4 +343,26 @@
   --term-color-13: #d6a2f2;
   --term-color-14: #7fd3d6;
   --term-color-15: #ffffff;
+}
+/* The light terminal: every colour at 4.5:1 or more on its ground, so the run reads in a bright room */
+body:not([data-theme="dark"]) .demo-player pre.ap-term-text .ap-faint { color: #625c78; }
+body:not([data-theme="dark"]) .ap-player.asciinema-player-theme-dusk {
+  --term-color-foreground: #2a2238;
+  --term-color-background: #f7f4fa;
+  --term-color-0: #f7f4fa;
+  --term-color-1: #c4162a;
+  --term-color-2: #2d7536;
+  --term-color-3: #85600a;
+  --term-color-4: #2c5cad;
+  --term-color-5: #8a3aae;
+  --term-color-6: #1c7379;
+  --term-color-7: #2a2238;
+  --term-color-8: #625c78;
+  --term-color-9: #c4162a;
+  --term-color-10: #2d7536;
+  --term-color-11: #85600a;
+  --term-color-12: #2c5cad;
+  --term-color-13: #8a3aae;
+  --term-color-14: #1c7379;
+  --term-color-15: #1e1e1e;
 }

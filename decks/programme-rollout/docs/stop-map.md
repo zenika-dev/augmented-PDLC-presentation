@@ -21,7 +21,7 @@ Each stop of the deck as built (index.html): its section, title, shot and beats.
 | 15 | Platform | How Do We Choose the Best Model at the Right Time? | rocket: model-bay | 2: Following iterations · 3: Periodic benchmark |
 | 16 | People | A Complete Support Programme, in Several Formats | classroom: classroom | 2: Self-paced learning · 3: A hackathon to practise · 4: Deep-dive sessions · 5: Specialisation by profile |
 | 17 | People | Seven Capabilities Decide the Value of AI | mission: mission |  |
-| 18 | People | Which Questions Are Still Open? | mission: mission-console |  |
-| 19 | People | One Site Runs the Whole Programme | mission: mission-wall | 2: Outputs and outcomes |
-| 20 | Next steps | Rolling Out the Programme | rocket: rocket-flight | 2: Months 2 and 3 · 3: Next quarter |
+| 18 | People | One Site Runs the Whole Programme | mission: mission-wall | 2: Outputs and outcomes |
+| 19 | People | Which Questions Are Still Open? | mission: mission-console |  |
+| 20 | Next steps | Rolling Out the Programme | rocket: rocket-flight |  |
 | 21 | Next steps | Fly Your Teams to the AI Moon | rocket: rocket-moon |  |

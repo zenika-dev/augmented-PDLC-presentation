@@ -125,22 +125,20 @@ Focus on training
 *Shot: mission; set: mission; parts: none; in focus: screen:list.*
 What makes AI pay off: the seven capabilities of the DORA 2025 AI Capabilities Model · source: DORA 2025
 
-**s18: Which Questions Are Still Open?**
-*Shot: mission-console; set: mission; parts: none.*
-What do you want to ask about the technical building blocks?
-
-**s19: One Site Runs the Whole Programme**
+**s18: One Site Runs the Whole Programme**
 *Shot: mission-wall; set: mission; parts: none; in focus: screen:site.*
 Focus on engagement
 *Beat 2: Outputs and outcomes.*
+
+**s19: Which Questions Are Still Open?**
+*Shot: mission-console; set: mission; parts: none.*
+What do you want to ask about the technical building blocks?
 
 ## Act: Next steps
 
 **s20: Rolling Out the Programme**
 *Shot: rocket-flight; set: rocket; parts: rocket,moon.*
 Next steps · source: Durations: Zenika estimate
-*Beat 2: Months 2 and 3.*
-*Beat 3: Next quarter.*
 
 **s21: Fly Your Teams to the AI Moon**
 *Shot: rocket-moon; set: rocket; parts: rocket,moon.*
