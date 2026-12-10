@@ -1,0 +1,7 @@
+{
+  "name": "augmented-pdlc-kit-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node import-export.mjs" },
+  "devDependencies": { "playwright-core": "^1.65.2" }
+}
