@@ -148,8 +148,9 @@ body:not(.load) .bars,body:not(.load) .lsum{display:none!important}
 .hypline{grid-column:1/-1;font-size:13px;color:#1d6fd6}
 .note{grid-column:1/-1}
 .note textarea{width:100%;min-height:48px;border:0.75pt solid var(--muted);border-radius:4px;background:var(--bg1);font-size:15px;padding:8px;resize:vertical}
-.gwrap{overflow-x:auto}
-#graph{display:block;min-width:780px;width:100%;height:auto}
+.gwrap{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gwrap.drag{cursor:grabbing}
+#graph{display:block;width:100%;height:auto}
 #graph text{font-family:Nunito,sans-serif;fill:var(--fg1)}
 #graph .col{font:600 10px 'Open Sans',sans-serif;letter-spacing:.08em;fill:var(--fg3)}
 #graph .sub{fill:var(--fg3);font-size:10px}
@@ -183,6 +184,49 @@ body:not(.load) .bars,body:not(.load) .lsum{display:none!important}
 table.gap{width:100%;border-collapse:collapse;font-size:14px}
 table.gap th,table.gap td{text-align:left;padding:8px 6px;border-bottom:0.75pt solid var(--bg2)}
 table.gap th{font:600 11px 'Open Sans',sans-serif;color:var(--fg3);text-transform:uppercase;letter-spacing:.05em}
+/* Diagnostic : revue repliable, outils et zoom du graphe, plein écran */
+.rcol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.gbtn,.zoom button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:999px;background:var(--bg3);color:var(--fg2);transition:background .15s,color .15s}
+.gbtn:hover,.zoom button:hover{background:var(--bg2);color:var(--zk-red)}
+.gbtn[aria-pressed=true]{background:#fdeef0;color:var(--zk-red)}
+.gtools{display:flex;gap:6px;margin-left:auto}
+#stepsPan .ph .gbtn{margin-left:auto}
+#stepsPan .ph small,#graphPan .ph small{order:3;flex-basis:100%;margin-top:-4px}
+#tglTabs{display:none}
+html.dfocus #tglTabs{display:inline-flex}
+.zoom{position:absolute;left:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;padding:4px;background:var(--bg1);border:0.75pt solid var(--bg2);border-radius:999px}
+.zoom button{width:32px;height:32px;cursor:pointer}
+.zhint{position:absolute;right:10px;bottom:8px;margin:0;font:400 11px/1.3 'Open Sans',sans-serif;color:var(--fg3);background:rgba(255,255,255,.85);padding:2px 6px;pointer-events:none}
+@media(pointer:coarse){.zhint{display:none}}
+.zhint .zf,html.dfocus .zhint .zn{display:none}
+html.dfocus .zhint .zf{display:inline}
+.key-x{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--fg3);padding:0}
+.key-x:hover{background:var(--bg3);color:var(--zk-red)}
+.rail{display:none}
+.dg.leftoff{grid-template-columns:44px minmax(0,1fr)}
+.dg.leftoff #stepsPan{display:none}
+.dg.leftoff .rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0;border:0.75pt solid var(--bg2);background:var(--bg1);box-shadow:var(--soft);color:var(--fg2);align-self:stretch}
+.dg.leftoff .rail:hover{color:var(--zk-red)}
+.rail span{writing-mode:vertical-rl;font-weight:700;font-size:14px;letter-spacing:.02em}
+@media(max-width:980px){
+ .dg.leftoff{grid-template-columns:minmax(0,1fr)}
+ .dg.leftoff .rail{flex-direction:row;align-self:auto;min-height:44px;padding:0 14px}
+ .rail span{writing-mode:horizontal-tb}
+}
+html.dfocus,html.dfocus body{overflow:hidden}
+html.dfocus .dg{position:fixed;inset:0;z-index:30;background:var(--bg3);display:flex;gap:0;align-items:stretch;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+html.dfocus .dg .rail{display:none}
+html.dfocus .pan{box-shadow:none}
+html.dfocus #stepsPan{width:min(360px,36vw);flex:none;overflow:auto}
+html.dfocus .rcol{flex:1;min-height:0;gap:0}
+html.dfocus #graphPan{flex:1;min-height:0;display:flex;flex-direction:column}
+html.dfocus .gwrap{flex:1;min-height:0}
+html.dfocus #graph{height:100%}
+html.dfocus .gwrap{touch-action:none}
+html.dfocus #tabsPan{flex:none;height:38%;overflow:auto}
+html.dfocus .dg:not(.tabson) #tabsPan{display:none}
+@media(max-width:700px){html.dfocus .dg{flex-direction:column}html.dfocus #stepsPan{width:auto;max-height:40%}}
 .lnk{border:0;background:none;padding:0;color:var(--zk-red);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 .disc{font:400 12px/1.5 'Open Sans',sans-serif;color:var(--fg3);margin:14px 0 0}
 </style>
@@ -200,18 +244,32 @@ table.gap th{font:600 11px 'Open Sans',sans-serif;color:var(--fg3);text-transfor
 </div>
 </div>
 <div class="banner" id="banner"></div>
-<div class="dg">
-<section class="pan" aria-label="Revue PDLC">
-<div class="ph"><h3><i class="dot"></i>Revue PDLC</h3><small>Douleur 0 à 3 · IA oui ou non</small></div>
+<div class="dg" id="dg">
+<button type="button" class="rail" id="stepsRail" aria-label="Afficher la revue PDLC" title="Afficher la revue PDLC"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Revue PDLC</span></button>
+<section class="pan" id="stepsPan" aria-label="Revue PDLC">
+<div class="ph"><h3><i class="dot"></i>Revue PDLC</h3><small>Douleur 0 à 3 · IA oui ou non</small><button type="button" class="gbtn" id="collapseLeft" aria-label="Replier la revue PDLC" title="Replier la revue PDLC"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
 <div id="steps"></div>
 </section>
-<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
-<section class="pan" aria-label="Graphe de justification">
-<div class="ph"><h3><i class="dot"></i>Graphe de justification</h3><small>Sélectionnez un nœud pour suivre son chemin</small></div>
-<div class="gwrap"><svg id="graph" role="img" aria-label="Étapes, registres, responsabilités et niveaux du système viable"></svg></div>
-<div class="key"><span><i class="kd" style="background:var(--zk-red)"></i>douleur 2 ou 3</span><span><i class="kd" style="background:#1d6fd6"></i>hypothèse consultant</span><span><i class="kd" style="background:var(--fg2)"></i>renseignée, douleur 0 ou 1</span><span><i class="kd" style="border:1.5px solid var(--muted)"></i>non renseignée</span><span><i class="bars b3"><i></i><i></i><i></i></i>charge d'une responsabilité</span></div>
+<div class="rcol" id="rightCol">
+<section class="pan" id="graphPan" aria-label="Graphe de justification">
+<div class="ph"><h3><i class="dot"></i>Graphe de justification</h3><small>Sélectionnez un nœud pour suivre son chemin</small>
+<div class="gtools" role="group" aria-label="Affichage du graphe">
+<button type="button" class="gbtn" id="tglLeft" aria-pressed="false" aria-label="Replier la revue PDLC" title="Replier ou afficher la revue PDLC"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+<button type="button" class="gbtn" id="tglTabs" aria-pressed="false" aria-label="Afficher les ateliers" title="Afficher ou masquer les ateliers"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/></svg></button>
+<button type="button" class="gbtn" id="tglKey" aria-pressed="true" aria-label="Légende" title="Afficher ou masquer la légende"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<button type="button" class="gbtn" id="tglFocus" aria-pressed="false" aria-label="Plein écran" title="Plein écran (Échap pour quitter)"><svg class="ic-in" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ic-out" hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+</div></div>
+<div class="gwrap" id="gwrap"><svg id="graph" role="img" aria-label="Étapes, registres, responsabilités et niveaux du système viable"></svg>
+<div class="zoom" role="group" aria-label="Zoom du graphe">
+<button type="button" id="zIn" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" id="zOut" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" id="zFit" aria-label="Ajuster la vue" title="Ajuster la vue au graphe"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></button>
+</div>
+<p class="zhint"><span class="zn">Glisser pour déplacer · Ctrl ou ⌘ + molette pour zoomer</span><span class="zf">Glisser pour déplacer · molette pour zoomer</span></p>
+</div>
+<div class="key" id="gkey"><span><i class="kd" style="background:var(--zk-red)"></i>douleur 2 ou 3</span><span><i class="kd" style="background:#1d6fd6"></i>hypothèse consultant</span><span><i class="kd" style="background:var(--fg2)"></i>renseignée, douleur 0 ou 1</span><span><i class="kd" style="border:1.5px solid var(--muted)"></i>non renseignée</span><span><i class="bars b3"><i></i><i></i><i></i></i>charge d'une responsabilité</span><button type="button" class="key-x" id="keyClose" aria-label="Fermer la légende" title="Fermer la légende"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </section>
-<section class="pan" aria-label="Ateliers">
+<section class="pan" id="tabsPan" aria-label="Ateliers">
 <div class="wtabs" role="tablist" id="wtabs"></div>
 <div class="wbody" id="wbody"></div>
 </section>
@@ -639,9 +697,62 @@ function renderGraph(){
   n+=`<g data-k="r:${k}" tabindex="0" class="${dim?'dim':''}"><circle cx="${xR}" cy="${Ry[k]}" r="${6+Math.min(rc.load,16)*.45}" fill="${col}" stroke="${lv?col:'#b7b7b7'}" stroke-width="1.4"/><text x="${xR+16}" y="${Ry[k]-1}" font-size="12.5" font-weight="${s?700:600}">${esc(R[k].n)}</text><text class="sub" x="${xR+16}" y="${Ry[k]+12}">${esc(R[k].a)} · charge ${rc.load}</text></g>`});
  VSM.forEach(v=>{const dim=sel&&!onV.has(v.id),s=sel==='v:'+v.id,ld=C.lvl[v.id];
   n+=`<g data-k="v:${v.id}" tabindex="0" class="${dim?'dim':''}"><rect x="${xV-6}" y="${Vy[v.id]-17}" width="84" height="34" fill="${s?'#fdeef0':'#fff'}" stroke="${s?'#ee2238':'#b7b7b7'}" stroke-width=".75"/><text x="${xV+36}" y="${Vy[v.id]-1}" text-anchor="middle" font-size="12.5" font-weight="700">${v.c}</text><text class="sub" x="${xV+36}" y="${Vy[v.id]+11}" text-anchor="middle">${esc(v.n.split(' ')[0])} · ${ld}</text></g>`});
- const g=$('#graph');g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=e+n;
+ const g=$('#graph');g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=`<g id="gvp">${e+n}</g>`;
+ Z.W=W;Z.H=H;applyZoom();
 }
-$('#graph').addEventListener('click',ev=>{const g=ev.target.closest('[data-k]');if(g)select(g.dataset.k)});
+$('#graph').addEventListener('click',ev=>{if(Z.moved){Z.moved=false;return}const g=ev.target.closest('[data-k]');if(g)select(g.dataset.k)});
+
+/* ---------- Graphe : zoom et déplacement (coordonnées du viewBox) ---------- */
+const Z={k:1,x:0,y:0,W:880,H:400,moved:false};
+function applyZoom(){const v=$('#gvp');if(v)v.setAttribute('transform',`translate(${Z.x} ${Z.y}) scale(${Z.k})`)}
+function svgPt(cx,cy){const s=$('#graph'),m=s.getScreenCTM();if(!m)return{x:Z.W/2,y:Z.H/2};const p=s.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(m.inverse())}
+function zoomAt(f,px,py){const k=Math.max(.5,Math.min(4,Z.k*f));if(px==null){px=Z.W/2;py=Z.H/2}
+ Z.x=px-(px-Z.x)*k/Z.k;Z.y=py-(py-Z.y)*k/Z.k;Z.k=k;applyZoom()}
+function zoomFit(){Z.k=1;Z.x=0;Z.y=0;applyZoom()}
+$('#zIn').addEventListener('click',()=>zoomAt(1.25));
+$('#zOut').addEventListener('click',()=>zoomAt(1/1.25));
+$('#zFit').addEventListener('click',zoomFit);
+/* clics rapides sur les outils : pas de sélection de texte par double ou triple clic */
+document.querySelectorAll('.zoom button,.gbtn').forEach(b=>b.addEventListener('mousedown',ev=>{if(ev.detail>1)ev.preventDefault()}));
+const gw=$('#gwrap');
+gw.addEventListener('wheel',ev=>{if(!(ev.ctrlKey||ev.metaKey||document.documentElement.classList.contains('dfocus')))return;
+ ev.preventDefault();const p=svgPt(ev.clientX,ev.clientY);zoomAt(Math.exp(-ev.deltaY*.0015),p.x,p.y)},{passive:false});
+{let drag=null;
+ gw.addEventListener('pointerdown',ev=>{if(ev.button!==0||ev.target.closest('.zoom'))return;const m=$('#graph').getScreenCTM();if(!m)return;
+    drag={id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,x:Z.x,y:Z.y,s:m.a,on:false};Z.moved=false});
+ gw.addEventListener('pointermove',ev=>{if(!drag||ev.pointerId!==drag.id)return;const dx=ev.clientX-drag.sx,dy=ev.clientY-drag.sy;
+  if(!drag.on){if(Math.hypot(dx,dy)<5)return;drag.on=true;gw.classList.add('drag');try{getSelection().removeAllRanges()}catch(e){}try{gw.setPointerCapture(ev.pointerId)}catch(e){}}
+  Z.x=drag.x+dx/drag.s;Z.y=drag.y+dy/drag.s;applyZoom()});
+ const end=ev=>{if(!drag||ev.pointerId!==drag.id)return;if(drag.on)Z.moved=true;drag=null;gw.classList.remove('drag')};
+ gw.addEventListener('mousedown',ev=>{if(!ev.target.closest('.zoom'))ev.preventDefault()});
+ gw.addEventListener('pointerup',end);gw.addEventListener('pointercancel',end);
+}
+
+/* ---------- Diagnostic : revue repliable, légende, plein écran ---------- */
+const UIKEY='augmented-pdlc-kit-ui';
+const UI=Object.assign({left:true,key:true},(()=>{try{return JSON.parse(localStorage.getItem(UIKEY)||'{}')}catch(e){return{}}})(),{focus:false,tabs:false});
+const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify({left:UI.left,key:UI.key}))}catch(e){}};
+function renderUI(){
+ const dg=$('#dg'),root=document.documentElement;
+ dg.classList.toggle('leftoff',!UI.left);dg.classList.toggle('tabson',UI.tabs);root.classList.toggle('dfocus',UI.focus);
+ const set=(id,on,label)=>{const b=$(id);b.setAttribute('aria-pressed',String(on));if(label)b.setAttribute('aria-label',label)};
+ set('#tglLeft',!UI.left,UI.left?'Replier la revue PDLC':'Afficher la revue PDLC');
+ set('#tglTabs',UI.tabs,UI.tabs?'Masquer les ateliers':'Afficher les ateliers');
+ set('#tglKey',UI.key);
+ set('#tglFocus',UI.focus,UI.focus?'Quitter le plein écran':'Plein écran');
+ $('#tglFocus .ic-in').hidden=UI.focus;$('#tglFocus .ic-out').hidden=!UI.focus;
+ $('#gkey').hidden=!UI.key;
+}
+const toggle=(k,v)=>{UI[k]=v==null?!UI[k]:v;saveUI();renderUI()};
+$('#tglLeft').addEventListener('click',()=>toggle('left'));
+$('#collapseLeft').addEventListener('click',()=>toggle('left',false));
+$('#stepsRail').addEventListener('click',()=>toggle('left',true));
+$('#tglTabs').addEventListener('click',()=>toggle('tabs'));
+$('#tglKey').addEventListener('click',()=>toggle('key'));
+$('#keyClose').addEventListener('click',()=>toggle('key',false));
+$('#tglFocus').addEventListener('click',()=>toggle('focus'));
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&UI.focus&&!$('#dlg').open)toggle('focus',false)});
+renderUI();
 $('#graph').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const g=ev.target.closest('[data-k]');if(g)select(g.dataset.k)}});
 
 const TABS=[['hats','Atelier 1 · Responsabilités'],['dec','Atelier 2 · Décisions'],['rit','Atelier 3 · Rituels'],['gap','Écarts'],['orph','Hors responsabilités']];
@@ -793,6 +904,7 @@ function render(now){
  $('#v-diagnostic').hidden=S.view!=='diagnostic';$('#v-raconter').hidden=S.view!=='raconter';
  $('#m-prep').setAttribute('aria-pressed',String(S.mode==='prep'));$('#m-atelier').setAttribute('aria-pressed',String(S.mode==='atelier'));
  if(S.view==='diagnostic')renderDiag();
+ else if(UI.focus){UI.focus=false;renderUI()}
  syncDeck(now===true);
 }
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(b)setView(b.dataset.v)});
