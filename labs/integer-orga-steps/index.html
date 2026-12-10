@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augmented PDLC Kit</title>
+<meta name="claude:search" content="Kit générique pour raconter et réaliser un modèle opératoire AI-native : un diagnostic du cycle de livraison produit où l'on note douleurs et cas d'usage IA par étape, des ateliers sur les responsabilités, les décisions déléguées et les rituels, puis une vue Raconter qui joue le deck 3D du PDLC augmenté avec les données collectées. Outil d'atelier collaboratif aux couleurs Zenika, proche d'un canevas de diagnostic et d'un graphe de justification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, charte Zenika : sobre, corporate, français formel
+   IDEA un kit de consultant : la slide du modèle, le carnet de diagnostic et le deck 3D qui les raconte, reliés par les mêmes onze responsabilités
+   PICTURE le système viable raconté dans le deck (vue Raconter), le graphe étapes > registres > responsabilités > niveaux dans la vue Diagnostic
+   COLOUR blanc, noir, gris #EFEFEF, dégradé rouge #EE2238 vers framboise #BF1D67 comme seule signature
+   TYPE Nunito pour titres et texte, Open Sans pour les micro-textes
+   LAYOUT barre d'application Zenika, onglets Diagnostic / Raconter, contenu pleine largeur ; empilé sous 860px */
+:root{color-scheme:light;--zk-red:#ee2238;--zk-rasp:#bf1d67;--fg1:#000;--fg2:#1e1e1e;--fg3:#747775;--muted:#b7b7b7;--bg1:#fff;--bg2:#efefef;--bg3:#f3f3f3;--grad:linear-gradient(135deg,#EE2238 0%,#BF1D67 100%);--soft:0 2px 12px rgba(0,0,0,.06);--hover:0 4px 16px rgba(0,0,0,.08);--w1:var(--grad);--w2:#1e1e1e;--w3:#b7b7b7;--l1:#f3c4cb;--l2:#e8607a;--l3:#bf1d67}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg1);color:var(--fg1);font:400 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Nunito,system-ui,sans-serif;font-weight:600;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--grad);flex:none}
+.eyebrow{font:600 11px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--zk-red)}
+.wd{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}.w1{background:var(--w1)}.w2{background:var(--w2)}.w3{background:var(--w3)}
+:focus-visible{outline:2px solid var(--zk-red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.appbar{position:sticky;top:0;z-index:20;background:var(--bg1);border-bottom:2pt solid var(--zk-red)}
+.abin{max-width:1280px;margin:0 auto;padding:10px max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;display:block}
+.brand h1{font-size:clamp(20px,2.4vw,26px);line-height:1.15;letter-spacing:-.01em}
+.abr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.seg{display:inline-flex;background:var(--bg3);border-radius:999px;padding:3px}
+.seg button{flex:none;border:0;background:transparent;border-radius:999px;padding:0 14px;min-height:36px;font-weight:600;font-size:14px;color:var(--fg2)}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff}
+.status{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 'Open Sans',sans-serif;color:var(--fg3);background:var(--bg3);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.status[data-s=live] i{background:#2e9d5b}.status[data-s=readonly] i,.status[data-s=connecting] i{background:#d18a00}.status[data-s=offline] i{background:var(--zk-red)}
+.tabs{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;min-height:44px;font-weight:600;font-size:15px;color:var(--fg3);box-shadow:inset 0 -3px 0 transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--fg1);box-shadow:inset 0 -3px 0 var(--zk-red)}
+.tabs .sp{flex:1}
+.tabs .link{font-weight:400;font-size:13px;color:var(--fg3)}
+@media(max-width:700px){.appbar{position:static}.abin{grid-template-columns:minmax(0,1fr)}.abr{justify-content:flex-start}}
+@media(max-height:560px){.appbar{position:static}}
+</style>
+<header class="appbar">
+<div class="abin">
+<div class="brand"><img src="data:image/png;base64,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" alt="Zenika" width="40" height="40"><div><span class="eyebrow">Augmented PDLC</span><h1>Modèle opératoire et diagnostic</h1></div></div>
+<div class="abr">
+<div class="seg" role="group" aria-label="Mode"><button id="m-prep" aria-pressed="true">Préparation consultant</button><button id="m-atelier" aria-pressed="false">Atelier client</button></div>
+<span class="status" id="sync" data-s="local" title="Données gardées dans ce navigateur"><i></i><span>Local</span></span>
+</div>
+<nav class="tabs" role="tablist" aria-label="Vues">
+<button role="tab" data-v="diagnostic" aria-selected="false">Diagnostic</button>
+<button role="tab" data-v="raconter" aria-selected="false">Raconter</button>
+<span class="sp"></span>
+<button class="link" id="reopen">Changer d'entrée</button>
+</nav>
+</div>
+</header>
+
+<style>
+.ob{position:fixed;inset:0;z-index:40;background:rgba(255,255,255,.97);display:grid;place-items:center;padding:24px 16px;overflow:auto}
+.obin{max-width:980px;width:100%}
+.obin h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:10px 0 6px}
+.obin>p{color:var(--fg3);margin:0 0 22px;max-width:60ch}
+.obg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.obc{text-align:left;border:0.75pt solid var(--bg2);background:var(--bg1);box-shadow:var(--soft);padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.obc:hover{transform:translateY(-2px);box-shadow:var(--hover)}
+.obc h3{font-size:19px;display:flex;gap:10px;align-items:center}
+.obc p{margin:0;color:var(--fg3);font-size:15px}
+.obc small{margin-top:auto;font:600 11px/1.3 'Open Sans',sans-serif;color:var(--zk-red);text-transform:uppercase;letter-spacing:.06em}
+</style>
+<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obt">
+<div class="obin">
+<span class="eyebrow">Augmented PDLC · kit sur étagère</span>
+<h2 id="obt">Par où voulez-vous commencer&nbsp;?</h2>
+<p>Le kit sert à raconter le modèle opératoire et à le réaliser avec une équipe. Vous pourrez changer de vue à tout moment.</p>
+<div class="obg">
+<button class="obc" data-go="tell"><h3><i class="dot"></i>Raconter le modèle</h3><p>Le deck 3D du PDLC augmenté : les onze responsabilités sur le moteur, le système viable et les conclusions du diagnostic.</p><small>Vue Raconter</small></button>
+<button class="obc" data-go="prep"><h3><i class="dot"></i>Préparer un diagnostic</h3><p>Noter ce que vous avez observé sur le terrain. Tout est marqué comme hypothèse du consultant.</p><small>Vue Diagnostic · préparation</small></button>
+<button class="obc" data-go="atelier"><h3><i class="dot"></i>Animer l'atelier</h3><p>L'équipe renseigne ses douleurs et ses cas d'usage IA. Responsabilités, décisions et rituels émergent.</p><small>Vue Diagnostic · atelier</small></button>
+</div>
+</div>
+</div>
+
+<style>
+.vhead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.vhead h2{font-size:clamp(24px,2.8vw,30px);line-height:1.15;display:flex;gap:10px;align-items:center}
+.vhead p{margin:6px 0 0;color:var(--fg2);font-weight:300;font-size:17px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;background:var(--bg3);border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px;transition:background .15s}
+.btn:hover{background:var(--bg2)}
+.btn.pri{background:var(--grad);color:#fff}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--fg2);min-height:40px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--zk-red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--fg3)}
+.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+.bars i{display:block;width:4px;border-radius:1px;background:var(--bg2)}
+.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:12px}
+.bars.b1 i:nth-child(-n+1){background:var(--l1)}.bars.b2 i:nth-child(-n+2){background:var(--l2)}.bars.b3 i{background:var(--l3)}
+body:not(.load) .bars,body:not(.load) .lsum{display:none!important}
+</style>
+
+<main>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px 4px 5px;border-radius:999px;border:0;background:var(--bg1);box-shadow:var(--soft);font:600 13px/1.2 Nunito,sans-serif;text-align:left;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--hover)}
+.chip .wd{width:22px;height:22px}
+.chip.plain{padding:6px 14px;font-weight:400;cursor:default;box-shadow:none;background:transparent;border:0.75pt solid var(--muted)}
+.chip.plain:hover{transform:none}
+</style>
+<style>
+.banner{background:var(--bg3);padding:12px 16px;font-size:15px;color:var(--fg2);margin-bottom:16px}
+.banner b{font-weight:700}
+.dg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.dg{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--bg1);box-shadow:var(--soft);border:0.75pt solid var(--bg2)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:0.75pt solid var(--bg2);flex-wrap:wrap}
+.ph h3{font-size:17px;display:flex;gap:8px;align-items:center}
+.ph small{font:400 12px/1.3 'Open Sans',sans-serif;color:var(--fg3)}
+.step{padding:10px 14px;border-bottom:0.75pt solid var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;cursor:pointer;align-items:center}
+.step:last-child{border-bottom:0}
+.step.sel{background:#fdeef0}
+.step .nm{font-weight:600;font-size:15px}
+.inp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pain,.ia{display:inline-flex;gap:3px}
+.pain button,.ia button{min-width:30px;height:30px;border-radius:999px;border:0;background:var(--bg3);font:600 12px/1 'Open Sans',sans-serif;color:var(--fg3);padding:0 8px}
+.pain button[aria-pressed=true]{background:var(--grad);color:#fff}
+.ia button[aria-pressed=true]{background:var(--fg2);color:#fff}
+.tg{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+.tag{font:600 11px/1.3 'Open Sans',sans-serif;padding:3px 8px;border-radius:999px;background:var(--bg3);color:var(--fg3)}
+.tag.gate{background:#fdeef0;color:var(--zk-rasp)}
+.tag.orph{background:#fff4e0;color:#8a5a00}
+.hypline{grid-column:1/-1;font-size:13px;color:#1d6fd6}
+.note{grid-column:1/-1}
+.note textarea{width:100%;min-height:48px;border:0.75pt solid var(--muted);border-radius:4px;background:var(--bg1);font-size:15px;padding:8px;resize:vertical}
+.gwrap{overflow-x:auto}
+#graph{display:block;min-width:780px;width:100%;height:auto}
+#graph text{font-family:Nunito,sans-serif;fill:var(--fg1)}
+#graph .col{font:600 10px 'Open Sans',sans-serif;letter-spacing:.08em;fill:var(--fg3)}
+#graph .sub{fill:var(--fg3);font-size:10px}
+#graph .dim{opacity:.28}
+#graph g[data-k]{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 14px;font-size:13px;color:var(--fg3);border-top:0.75pt solid var(--bg2)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.kd{width:10px;height:10px;border-radius:50%;display:inline-block}
+.wtabs{display:flex;gap:2px;overflow-x:auto;border-bottom:0.75pt solid var(--bg2);padding:0 8px}
+.wtabs button{flex:none;border:0;background:transparent;padding:12px 10px;min-height:44px;font-weight:600;font-size:14px;color:var(--fg3);white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.wtabs button[aria-selected=true]{color:var(--fg1);box-shadow:inset 0 -2px 0 var(--zk-red)}
+.wtabs .n{font:600 11px 'Open Sans',sans-serif;margin-left:4px;color:var(--fg3)}
+.wbody{padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{border:0.75pt solid var(--bg2);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.card.sel{border-color:var(--zk-red)}
+.card.wait{opacity:.6}
+.card h4{font-size:16px;display:flex;gap:8px;align-items:center}
+.card .why{grid-column:1/-1;font-size:14px;color:var(--fg3)}
+.card .why b{color:var(--fg2);font-weight:600}
+.card .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.card input{border:0.75pt solid var(--muted);border-radius:4px;padding:6px 8px;font-size:16px;width:200px;max-width:100%}
+.pill{font:600 11px/1.3 'Open Sans',sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:start;display:inline-flex;gap:6px;align-items:center}
+.p3{background:#fbe6ee;color:var(--zk-rasp)}.p2{background:#fdeef0;color:#b0283d}.p1{background:var(--bg3);color:var(--fg2)}.p0{background:var(--bg1);color:var(--fg3);border:0.75pt solid var(--bg2)}
+.alert{border-left:3px solid var(--zk-red);background:#fdeef0;padding:10px 12px;font-size:14px}
+.ladder{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.ladder span{font:600 10px/1 'Open Sans',sans-serif;text-align:center;padding:6px 0;background:var(--bg3);color:var(--fg3);overflow:hidden;text-overflow:ellipsis}
+.ladder span.base{outline:1px dashed var(--fg3);outline-offset:-1px}
+.ladder span.on{background:var(--grad);color:#fff}
+.empty{color:var(--fg3);font-size:15px}
+.sec{font-size:13px;color:var(--fg3);margin:0}
+table.gap{width:100%;border-collapse:collapse;font-size:14px}
+table.gap th,table.gap td{text-align:left;padding:8px 6px;border-bottom:0.75pt solid var(--bg2)}
+table.gap th{font:600 11px 'Open Sans',sans-serif;color:var(--fg3);text-transform:uppercase;letter-spacing:.05em}
+.lnk{border:0;background:none;padding:0;color:var(--zk-red);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.disc{font:400 12px/1.5 'Open Sans',sans-serif;color:var(--fg3);margin:14px 0 0}
+</style>
+<section class="band" id="v-diagnostic" hidden>
+<div class="wrap">
+<div class="vhead">
+<div><h2><i class="dot"></i>Diagnostic du cycle de livraison</h2><p>Chaque étape est rattachée à des registres, chaque registre à des responsabilités, chaque responsabilité à un niveau du système viable. Douleurs et cas d'usage IA font remonter des propositions pour les ateliers.</p></div>
+<div class="tools">
+<label class="tog" id="hypWrap"><input type="checkbox" id="showHyp"> Montrer les hypothèses</label>
+<button class="btn" id="demo">Charger le scénario fictif</button>
+<button class="btn" id="reset">Vider</button>
+<button class="btn" id="export" title="Télécharge le diagnostic en JSON sur ce poste">Exporter</button>
+<button class="btn" id="import" title="Charge un diagnostic exporté : remplacer ou fusionner">Importer…</button>
+<input type="file" id="impFile" accept="application/json,.json" hidden>
+</div>
+</div>
+<div class="banner" id="banner"></div>
+<div class="dg">
+<section class="pan" aria-label="Revue PDLC">
+<div class="ph"><h3><i class="dot"></i>Revue PDLC</h3><small>Douleur 0 à 3 · IA oui ou non</small></div>
+<div id="steps"></div>
+</section>
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+<section class="pan" aria-label="Graphe de justification">
+<div class="ph"><h3><i class="dot"></i>Graphe de justification</h3><small>Sélectionnez un nœud pour suivre son chemin</small></div>
+<div class="gwrap"><svg id="graph" role="img" aria-label="Étapes, registres, responsabilités et niveaux du système viable"></svg></div>
+<div class="key"><span><i class="kd" style="background:var(--zk-red)"></i>douleur 2 ou 3</span><span><i class="kd" style="background:#1d6fd6"></i>hypothèse consultant</span><span><i class="kd" style="background:var(--fg2)"></i>renseignée, douleur 0 ou 1</span><span><i class="kd" style="border:1.5px solid var(--muted)"></i>non renseignée</span><span><i class="bars b3"><i></i><i></i><i></i></i>charge d'une responsabilité</span></div>
+</section>
+<section class="pan" aria-label="Ateliers">
+<div class="wtabs" role="tablist" id="wtabs"></div>
+<div class="wbody" id="wbody"></div>
+</section>
+</div>
+</div>
+<p class="disc">Règles de charge et correspondances étape, registre, responsabilité : hypothèses à titre d'indication, à challenger. Le scénario fictif ne contient aucune donnée client. Évitez les noms de personnes : utilisez un rôle ou des initiales.</p>
+</div>
+</section>
+
+<style>
+#v-raconter{padding-top:14px}
+/* Diagnostic, écran large : outils sur la ligne du titre, alignés à droite ; description dessous */
+@media (min-width:1200px){
+ #v-diagnostic .vhead{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+ #v-diagnostic .vhead>div:first-child{display:contents}
+ #v-diagnostic .vhead h2{grid-column:1;grid-row:1;min-height:40px}
+ #v-diagnostic .vhead p{grid-column:1/-1;grid-row:2}
+ #v-diagnostic .vhead .tools{grid-column:2;grid-row:1;justify-content:flex-end}
+}
+#v-raconter .vhead{margin-bottom:10px;align-items:center}
+#v-raconter .vhead h2{font-size:clamp(20px,2.2vw,24px)}
+.dstat{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;font-size:14px;color:var(--fg2)}
+.dstat i{margin-top:.48em}
+.dstat i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dstat[data-s=ok] i{background:#2e9d5b}.dstat[data-s=stale] i{background:#d18a00}.dstat[data-s=err] i{background:var(--zk-red)}
+.dstage{width:min(100%,calc((100dvh - 232px)*16/9));min-width:min(100%,480px);aspect-ratio:16/9;margin:0 auto;background:#f2effa;border:0.75pt solid var(--bg2);box-shadow:var(--soft)}
+.dstage iframe{display:block;width:100%;height:100%;border:0}
+/* Téléphone couché : le deck prend tout l'écran, la taille pour laquelle ses cartes sont réglées */
+@media(max-height:560px) and (orientation:landscape){.dstage{width:100vw;min-width:0;height:100dvh;aspect-ratio:auto;margin-left:calc(50% - 50vw);border:0}}
+/* Téléphone debout : une zone haute, où le deck passe de lui-même à sa version de lecture et invite à tourner l'écran */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:700px){.dstage{width:100%;min-width:0;height:max(420px,calc(100dvh - 180px));aspect-ratio:auto}}
+</style>
+<section class="band" id="v-raconter" hidden>
+<div class="wrap">
+<div class="vhead">
+<div><h2><i class="dot"></i>Raconter le modèle</h2><p class="dstat" id="dstat" data-s="wait" aria-live="polite"><i></i><span></span></p></div>
+<div class="tools"><label class="tog" title="Aucun rechargement automatique pendant la présentation"><input type="checkbox" id="freeze"> Figer le deck</label><button class="btn pri" id="refresh">Rafraîchir</button></div>
+</div>
+<div class="dstage" id="deckHost"></div>
+<p class="disc">Le deck «&nbsp;The Augmented PDLC&nbsp;» en 3D, alimenté par le diagnostic. Flèches du clavier, flèches du deck ou balayage pour avancer ; le bouton plein écran est en bas à gauche du deck. L'étape 3 pose le modèle opératoire en système viable, niveau par niveau ; sélectionnez-y une responsabilité pour ouvrir sa fiche. Les étapes 14 (responsabilités sur le moteur), 15 (synthèse du système viable et charge) et 17 (conclusions) suivent le diagnostic, hypothèses du consultant comprises. Charges et règles de charge : hypothèses à titre d'indication, ETP à calibrer. Les pièces du moteur attribuées à Convergence Arbitrator, Capability Librarian et Model &amp; Supply Chain Risk Officer sont des hypothèses.</p>
+</div>
+</section>
+</main>
+
+<style>
+.foot{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px) 24px}
+.foot div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2pt solid var(--zk-red);padding-top:10px;font:300 11px/1.4 'Open Sans',sans-serif;color:var(--fg3)}
+</style>
+<footer class="foot"><div><span>© ZENIKA 2026 · Tous droits réservés</span><span>Augmented PDLC Kit · POC</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:4px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg1);color:var(--fg1);box-shadow:0 1.8pt 3pt rgba(0,0,0,.35)}
+dialog[open]{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.mh{position:sticky;top:0;background:var(--bg1);display:flex;gap:12px;align-items:start;justify-content:space-between;padding:20px 20px 14px;border-bottom:2pt solid var(--zk-red);z-index:1}
+.mh h2{font-size:clamp(22px,3vw,28px);line-height:1.2}
+.kick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kick span{display:inline-flex;align-items:center;gap:6px;font:600 11px/1.3 'Open Sans',sans-serif;color:var(--fg2);background:var(--bg3);border-radius:999px;padding:4px 10px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg3);font-size:22px;line-height:1}
+.mb{padding:18px 20px 24px}
+.lead{font-size:19px;line-height:1.45;margin:0 0 16px;font-weight:300;color:var(--fg2)}
+.mb h3{font-size:16px;margin:20px 0 8px}
+.mb ul{margin:0;padding:0;list-style:none}
+.mb li{margin:4px 0;padding-left:18px;position:relative}
+.mb li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{border:0.75pt solid var(--bg2);padding:14px}
+.box.dod{background:var(--bg2)}
+.box h3{margin-top:0}
+.box p{margin:0}
+.here{margin-top:22px;background:#fdeef0;padding:14px 16px}
+.here h3{margin-top:0;display:flex;gap:8px;align-items:center}
+.here input{border:0.75pt solid var(--muted);border-radius:4px;padding:6px 8px;font-size:16px;width:220px;max-width:100%;background:var(--bg1)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="mh"><div><div class="kick" id="dk"></div><h2 id="dt"></h2></div><button class="x" id="dx" aria-label="Fermer">×</button></div>
+<div class="mb" id="db"></div>
+</dialog>
+
+<script>
+{
+/* ---------- Référentiel ---------- */
+const WL={1:'Vague 1 - obligatoire',2:'Vague 2 - passage à l\'échelle',3:'Vague 3 - industrialisation'};
+const STEPS=[
+ {id:'stories',label:"Écriture de stories",reg:['intent']},
+ {id:'scen',label:"Scénarios de tests, cas limites",reg:['intent','contracts']},
+ {id:'design',label:"Design code / Archi",reg:['knowledge','intent']},
+ {id:'adr',label:"Cartographie ADR / C4",reg:['knowledge']},
+ {id:'repo',label:"Stockage du code",reg:['knowledge','operations']},
+ {id:'code',label:"Écriture de code",reg:['intent','knowledge']},
+ {id:'tests',label:"Écriture de tests",reg:['contracts']},
+ {id:'third',label:"Gestion des 3rd party",reg:['contracts','operations'],orphan:'Sécurité / licences'},
+ {id:'commit',label:"Commit / push",reg:['operations'],trace:true},
+ {id:'qgate',label:"Quality & security gate",reg:['contracts'],gate:true},
+ {id:'merge',label:"Merge",reg:['operations'],gate:true},
+ {id:'release',label:"Release",reg:['operations'],gate:true,trace:true},
+ {id:'recette',label:"Recette",reg:['intent','contracts'],gate:true,orphan:'Métier / QA'},
+ {id:'bin',label:"Stockage des binaires",reg:['operations']},
+ {id:'deploy',label:"Deploy",reg:['operations']},
+ {id:'netmap',label:"Cartographie flux réseau",reg:['knowledge'],orphan:'Ops / réseau'},
+ {id:'secrets',label:"Variables / certificats",reg:['operations'],orphan:'Sécurité'},
+ {id:'run',label:"Run",reg:['operations']},
+ {id:'obs',label:"Observability (SLA/SLO/SLI)",reg:['contracts','operations']},
+ {id:'data',label:"Data management",reg:['knowledge'],orphan:'Data'},
+ {id:'incident',label:"Incident",reg:['operations','knowledge'],trace:true}
+];
+const LEVERS=[
+ {id:'intent',label:'Intent',sub:'specs, critères'},
+ {id:'knowledge',label:'Knowledge',sub:'savoir, hygiène'},
+ {id:'operations',label:'Operations',sub:'enchaînements'},
+ {id:'contracts',label:'Contracts',sub:'vérifs, seuils'},
+ {id:'gate',label:'Gates',sub:'points de décision'},
+ {id:'agent',label:'Agents IA',sub:'usages retenus'}
+];
+const R={
+spec:{n:'Specification Engineer',w:1,a:'Équipe',e:'~0,35 ETP par équipe',at:'ops',via:['intent'],
+prof:['Product Owner','Business Analyst','Architecte','Dev senior'],
+purpose:"Transforme l'intention produit en spécification vérifiable par une machine ; aucune génération tant qu'une question reste ouverte",
+parts:['register:intent','phase:design','layer:L2'],
+m:'Transformer l\'intention produit en spécification vérifiable par une machine, plutôt qu\'en document lisible seulement par des humains.',
+why:'Les agents n\'exécutent bien une spécification que si l\'ambiguïté a déjà été levée. Sinon, la vitesse de génération augmente, mais l\'incertitude et le rework augmentent encore plus vite.',
+gov:['Spécifications exécutables','Critères d\'acceptation formalisés','Invariants métier','Cas limites'],
+dod:['Definition of Ready Build','Aucune tâche n\'entre en génération si la spécification n\'est pas vérifiable ou si des questions restent ouvertes.'],
+caps:['Spécification formelle : Gherkin, JSON Schema, OpenAPI','Décomposition de l\'intention en composants exécutables','Modélisation des contraintes : invariants et cas limites','Discipline de précision : lever l\'ambiguïté avant génération'],
+risks:['Ambiguïtés fonctionnelles en cascade','Sorties générées incohérentes','Arbitrages fonctionnels trop tardifs','Explosion de l\'effort de revue','Erreurs découvertes seulement à l\'implémentation']},
+context:{n:'Context Engineer',w:1,a:'Équipe',e:'~0,25 ETP par équipe',at:'ops',via:['knowledge'],
+prof:['Business Analyst senior','Tech Lead','Dev senior'],
+purpose:'Tient ce que savent les agents sourcé, daté et réutilisable ; aucun item sans contexte gouverné',
+parts:['layer:L5','register:knowledge','register:contracts'],
+m:'Maintenir le corpus de connaissances qui rend une demande exécutable par un agent IA, sans redécouverte ni réinterprétation à chaque fois.',
+why:'La limite n\'est plus la production de code. L\'enjeu devient une connaissance structurée, gouvernée, cohérente et exploitable par les agents. Sans ce socle, les agents produisent des sorties cohérentes qui ignorent les règles métier et les décisions passées.',
+gov:['Glossaire métier','Architecture Decision Records (ADR)','Modèles de données et schémas','Contrats d\'interface','Règles métier','Fraîcheur, indexation et non-contradiction du contexte'],
+dod:['Definition of Ready Discovery et Spécification','Aucun item n\'entre en delivery si le contexte disponible n\'est pas sourcé, daté et réutilisable.'],
+caps:['Modélisation de domaine et bounded contexts','Ingénierie documentaire','Retrieval : recherche vectorielle et récupération de contexte','Gouvernance : rejeter les sources non gouvernées'],
+risks:['Sorties techniquement correctes mais déconnectées du domaine','Contexte recopié à la main à chaque session','Prolifération de sources contradictoires','Connaissance fragmentée']},
+orchestrator:{n:'Agentic Workflow Orchestrator',w:2,a:'Équipe',e:'~0,30 ETP, tournant entre 2 à 3 membres',at:'ops',via:['operations'],
+prof:['Tech Lead','Staff Engineer','Profil DevOps / Ops'],
+purpose:'Découpe le travail entre agents, conçoit les chaînes d\'exécution et décide où les personnes relisent',
+parts:['layer:L6','layer:L1'],
+m:'Concevoir et maintenir les chaînes d\'activités exécutées par les agents, y compris le routage des revues et la logique d\'orchestration.',
+why:'Plusieurs agents exécutent en parallèle, génèrent des alternatives et relisent. Sans gouvernance de l\'exécution, on livre plus vite tout en augmentant la variabilité, la duplication et les coûts.',
+gov:['Modèle de décomposition des tâches','Points de revue explicites','Budgets d\'itération','Workflows d\'exécution'],
+dod:['Definition of Done Build','Les chaînes suivent le workflow attendu, incluent des résultats de revue explicites et respectent les standards d\'orchestration.'],
+caps:['Décomposition de workflows','Context engineering : structurer les entrées des agents','Prompt system engineering','Orchestration d\'outils : MCP et intégrations','Exécution consciente des coûts'],
+risks:['Chacun recrée son propre workflow','Qualité très variable selon les features','Modèles coûteux choisis par défaut','Problèmes découverts après le sprint']},
+guarantor:{n:'Decision Guarantor',w:1,a:'Équipe',e:'~0,15 ETP par équipe, nommé et accrédité',at:'ops',via:['gate'],
+prof:['Tech Lead','Expert métier','Responsable qualité'],
+purpose:'Signe chaque gate en son nom, sur les preuves ; jamais délégué',
+parts:['gates'],
+m:'Porter une responsabilité personnelle, nominative et traçable sur ce qui part en production. C\'est la seule Definition of Done non automatisable de la chaîne.',
+why:'L\'automatisation accélère la livraison, mais la responsabilité ne se délègue pas à un agent. Il faut un propriétaire désigné qui accepte formellement ce qui entre en production.',
+gov:['Attestation de mise en production','Liste locale des décisions non délégables à un agent'],
+dod:['Décision de mise en production','Signature nominative et accréditée. Jamais tournante, jamais déléguée dynamiquement.'],
+caps:['Expertise métier approfondie','Capacité documentée à refuser','Compréhension du cadre de responsabilité'],
+risks:['Responsabilité diluée','Aucun responsable identifié pendant un incident','« L\'agent l\'a généré » devient une justification acceptée']},
+evaluation:{n:'Evaluation Engineer',w:1,a:'Pool partagé',e:'~0,50 ETP mutualisé, ~0,25 par équipe',at:'audit',via:['contracts'],
+prof:['QA / SDET','Test engineer','Développeur fonctionnel senior','UX researcher expérimenté'],
+purpose:'Prouve que ce que produisent les agents reste bon dans la durée, sur N exécutions et contre un golden dataset',
+parts:['layer:L8','layer:L9'],
+m:'Prouver qu\'une capacité livrée se comporte de façon stable et satisfait la Definition of Done, au-delà d\'un simple test binaire.',
+why:'Les sorties deviennent non déterministes : une seule exécution de test ne suffit plus. Il faut démontrer que le comportement attendu tient sur plusieurs exécutions.',
+gov:['Golden datasets versionnés','Harness d\'évaluation','Seuils d\'acceptation','Suites de non-régression comparables'],
+dod:['Definition of Done Verify','N exécutions, conformité au-dessus du seuil, aucune régression sur le golden dataset.'],
+caps:['Plan d\'expérience','Statistiques élémentaires et ingénierie de test','Lecture critique des sorties de modèles'],
+risks:['Definition of Done devenue subjective','Retour de la recette manuelle','Régressions comportementales non détectées','Baisse de confiance dans les sorties générées']},
+agentops:{n:'AgentOps',w:2,a:'Pool partagé',e:'1 à 2 ETP pour 5 équipes',at:'coord',via:['agent'],
+prof:['Platform Engineer','SRE','Profil outillage'],
+purpose:'Tient les agents et leurs outils enregistrés, versionnés, réversibles et en service',
+parts:['layer:L4','layer:L6'],
+m:'Fournir aux équipes une capacité agentique stable, versionnée et réversible.',
+why:'Les produits dépendent de modèles, de prompts, de gateways et d\'infrastructures d\'agents qui doivent rester stables, observables et réversibles.',
+gov:['Serveurs MCP','Gateway et quotas','Secrets','Versions des modèles et des prompts système','Procédure de rollback'],
+dod:['Definition of Done Run','Sans capacité disponible et versionnée, aucune Definition of Ready renforcée n\'est atteignable.'],
+caps:['Ingénierie de fiabilité : SRE et sécurité','Gestion des dépendances aux modèles','Observabilité des systèmes non déterministes'],
+risks:['Des changements de modèle modifient silencieusement la production','Causes racines difficiles à trouver','Rollbacks impossibles']},
+finops:{n:'AI FinOps Lead',w:3,a:'Gouvernance',e:'~0,30 ETP, central',at:'control',via:['agent'],
+prof:['Cloud FinOps','Contrôle de gestion IT','Profil plateforme'],
+purpose:'Relie la dépense en tokens à ce qu\'elle livre, chaque budget avec un responsable',
+parts:['layer:L7','layer:L3'],
+m:'Donner de la visibilité et arbitrer l\'économie d\'exécution de la livraison assistée par IA.',
+why:'Les gains de productivité doivent se traduire en valeur durable. Sans pilotage économique, ils se font au détriment des marges.',
+gov:['Budgets de consommation','Coût par équipe et par feature','Arbitrage de classe de modèle','Cibles de niveau de qualité'],
+dod:['Definition of Done Build','L\'exécution démontre un coût mesuré, le respect de l\'enveloppe et des exceptions justifiées.'],
+caps:['Modélisation des coûts unitaires','Gouvernance économique','Arbitrage qualité contre coût','Gouvernance du choix des modèles'],
+risks:['Modèles coûteux devenus le choix par défaut','Productivité au détriment des marges','Aucune visibilité du coût par feature']},
+audit:{n:'Trace & Audit Steward',w:3,a:'Gouvernance',e:'~0,5 ETP, au niveau de l\'organisation',at:'audit',via:['gate','agent'],
+prof:['Data Engineer','DPO opérationnel','Qualité / conformité'],
+purpose:'Sait dire qui a fait quoi, personne ou agent, sous quelle identité, sans créer de passif réglementaire',
+parts:['spine'],
+m:'Transformer les traces d\'exécution en actif auditable et réinjectable, sans créer de passif réglementaire.',
+why:'Les décisions futures s\'appuient sur un historique auditable. Sans propriétaire, la logique des décisions disparaît avec le temps.',
+gov:['Schéma de trace','Politique de rétention et de pseudonymisation','Boucle des traces vers l\'amélioration des skills'],
+dod:['Definition of Done Learn','Les traces d\'itération sont exploitables et ont produit une promotion ou une dépréciation.'],
+caps:['Data engineering','RGPD et audit','Conception de boucles de feedback'],
+risks:['Logique de décision impossible à reconstituer','Traces inexploitables','Exposition réglementaire sur les données tracées']},
+convergence:{n:'Convergence Arbitrator',w:2,a:'Gouvernance',e:'~2 h par semaine, board de 4 à 6 personnes',at:'control',via:['knowledge'],
+prof:['Architectes','Enterprise Architect'],
+purpose:'Fait converger les options générées vers une architecture partagée ; décide ce qui s\'industrialise, se mutualise ou s\'arrête',
+parts:['layer:L12','phase:design'],
+m:'Faire converger le nombre croissant d\'options générées par les équipes vers une architecture cohérente, scalable et partagée.',
+why:'Les agents multiplient la capacité de production. L\'enjeu n\'est plus de générer des options mais de converger, et de décider ce qui doit être industrialisé, mutualisé ou arrêté.',
+gov:['Critères de passage à l\'échelle','Registre des solutions en doublon','Décisions d\'arrêt et leur suivi'],
+dod:['Definition of Done Design','ADR documenté, alternatives rejetées documentées, aucun doublon connu.'],
+caps:['Gouvernance d\'architecture','Décision : arrêter ce qui duplique','Évaluation de la scalabilité','Autorité organisationnelle'],
+risks:['Plusieurs implémentations du même service','Coûts de maintenance en hausse','Optimisation locale au détriment du global']},
+librarian:{n:'Capability Librarian',w:2,a:'Équipe',e:'0,5 à 1 ETP selon les équipes servies',at:'coord',via:['knowledge'],
+prof:['Knowledge Manager','Repository Architect','Champions IA'],
+purpose:'Gouverne la promotion des savoirs locaux en actifs partagés, et leur dépréciation',
+parts:['layer:L5','layer:L7'],
+m:'Gouverner la promotion des connaissances locales en connaissances partagées, ainsi que leur dépréciation.',
+why:'L\'apprentissage doit devenir délibéré, gouverné et traçable pour être réutilisé à l\'échelle. Sans propriétaire, le savoir reste local.',
+gov:['Banque de skills','Taxonomie','Critères de promotion local vers partagé','Cycle de dépréciation'],
+dod:['Definition of Done Learn','Chaque étape qui résout un actif passe par le référentiel gouverné.'],
+caps:['Curation et arbitrage documentaire','Qualité de la connaissance selon le niveau de récursion'],
+risks:['Capacités quasi dupliquées','Savoir précieux qui reste local','Mémoire organisationnelle qui se dégrade']},
+risk:{n:'Model & Supply Chain Risk Officer',w:3,a:'Gouvernance',e:'0,3 à 0,5 ETP, central',at:'supervise',via:['agent'],
+prof:['Risk Officer','Enterprise Architect','Achats IT'],
+purpose:'Anticipe les ruptures liées aux modèles, licences, réglementation et dépendances fournisseurs',
+parts:['layer:L3','layer:L10'],
+m:'Anticiper les ruptures externes liées aux nouveaux modèles, aux licences, à la réglementation et à la dépendance fournisseur.',
+why:'La chaîne dépend de modèles et de fournisseurs externes. Leur évolution, leur coût et leur cadre réglementaire doivent être surveillés avant qu\'ils ne s\'imposent.',
+gov:['Veille modèles','Matrice de dépendance et de réversibilité','Conformité AI Act et sectorielle','Évaluation comparative des modèles'],
+dod:['Condition d\'adoption','Conditionne l\'adoption de tout nouveau modèle ou fournisseur dans la chaîne.'],
+caps:['Veille technologique','Analyse du risque fournisseur','Analyse réglementaire : AI Act'],
+risks:['Une dépendance fournisseur non réversible découverte au renouvellement, sans levier de négociation']}
+};
+const RK=Object.keys(R);
+const E={
+env:{t:'Environnement',s:'Hors système',d:'Tout ce que le système doit absorber pour rester viable : besoins métier, écosystème IA, réglementation, partenaires.',l:['Alimente directement les opérations','Est observé et interprété par la gouvernance, au niveau Supervise'],r:[]},
+gov:{t:'Governance',s:'S2 à S5',d:'Les quatre niveaux qui permettent aux équipes de fonctionner ensemble : coordonner, contrôler, superviser, gouverner.',l:['Govern : identité et seuils non délégables','Supervise : regard vers l\'extérieur et le futur','Control : allocation et arbitrage','Coordinate : capacité partagée entre équipes'],r:['risk','finops','convergence','agentops','librarian']},
+govern:{t:'Govern',s:'S5 · Identité',d:'Fixe ce qui ne se négocie pas : classification des données et seuils de décision humaine. Jamais délégué à un agent.',l:['Pas de nouveau rôle : assigné à l\'instance de direction','Reçoit directement le canal de contournement pour les problèmes critiques','Porte les niveaux de délégation de l\'atelier 2'],r:[]},
+supervise:{t:'Supervise',s:'S4 · Intelligence',d:'Regarde l\'environnement et anticipe : inventaire des modèles, réversibilité des fournisseurs, conformité.',l:['Inventaire des modèles','Réversibilité des fournisseurs','Conformité réglementaire'],r:['risk']},
+control:{t:'Control',s:'S3 · Contrôle',d:'Alloue les ressources et arbitre la convergence entre équipes, au sein du Design Board.',l:['Allocation des ressources','Arbitrage de convergence','Design Board'],r:['finops','convergence']},
+coord:{t:'Coordinate',s:'S2 · Coordination',d:'Évite les oscillations entre équipes grâce à une base commune : capacité partagée, référentiels, promotion de la connaissance.',l:['Plateforme agentique partagée','Référentiels communs','Promotion de la connaissance locale vers le partagé'],r:['agentops','librarian']},
+audit:{t:'Continuous Audit',s:'S3* · Audit',d:'Vérifie directement dans les opérations ce que le reporting ne montre pas : preuves, traçabilité et rejeu des décisions.',l:['Preuves de conformité','Traçabilité','Rejeu des décisions'],r:['evaluation','audit']},
+ops:{t:'Operations',s:'S1 · Opérations',d:'Les feature teams qui livrent, toutes sur le même modèle opératoire, dans une structure récursive.',l:['Responsabilités embarquées dans chaque équipe','Chaque équipe est elle-même un système viable'],r:['orchestrator','guarantor','context','spec']},
+fta:{t:'Feature team A',s:'S1 · Équipe type',d:'L\'équipe de référence : elle embarque les responsabilités nécessaires pour livrer avec des agents.',l:[],r:['orchestrator','guarantor','context','spec']},
+ftb:{t:'Feature team B',s:'S1',d:'Même modèle opératoire que l\'équipe A, responsabilités fléchées selon la composition de l\'équipe.',l:[],r:['orchestrator','guarantor','context','spec']},
+ftc:{t:'Feature team C',s:'S1 · Récursivité',d:'Chaque équipe reproduit le modèle et peut être lue comme un système viable complet.',l:[],r:['orchestrator','guarantor','context','spec']},
+obs:{t:'Observed and interpreted',s:'Flux',d:'Canal bidirectionnel entre l\'environnement et la gouvernance, au niveau Supervise : ce qui change à l\'extérieur est observé, interprété, puis remonté.',l:[],r:['risk']},
+byp:{t:'Bypass des couches intermédiaires',s:'Flux · Canal d\'alerte',d:'Pour les problèmes critiques, les opérations remontent directement au niveau Govern. C\'est le canal d\'alerte du système viable.',l:['Problèmes critiques uniquement','Ne dépend d\'aucun relais'],r:[]}
+};
+const VSM=[{id:'ops',c:'S1',n:'Operations'},{id:'coord',c:'S2',n:'Coordinate'},{id:'control',c:'S3',n:'Control'},{id:'audit',c:'S3*',n:'Continuous Audit'},{id:'supervise',c:'S4',n:'Supervise'},{id:'govern',c:'S5',n:'Govern'}];
+const LADDER=['Tell','Sell','Consult','Agree','Advise','Inquire','Delegate'];
+const DECISIONS=[
+ {id:'d1',label:'Créer ou modifier une Decision Directive',steps:['design','adr','stories'],base:3},
+ {id:'d2',label:'Changer un seuil de contrat',steps:['qgate','tests','obs'],base:2},
+ {id:'d3',label:'Déclarer une exception',steps:['qgate','merge','release','recette'],base:4},
+ {id:'d4',label:'Déprécier un artefact',steps:['adr','netmap','data'],base:4},
+ {id:'d5',label:'Accepter une mise à jour proposée par un agent',steps:'IA',base:3},
+ {id:'d6',label:'Passer un runbook en exécution autonome',steps:['deploy','run','incident','secrets'],base:2}
+];
+const RITUALS=[
+ {id:'r1',label:'Nexus check',on:'Refinement',resp:['spec'],at:'ops',steps:['stories','scen']},
+ {id:'r2',label:'Definition of Done enrichie',on:'Definition of Done',resp:['evaluation','guarantor'],at:'ops',steps:['tests','qgate','recette']},
+ {id:'r3',label:'Boucle Ship',on:'Review et rétro',resp:['guarantor'],at:'ops',steps:['merge','release','deploy']},
+ {id:'r4',label:'Boucle Sync',on:'Post-mortem',resp:['orchestrator','agentops'],at:'coord',steps:['incident','run','obs']},
+ {id:'r5',label:'Boucle Shape',on:'Discovery mensuelle',resp:['spec','convergence'],at:'supervise',steps:[],outside:true},
+ {id:'r6',label:'Revue des périmés',on:'Mensuelle',resp:['context','librarian'],at:'coord',steps:['adr','design','netmap','data']},
+ {id:'r7',label:"Circuit d'exception",on:'Asynchrone',resp:['guarantor'],at:'byp',steps:['qgate','release','recette']}
+];
+const DEMO={
+ hyp:{stories:{d:2,ia:'oui',note:'Stories rédigées par le PO seul, critères souvent implicites'},scen:{d:2},tests:{d:2,ia:'oui',note:'Couverture faible sur le legacy'},qgate:{d:3,ia:'oui',note:'Analyse bloquante contournée en fin de sprint'},recette:{d:3,note:'Recette manuelle, 2 jours par release'},adr:{d:2,note:'Pas d\'ADR depuis la refonte'},deploy:{d:1},incident:{d:1},data:{d:2},third:{d:2,note:'Dépendances non inventoriées'}},
+ client:{stories:{d:2,ia:'oui',note:'On aimerait générer un premier jet de stories'},qgate:{d:2,ia:'oui'},recette:{d:1,note:'La recette va mieux depuis l\'automatisation partielle'},incident:{d:3,note:'Escalades la nuit, pas de post-mortem formalisé'},run:{d:2},code:{d:1,ia:'oui'},adr:{d:2},design:{d:2,ia:'oui',note:'Plusieurs équipes réécrivent les mêmes briques'}}
+};
+
+/* ---------- État ---------- */
+const KEY='augmented-pdlc-kit-v1';
+const VIEWS=['diagnostic','raconter'];
+const blank=()=>({mode:'prep',showHyp:true,hyp:{},client:{},names:{},sel:null,tab:'hats',view:'raconter',chosen:false,freeze:false,deckHash:''});
+let S=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Calcul ---------- */
+const has=v=>v&&(v.d!=null||v.ia!=null||(v.note&&v.note.trim()));
+function valOf(id,how){
+ if(how==='prep'){const v=S.hyp[id];return has(v)?Object.assign({},v,{src:'hyp'}):null}
+ const c=S.client[id];if(has(c))return Object.assign({},c,{src:'client'});
+ const h=S.hyp[id];if((how==='final'||S.showHyp)&&has(h))return Object.assign({},h,{src:'hyp'});
+ return null;
+}
+const weight=v=>v?1+(v.d||0)+(v.ia==='oui'?1:0):0;
+function levers(st,v){const L=st.reg.slice();if(st.gate)L.push('gate');if(v&&v.ia==='oui')L.push('agent');return L}
+function compute(how){
+ how=how||S.mode;
+ const vals={};STEPS.forEach(s=>vals[s.id]=valOf(s.id,how));
+ const resp={};
+ RK.forEach(k=>{
+  const r=R[k],contrib=[];
+  STEPS.forEach(s=>{
+   const v=vals[s.id],w=weight(v);if(!w)return;
+   const L=levers(s,v);let via=L.filter(l=>r.via.includes(l));
+   if(k==='audit')via=(v.ia==='oui'&&(s.gate||s.trace))?via:[];
+   if(k==='convergence')via=['design','adr','code'].includes(s.id)?via:[];
+   if(k==='librarian')via=v.ia==='oui'?via:[];
+   if(k==='risk'&&['third','data','secrets'].includes(s.id)&&!via.length)via=[s.reg[0]];
+   if(via.length)contrib.push({step:s,v,w,via});
+  });
+  contrib.sort((a,b)=>b.w-a.w);
+  resp[k]={contrib,load:contrib.reduce((a,c)=>a+c.w,0)};
+ });
+ const lvl={};VSM.forEach(x=>lvl[x.id]=0);RK.forEach(k=>lvl[R[k].at]+=resp[k].load);
+ return {vals,resp,lvl};
+}
+const level=l=>l>=10?[3,'Charge forte']:l>=5?[2,'Charge moyenne']:l>0?[1,'Charge faible']:[0,'En attente'];
+const lvlAgg=l=>l>=20?3:l>=8?2:l>0?1:0;
+
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=n=>`<i class="bars b${n}" aria-hidden="true"><i></i><i></i><i></i></i>`;
+const wclass=k=>'w'+R[k].w;
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+let C=compute();
+
+function chipHtml(k){const n=level(C.resp[k].load)[0];return `<button class="chip" data-role="${k}"><i class="wd ${wclass(k)}"></i>${esc(R[k].n)}${n?bars(n):''}</button>`}
+document.body.classList.add('load');
+
+/* ---------- Fiches ---------- */
+const dlg=$('#dlg'),dk=$('#dk'),dt=$('#dt'),db=$('#db');let hist=[];
+const show=()=>{dlg.scrollTop=0;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+const backBtn=()=>hist.length>1?`<button class="btn" data-back>← Retour</button>`:'';
+const pathTxt=c=>`<b>${esc(c.step.label)}</b> (poids ${c.w}${c.v.src==='hyp'?', hypothèse':''}) par ${c.via.map(l=>LEVERS.find(x=>x.id===l).label).join(' + ')}`;
+function openRole(k){
+ const r=R[k],rc=C.resp[k],n=level(rc.load);hist.push(['r',k]);
+ dk.innerHTML=`<span><i class="wd ${wclass(k)}" style="width:10px;height:10px"></i>${esc(WL[r.w])}</span><span>${esc(r.a)}</span><span>${esc(r.e)} · à calibrer</span>`;
+ dt.textContent=r.n;
+ const rits=RITUALS.filter(x=>x.resp.includes(k));
+ db.innerHTML=`<p class="lead">${esc(r.m)}</p><h3>Pourquoi cette responsabilité</h3><p style="margin:0">${esc(r.why)}</p>
+ <div class="two" style="margin-top:16px"><div class="box dod"><h3>Porte : ${esc(r.dod[0])}</h3><p>${esc(r.dod[1])}</p></div><div class="box"><h3>Gouverne</h3>${li(r.gov)}</div></div>
+ <h3>Capacités clés</h3>${li(r.caps)}
+ <h3>Risques si personne ne la porte</h3>${li(r.risks)}
+ <h3>Profils suggérés, à titre indicatif</h3><div class="chips">${r.prof.map(p=>`<span class="chip plain">${esc(p)}</span>`).join('')}</div>
+ ${rits.length?`<h3>Rituels où elle intervient</h3>${li(rits.map(x=>x.label+', greffé sur '+x.on))}`:''}
+ <div class="here"><h3><i class="dot"></i>Dans le diagnostic en cours</h3>
+ <p style="margin:0 0 8px"><b>${n[1]}${rc.load?' · '+rc.load:''}</b>${rc.load?' : '+rc.contrib.slice(0,3).map(pathTxt).join(' ; ')+(rc.contrib.length>3?` ; et ${rc.contrib.length-3} autre(s)`:''):'. Aucune étape renseignée ne l\'alimente pour l\'instant.'}</p>
+ <label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px">Porteur (rôle ou initiales) <input id="nm-dlg" data-name="${k}" value="${esc(S.names[k]||'')}"></label></div>
+ <div class="acts"><button class="btn" data-el="${r.at}">Voir son niveau : ${esc(E[r.at].t)}</button><button class="btn pri" data-goto="diag" data-sel="r:${k}">Voir dans le diagnostic</button>${backBtn()}</div>`;
+ show();
+}
+function openEl(k){
+ const e=E[k];hist.push(['e',k]);
+ dk.innerHTML=`<span>${esc(e.s)}</span>${C.lvl[k]!=null?`<span>Charge cumulée ${C.lvl[k]}</span>`:''}`;dt.textContent=e.t;
+ const rits=RITUALS.filter(x=>x.at===k||(k==='gov'&&['coord','control','supervise','govern'].includes(x.at)));
+ const decs=k==='govern'?DECISIONS:[];
+ db.innerHTML=`<p class="lead">${esc(e.d)}</p>${e.l.length?`<h3>À retenir</h3>${li(e.l)}`:''}${e.r.length?`<h3>Responsabilités à ce niveau</h3><div class="chips">${e.r.map(chipHtml).join('')}</div>`:''}
+ ${rits.length?`<h3>Rituels rattachés</h3>${li(rits.map(x=>x.label+', greffé sur '+x.on))}`:''}
+ ${decs.length?`<h3>Décisions à placer sur l'échelle de délégation (atelier 2)</h3>${li(decs.map(x=>x.label))}`:''}
+ <div class="acts">${VSM.some(x=>x.id===k)?`<button class="btn pri" data-goto="diag" data-sel="v:${k}">Voir dans le diagnostic</button>`:''}${backBtn()}</div>`;
+ show();
+}
+function route(t){const r=t.closest('[data-role]');if(r){openRole(r.dataset.role);return true}const el=t.closest('[data-el]');if(el&&E[el.dataset.el]){openEl(el.dataset.el);return true}return false}
+db.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-back]')){hist.pop();const p=hist.pop();p[0]==='r'?openRole(p[1]):openEl(p[1]);return}
+ const g=ev.target.closest('[data-goto]');if(g){close();S.sel=g.dataset.sel;setView('diagnostic');window.scrollTo(0,0);return}
+ if(ev.target.closest('input'))return;
+ route(ev.target);
+});
+db.addEventListener('change',ev=>{const i=ev.target.closest('[data-name]');if(i)setName(i.dataset.name,i.value)});
+const close=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}hist=[]};
+$('#dx').addEventListener('click',close);
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)close()});
+dlg.addEventListener('close',()=>{hist=[]});
+
+/* ---------- Vue Diagnostic ---------- */
+const bucket=()=>S.mode==='prep'?S.hyp:S.client;
+function renderSteps(){
+ const box=$('#steps'),b=bucket();let h='';
+ STEPS.forEach(s=>{
+  const v=b[s.id]||{};
+  const pain=[0,1,2,3].map(n=>`<button data-a="d" data-s="${s.id}" data-n="${n}" aria-pressed="${v.d===n}" title="Douleur ${n}">${n}</button>`).join('');
+  const ia=['oui','non'].map(o=>`<button data-a="ia" data-s="${s.id}" data-n="${o}" aria-pressed="${v.ia===o}">IA ${o}</button>`).join('');
+  const tags=s.reg.map(r=>`<span class="tag">${esc(LEVERS.find(l=>l.id===r).label)}</span>`).join('')+(s.gate?'<span class="tag gate">gate</span>':'')+(s.orphan?`<span class="tag orph">hors responsabilités : ${esc(s.orphan)}</span>`:'');
+  const hv=S.hyp[s.id];
+  const hyp=S.mode==='atelier'&&S.showHyp&&has(hv)?`<div class="hypline">Hypothèse consultant : douleur ${hv.d==null?'-':hv.d}${hv.ia?' · IA '+esc(hv.ia):''}${hv.note?' · '+esc(hv.note):''}</div>`:'';
+  const note=(S.sel==='s:'+s.id||v.note)?`<div class="note"><textarea id="note-${s.id}" data-note="${s.id}" aria-label="Note sur l'étape" placeholder="${S.mode==='prep'?'Observation terrain, workflow actuel…':'Modification du workflow, point de douleur…'}">${esc(v.note||'')}</textarea></div>`:'';
+  h+=`<div class="step${S.sel==='s:'+s.id?' sel':''}" data-step="${s.id}"><div class="nm">${esc(s.label)}</div><div class="inp"><span class="pain" role="group" aria-label="Douleur">${pain}</span><span class="ia" role="group" aria-label="Cas d'usage IA">${ia}</span></div><div class="tg">${tags}</div>${hyp}${note}</div>`;
+ });
+ box.innerHTML=h;
+}
+$('#steps').addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-a]');
+ if(b){const cur=(bucket()[b.dataset.s]||{})[b.dataset.a];const n=b.dataset.a==='d'?+b.dataset.n:b.dataset.n;setVal(b.dataset.s,b.dataset.a,cur===n?null:n);return}
+ if(ev.target.closest('textarea'))return;
+ const st=ev.target.closest('[data-step]');if(st)select('s:'+st.dataset.step);
+});
+$('#steps').addEventListener('input',ev=>{const t=ev.target.closest('[data-note]');if(t)setVal(t.dataset.note,'note',t.value,true)});
+function select(id){S.sel=S.sel===id?null:id;save();renderDiag()}
+
+function renderGraph(){
+ const vals=C.vals,resp=C.resp,sel=S.sel;
+ const W=880,top=36,rowH=26,H=top+STEPS.length*rowH+12;
+ const xS=196,xL=344,xR=520,xV=786;
+ const yS=i=>top+i*rowH+rowH/2;
+ const spread=(n,i)=>top+(H-top-12)*(i+.5)/n;
+ const Ly={},Ry={},Vy={};
+ LEVERS.forEach((l,i)=>Ly[l.id]=spread(LEVERS.length,i));
+ const RO=['spec','context','orchestrator','guarantor','evaluation','audit','agentops','librarian','finops','convergence','risk'];
+ RO.forEach((k,i)=>Ry[k]=spread(RO.length,i));
+ VSM.forEach((v,i)=>Vy[v.id]=spread(VSM.length,i));
+ // sélection
+ let onR=new Set(),pairs=new Set(),onSteps=new Set(),onL=new Set(),onV=new Set(),mode=sel?sel.split(':')[0]:null,sid=sel?sel.split(':')[1]:null;
+ const addContrib=(k,filter)=>{resp[k].contrib.forEach(c=>{if(filter&&!filter(c))return;c.via.forEach(l=>{pairs.add(c.step.id+'|'+l);onL.add(l)});onSteps.add(c.step.id)})};
+ if(mode==='r'){onR.add(sid);addContrib(sid)}
+ if(mode==='v'){RK.filter(k=>R[k].at===sid).forEach(k=>{onR.add(k);addContrib(k)})}
+ if(mode==='l'){onL.add(sid);RK.forEach(k=>{if(resp[k].contrib.some(c=>c.via.includes(sid))){onR.add(k);addContrib(k,c=>c.via.includes(sid))}});STEPS.forEach(s=>{if(weight(vals[s.id])&&levers(s,vals[s.id]).includes(sid)){onSteps.add(s.id);pairs.add(s.id+'|'+sid)}})}
+ if(mode==='s'){onSteps.add(sid);RK.forEach(k=>{if(resp[k].contrib.some(c=>c.step.id===sid)){onR.add(k);addContrib(k,c=>c.step.id===sid)}});const v=vals[sid];if(v)levers(STEPS.find(s=>s.id===sid),v).forEach(l=>{pairs.add(sid+'|'+l);onL.add(l)})}
+ onR.forEach(k=>onV.add(R[k].at));if(mode==='v')onV.add(sid);
+ const curve=(x1,y1,x2,y2)=>`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+ let e='',n='';
+ STEPS.forEach((s,i)=>{const v=vals[s.id],w=weight(v);levers(s,v).forEach(l=>{const active=w>0,on=pairs.has(s.id+'|'+l);const hyp=active&&v.src==='hyp';
+  e+=`<path d="${curve(xS+8,yS(i),xL-58,Ly[l])}" fill="none" stroke="${on?'#ee2238':(hyp?'#1d6fd6':'#b7b7b7')}" stroke-width="${active?Math.min(1+w*.7,4):.6}" stroke-opacity="${on?.95:(sel?.1:(active?.55:.18))}" ${hyp&&!on?'stroke-dasharray="4 3"':''}/>`})});
+ RK.forEach(k=>{R[k].via.forEach(l=>{const part=resp[k].contrib.filter(c=>c.via.includes(l)).reduce((a,c)=>a+c.w,0);const on=onR.has(k)&&onL.has(l)&&part>0;
+  e+=`<path d="${curve(xL+58,Ly[l],xR-10,Ry[k])}" fill="none" stroke="${on?'#ee2238':'#b7b7b7'}" stroke-width="${part?Math.min(1+part*.22,6):.6}" stroke-opacity="${on?.95:(sel?.1:(part?.6:.2))}"/>`});
+  const on=onR.has(k);e+=`<path d="${curve(xR+170,Ry[k],xV-10,Vy[R[k].at])}" fill="none" stroke="${on?'#ee2238':'#b7b7b7'}" stroke-width="${resp[k].load?Math.min(1+resp[k].load*.15,5):.6}" stroke-opacity="${on?.95:(sel?.1:(resp[k].load?.5:.2))}"/>`});
+ n+=`<text class="col" x="${xS}" y="16" text-anchor="end">ÉTAPES PDLC</text><text class="col" x="${xL}" y="16" text-anchor="middle">REGISTRES</text><text class="col" x="${xR}" y="16">RESPONSABILITÉS</text><text class="col" x="${xV}" y="16">SYSTÈME VIABLE</text>`;
+ STEPS.forEach((s,i)=>{const v=vals[s.id],w=weight(v),dim=sel&&!onSteps.has(s.id);const fill=w?(v.d>=2?'#ee2238':(v.src==='hyp'?'#1d6fd6':'#1e1e1e')):'#fff';
+  n+=`<g data-k="s:${s.id}" tabindex="0" class="${dim?'dim':''}"><text x="${xS-8}" y="${yS(i)+4}" text-anchor="end" font-size="12" font-weight="${sel==='s:'+s.id?700:400}">${esc(s.label)}</text><circle cx="${xS+2}" cy="${yS(i)}" r="${w?3+Math.min(w,5):3.5}" fill="${fill}" stroke="${w?fill:'#b7b7b7'}" stroke-width="1.3"/></g>`});
+ LEVERS.forEach(l=>{const dim=sel&&!onL.has(l.id),s=sel==='l:'+l.id;
+  n+=`<g data-k="l:${l.id}" tabindex="0" class="${dim?'dim':''}"><rect x="${xL-56}" y="${Ly[l.id]-18}" width="112" height="36" rx="0" fill="${s?'#fdeef0':'#f3f3f3'}" stroke="${s?'#ee2238':'#efefef'}"/><text x="${xL}" y="${Ly[l.id]-2}" text-anchor="middle" font-size="12.5" font-weight="700">${l.label}</text><text class="sub" x="${xL}" y="${Ly[l.id]+11}" text-anchor="middle">${l.sub}</text></g>`});
+ RO.forEach(k=>{const rc=resp[k],lv=level(rc.load)[0],dim=sel&&!onR.has(k),s=sel==='r:'+k;const col=['#ffffff','#f3c4cb','#e8607a','#bf1d67'][lv];
+  n+=`<g data-k="r:${k}" tabindex="0" class="${dim?'dim':''}"><circle cx="${xR}" cy="${Ry[k]}" r="${6+Math.min(rc.load,16)*.45}" fill="${col}" stroke="${lv?col:'#b7b7b7'}" stroke-width="1.4"/><text x="${xR+16}" y="${Ry[k]-1}" font-size="12.5" font-weight="${s?700:600}">${esc(R[k].n)}</text><text class="sub" x="${xR+16}" y="${Ry[k]+12}">${esc(R[k].a)} · charge ${rc.load}</text></g>`});
+ VSM.forEach(v=>{const dim=sel&&!onV.has(v.id),s=sel==='v:'+v.id,ld=C.lvl[v.id];
+  n+=`<g data-k="v:${v.id}" tabindex="0" class="${dim?'dim':''}"><rect x="${xV-6}" y="${Vy[v.id]-17}" width="84" height="34" fill="${s?'#fdeef0':'#fff'}" stroke="${s?'#ee2238':'#b7b7b7'}" stroke-width=".75"/><text x="${xV+36}" y="${Vy[v.id]-1}" text-anchor="middle" font-size="12.5" font-weight="700">${v.c}</text><text class="sub" x="${xV+36}" y="${Vy[v.id]+11}" text-anchor="middle">${esc(v.n.split(' ')[0])} · ${ld}</text></g>`});
+ const g=$('#graph');g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=e+n;
+}
+$('#graph').addEventListener('click',ev=>{const g=ev.target.closest('[data-k]');if(g)select(g.dataset.k)});
+$('#graph').addEventListener('keydown',ev=>{if(ev.key==='Enter'){const g=ev.target.closest('[data-k]');if(g)select(g.dataset.k)}});
+
+const TABS=[['hats','Atelier 1 · Responsabilités'],['dec','Atelier 2 · Décisions'],['rit','Atelier 3 · Rituels'],['gap','Écarts'],['orph','Hors responsabilités']];
+function renderTabs(){
+ const vals=C.vals;
+ const gaps=STEPS.filter(s=>{const h=S.hyp[s.id],c=S.client[s.id];if(!has(h)||!has(c))return false;return Math.abs((h.d||0)-(c.d||0))>=2||(h.ia&&c.ia&&h.ia!==c.ia)});
+ const orphs=STEPS.filter(s=>s.orphan&&weight(vals[s.id])>0);
+ if(S.mode==='prep'&&S.tab==='gap')S.tab='hats';
+ const cnt={gap:gaps.length,orph:orphs.length};
+ $('#wtabs').innerHTML=TABS.filter(t=>!(t[0]==='gap'&&S.mode==='prep')).map(([id,l])=>`<button role="tab" data-t="${id}" aria-selected="${S.tab===id}">${l}${cnt[id]!=null?`<span class="n">${cnt[id]}</span>`:''}</button>`).join('');
+ const b=$('#wbody');
+ ({hats:tabHats,dec:tabDec,rit:tabRit,gap:tabGap,orph:tabOrph})[S.tab](b,vals,gaps,orphs);
+}
+$('#wtabs').addEventListener('click',ev=>{const t=ev.target.closest('[data-t]');if(t){S.tab=t.dataset.t;save();renderTabs()}});
+function tabHats(b){
+ const resp=C.resp,total=RK.reduce((a,k)=>a+resp[k].load,0);let h='';
+ if(!total)h+=`<p class="empty">${S.mode==='atelier'&&!S.showHyp?'Rien n\'émerge encore. Renseignez avec l\'équipe les douleurs et les cas d\'usage IA sur les étapes.':'Renseignez une douleur ou un cas d\'usage IA sur une étape pour faire apparaître les responsabilités concernées.'}</p>`;
+ const n1=(S.names.spec||'').trim(),n2=(S.names.guarantor||'').trim();
+ if(n1&&n1===n2)h+=`<div class="alert">Règle de départ enfreinte : « ${esc(n1)} » porte à la fois Specification Engineer et Decision Guarantor. Pas de cumul sur un même artefact.</div>`;
+ const P={};RK.forEach(k=>{const n=(S.names[k]||'').trim();if(n){(P[n]=P[n]||{ks:[],load:0});P[n].ks.push(k);P[n].load+=resp[k].load}});
+ Object.entries(P).forEach(([n,p])=>{if(total&&p.load/total>.45&&p.ks.length>1)h+=`<div class="alert">Contrôle de charge : « ${esc(n)} » concentre ${Math.round(p.load/total*100)} % de la charge calculée (${p.ks.map(k=>esc(R[k].n)).join(', ')}). Risque de tout faire retomber sur une seule personne.</div>`});
+ RK.slice().sort((a,c)=>resp[c].load-resp[a].load).forEach(k=>{const r=R[k],rc=resp[k],n=level(rc.load);
+  h+=`<div class="card${S.sel==='r:'+k?' sel':''}${rc.load?'':' wait'}"><div><h4><i class="wd ${wclass(k)}"></i>${esc(r.n)}</h4><p class="sec">${esc(r.a)} · ${esc(R[k].at==='ops'?'S1 Operations':E[r.at].t)} · profils suggérés : ${esc(r.prof.join(', '))}</p></div><span class="pill p${n[0]}">${n[0]?bars(n[0]):''}${n[1]}${rc.load?' · '+rc.load:''}</span>
+  ${rc.load?`<div class="why">Pourquoi : ${rc.contrib.slice(0,3).map(pathTxt).join(' ; ')}${rc.contrib.length>3?` ; et ${rc.contrib.length-3} autre(s)`:''}</div>`:''}
+  <div class="row"><label for="nm-${k}" class="sec">Porteur :</label><input id="nm-${k}" data-name="${k}" placeholder="Rôle ou initiales" value="${esc(S.names[k]||'')}"><button class="lnk" data-role="${k}">Fiche</button><button class="lnk" data-sel="r:${k}">Chemin</button></div></div>`});
+ b.innerHTML=h;
+}
+function decSteps(d){return d.steps==='IA'?STEPS.filter(s=>C.vals[s.id]&&C.vals[s.id].ia==='oui').map(s=>s.id):d.steps}
+function decLevel(d){const ids=decSteps(d),vs=ids.map(id=>({s:STEPS.find(x=>x.id===id),v:C.vals[id]})).filter(x=>x.v);let lvl=d.base,rs=[];
+ if(vs.length){const avg=vs.reduce((a,x)=>a+(x.v.d||0),0)/vs.length;if(avg>=2){lvl--;rs.push(`douleur moyenne ${avg.toFixed(1)} sur les étapes liées`)}if(vs.some(x=>x.v.ia==='oui'&&(x.v.d||0)>=2)){lvl--;rs.push('agent IA sur une étape douloureuse')}if(avg<1&&!vs.some(x=>x.v.ia==='oui')){lvl++;rs.push('étapes liées peu douloureuses, sans IA')}}
+ return {ids,vs,lvl:Math.max(0,Math.min(6,lvl)),rs}}
+function tabDec(b){
+ let h=`<p class="sec">Niveau de départ sur l'échelle du Delegation Board, à arbitrer au niveau Govern (S5). Cadre pointillé : niveau par défaut. Case pleine : proposition ajustée selon les douleurs et l'IA.</p>`;
+ DECISIONS.forEach(d=>{const x=decLevel(d);
+  if(d.steps==='IA'&&!x.ids.length){h+=`<div class="card wait"><h4>${esc(d.label)}</h4><span class="pill p0">Sans objet</span><div class="why">Aucun cas d'usage IA retenu pour l'instant.</div></div>`;return}
+  const hyp=x.vs.some(y=>y.v.src==='hyp');
+  h+=`<div class="card"><h4>${esc(d.label)}</h4><span class="pill ${x.vs.length?(x.lvl<d.base?'p3':x.lvl>d.base?'p1':'p2'):'p0'}">${x.vs.length?LADDER[x.lvl]+(hyp?' · hyp.':''):'En attente'}</span><div class="ladder">${LADDER.map((L,i)=>`<span class="${i===d.base?'base ':''}${x.vs.length&&i===x.lvl?'on':''}">${L}</span>`).join('')}</div><div class="why">Étapes liées : ${x.ids.map(id=>esc(STEPS.find(s=>s.id===id).label)).join(', ')}. ${x.vs.length?(x.rs.length?'Ajusté car '+x.rs.join(' et ')+'.':'Pas d\'ajustement : niveau par défaut.'):'Aucune étape liée renseignée.'}</div></div>`});
+ b.innerHTML=h;
+}
+function ritState(r){if(r.outside)return [0,'Hors bloc'];const max=Math.max(0,...r.steps.map(id=>weight(C.vals[id])));return max>=4?[3,'Prioritaire']:max>=2?[2,'À installer']:max>0?[1,'Peut attendre']:[0,'En attente']}
+function tabRit(b){
+ let h='';RITUALS.forEach(r=>{const st=ritState(r);const notes=r.steps.map(id=>({s:STEPS.find(x=>x.id===id),v:C.vals[id]})).filter(x=>x.v&&x.v.note&&x.v.note.trim());
+  h+=`<div class="card${r.outside?' wait':''}"><div><h4>${esc(r.label)}</h4><p class="sec">Greffé sur ${esc(r.on)} · porté par ${r.resp.map(k=>esc(R[k].n)).join(' et ')} · niveau ${esc(E[r.at].t)}</p></div><span class="pill p${st[0]}">${st[1]}</span>
+  ${r.outside?'<div class="why">Se nourrit du bloc Product Management, hors périmètre du diagnostic.</div>':`<div class="why">Ancré sur : ${r.steps.map(id=>esc(STEPS.find(s=>s.id===id).label)+(C.vals[id]?` (poids ${weight(C.vals[id])})`:'')).join(', ')}</div><div class="why"><b>Chez nous : </b>${notes.length?notes.map(x=>esc(x.s.label+' : '+x.v.note.trim())+(x.v.src==='hyp'?' [hypothèse]':'')).join(' · '):'à compléter en atelier'}</div>`}</div>`});
+ b.innerHTML=h;
+}
+function tabGap(b,vals,gaps){
+ let h=`<p class="sec">Étapes où la perception du consultant et celle de l'équipe divergent : écart de douleur d'au moins 2, ou désaccord sur l'IA.</p>`;
+ if(!gaps.length){b.innerHTML=h+'<p class="empty">Aucun écart significatif pour l\'instant.</p>';return}
+ const f=v=>`douleur ${v.d==null?'-':v.d}${v.ia?' · IA '+esc(v.ia):''}`;
+ h+=`<div style="overflow-x:auto"><table class="gap"><tr><th>Étape</th><th>Consultant</th><th>Équipe</th></tr>${gaps.map(s=>`<tr data-sel="s:${s.id}" style="cursor:pointer"><td>${esc(s.label)}</td><td>${f(S.hyp[s.id])}</td><td>${f(S.client[s.id])}</td></tr>`).join('')}</table></div>`;
+ b.innerHTML=h;
+}
+function tabOrph(b,vals,gaps,orphs){
+ let h=`<p class="sec">Étapes renseignées qui demandent une expertise que les onze responsabilités ne couvrent pas : qui porte ces sujets dans l'organisation ?</p>`;
+ if(!orphs.length){b.innerHTML=h+'<p class="empty">Aucune étape concernée n\'est renseignée.</p>';return}
+ orphs.forEach(s=>{const v=vals[s.id];h+=`<div class="card" data-sel="s:${s.id}" style="cursor:pointer"><h4>${esc(s.label)}</h4><span class="pill ${(v.d||0)>=2?'p3':'p2'}">${esc(s.orphan)}</span><div class="why">Poids ${weight(v)}${v.src==='hyp'?' (hypothèse)':''}. Couvert seulement par le registre ${s.reg.map(r=>LEVERS.find(l=>l.id===r).label).join(' + ')}.</div></div>`});
+ b.innerHTML=h;
+}
+$('#wbody').addEventListener('click',ev=>{
+ if(ev.target.closest('input'))return;
+ const r=ev.target.closest('[data-role]');if(r){hist=[];openRole(r.dataset.role);return}
+ const s=ev.target.closest('[data-sel]');if(s){S.sel=null;select(s.dataset.sel);document.querySelector('#graph').scrollIntoView({behavior:'smooth',block:'nearest'})}
+});
+$('#wbody').addEventListener('change',ev=>{const i=ev.target.closest('[data-name]');if(i)setName(i.dataset.name,i.value)});
+
+function renderBanner(){
+ $('#hypWrap').hidden=S.mode==='prep';$('#showHyp').checked=!!S.showHyp;
+ $('#banner').innerHTML=S.mode==='prep'?'<b>Préparation.</b> Vous saisissez ce que vous avez observé sur le terrain. Tout est marqué comme hypothèse et précomplète les ateliers.':`<b>Atelier.</b> L'équipe renseigne ses propres réponses ; les propositions émergent à mesure. ${S.showHyp?'Les hypothèses du consultant comblent les étapes non renseignées, en bleu.':'Les hypothèses du consultant sont masquées.'}`;
+}
+function renderDiag(){C=compute();renderBanner();renderSteps();renderGraph();renderTabs()}
+
+/* ---------- Raconter : le deck 3D, alimenté par le diagnostic ---------- */
+/* Les données partent dans window.name de l'iframe ; deck.html les lit avant le démarrage du moteur et
+   n'en fait que du texte (textContent), jamais du HTML : une note ou un porteur saisi ne peut rien injecter. */
+const TEAM=RK.filter(k=>R[k].a==='Équipe');
+/* Questions du HUD : celles du deck pour ses 8 rôles ; hypothèses pour convergence, librarian et risk */
+const ANSWERS={spec:'feed',context:'feed',orchestrator:'harness',guarantor:'govern,secure',evaluation:'measure',agentops:'govern',finops:'tokens',audit:'identity',convergence:'govern',librarian:'feed',risk:'secure'};
+/* Accroche de chaque niveau sur le schéma du modèle opératoire */
+const TAG={ops:'Feature teams, same operating model, recursive structure.',coord:'Shared capacity, reference frameworks, knowledge promotion.',control:'Resource allocation, convergence arbitration.',audit:'Evidence, traceability & decision replay.',supervise:'Model inventory, supplier reversibility, compliance.',govern:'Data classification, human decision thresholds. Not delegated to an agent.'};
+const cut=(s,n)=>{s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s};
+function buildDeck(){
+ const F=compute('final'),resp=F.resp;
+ const roles=RK.map(k=>{const r=R[k],n=level(resp[k].load);return {id:k,name:r.n,purpose:r.purpose,parts:r.parts,group:TEAM.includes(k)?'team':'all',answers:ANSWERS[k]||'',wave:r.w,
+  fiche:{tags:[WL[r.w],r.a,r.e+' · à calibrer'],mission:r.m,why:r.why,door:r.dod[0],doorText:r.dod[1],governs:r.gov,skills:r.caps,risks:r.risks,profiles:r.prof,
+   charge:n[1]+(resp[k].load?' '+resp[k].load+' (hypothèse à titre d\'indication)':''),holder:cut(S.names[k],40)}}});
+ const levels=VSM.map(v=>{const l=F.lvl[v.id]||0;return {id:v.id,code:v.c,name:v.n,tag:TAG[v.id]||'',desc:E[v.id].d,gauge:Math.min(1,l/30),roles:RK.filter(k=>R[k].at===v.id),
+  note:v.id==='govern'?'Instance de direction, pas de nouveau rôle':'',
+  charge:['en attente','charge faible','charge moyenne','charge forte'][lvlAgg(l)]+(l?' '+l:'')}});
+ const top=RK.slice().sort((a,b)=>resp[b].load-resp[a].load).filter(k=>resp[k].load).slice(0,3);
+ const keep=C;C=F;const decs=DECISIONS.map(d=>({d,x:decLevel(d)})).filter(y=>y.x.vs.length&&y.x.lvl!==y.d.base).sort((a,b)=>Math.abs(b.x.lvl-b.d.base)-Math.abs(a.x.lvl-a.d.base));C=keep;
+ const rits=RITUALS.map(r=>({r,max:Math.max(0,...r.steps.map(id=>weight(F.vals[id])))})).filter(x=>!x.r.outside&&x.max>=2).sort((a,b)=>b.max-a.max).slice(0,3).map(x=>x.r);
+ const noted=STEPS.map(s=>({s,v:F.vals[s.id]})).filter(x=>x.v&&x.v.note&&x.v.note.trim()).sort((a,b)=>weight(b.v)-weight(a.v))[0];
+ const conclusions=[
+  {t:'Responsabilités',d:top.length?top.map(k=>{const n=cut(S.names[k],40);return R[k].n+' ('+level(resp[k].load)[1].toLowerCase()+(n?', porteur : '+n:'')+')'}).join(' ; '):'à établir en atelier'},
+  {t:'Décisions',d:decs.length?decs.slice(0,3).map(y=>y.d.label+' : de '+LADDER[y.d.base]+' à '+LADDER[y.x.lvl]).join(' ; ')+(decs.length>3?' ; et '+(decs.length-3)+' autre(s) à déplacer':''):'niveaux de délégation par défaut'},
+  {t:'Rituels',d:rits.length?rits.map(r=>r.label+', greffé sur '+r.on).join(' ; '):'à prioriser en atelier'}
+ ];
+ if(noted)conclusions.push({t:'Relevé en atelier',d:noted.s.label+' : « '+cut(noted.v.note,150)+' »'});
+ return {kit:'augmented-pdlc',v:1,mention:'© ZENIKA 2026 · Tous droits réservés',roles,levels,conclusions,
+  map:{intro:'Avant d\'ouvrir le moteur, son tableau de bord. Un cadran par niveau du système viable : les équipes au centre, la gouvernance autour, l\'environnement derrière le pare-brise. Chaque aiguille montre la charge relevée par le diagnostic.',
+   env:{items:['Business Needs','AI Ecosystem','Regulation','Partners']},
+   open:'On lève le capot. La roue du PDLC, ce sont les équipes : S1. Sur son axe, un pignon par niveau de gouvernance, de la coordination jusqu\'au cap. Le tableau de bord ne faisait que lire ce mécanisme.',
+   flows:'Trois flux ne passent pas par les pignons. La jauge de l\'audit plonge directement dans la roue. La courroie amène l\'environnement au niveau Supervise. L\'arbre rouge remonte de la roue à Govern sans intermédiaire : le bypass.',obs:{t:'Observed and interpreted',d:E.obs.d},byp:{t:'Bypass for critical issues',d:E.byp.d}},
+  rolesNote:'Des responsabilités, pas des recrutements. Charges en ETP à calibrer.',
+  levelsNote:'Les problèmes critiques remontent directement au niveau Govern. Charges : hypothèses à titre d\'indication, à calibrer.',
+  conclusionsNote:'Issues du diagnostic, hypothèses du consultant comprises. Règles de charge à titre d\'indication.'};
+}
+let deckFrame=null,deckSig=null,deckTimer=0,deckState='';
+const DSTAT={wait:['wait','Chargement du deck…'],ok:['ok','Deck à jour avec le diagnostic.'],soon:['stale','Données modifiées : le deck se met à jour…'],
+ stale:['stale','Données modifiées depuis l\'affichage du deck. Utilisez Rafraîchir pour les prendre en compte.'],
+ frozen:['stale','Deck figé : les données ont changé. Utilisez Rafraîchir, ou défaites « Figer le deck ».'],
+ err:['err','Le moteur 3D n\'a pas pu démarrer (three.js injoignable ou WebGL indisponible) : le deck montre sa version de lecture. Vérifiez la connexion, puis Rafraîchir.']};
+function deckStatus(key){const s=DSTAT[key],e=$('#dstat');e.dataset.s=s[0];e.querySelector('span').textContent=s[1]}
+function loadDeck(){
+ clearTimeout(deckTimer);
+ const sig=JSON.stringify(buildDeck()),host=$('#deckHost'),f=document.createElement('iframe');
+ f.name=sig;f.title='Deck The Augmented PDLC';f.setAttribute('allow','fullscreen');f.setAttribute('allowfullscreen','');
+ f.src='deck.html'+(/^#\d{1,2}(\.\d{1,2})?$/.test(S.deckHash||'')?S.deckHash:'');
+ host.textContent='';host.appendChild(f);deckFrame=f;deckSig=sig;deckState='wait';deckStatus('wait');
+}
+/* Appelé à chaque rendu. now : la vue vient de s'ouvrir, pas d'attente. Le deck ne se recharge de lui-même
+   que si l'onglet Raconter est affiché et que le deck n'est pas figé ; sinon il attend Rafraîchir. */
+function syncDeck(now){
+ $('#freeze').checked=!!S.freeze;
+ if(S.view!=='raconter'){clearTimeout(deckTimer);return}
+ if(!deckFrame){loadDeck();return}
+ if(JSON.stringify(buildDeck())===deckSig){clearTimeout(deckTimer);if(deckState!=='wait'&&deckState!=='err')deckStatus('ok');return}
+ if(S.freeze){clearTimeout(deckTimer);deckStatus('frozen');return}
+ if(now){loadDeck();return}
+ deckStatus('soon');clearTimeout(deckTimer);
+ deckTimer=setTimeout(()=>{if(S.view==='raconter'&&!S.freeze&&JSON.stringify(buildDeck())!==deckSig)loadDeck()},1500);
+}
+$('#refresh').addEventListener('click',loadDeck);
+$('#freeze').addEventListener('change',e=>{S.freeze=e.target.checked;save();syncDeck(true)});
+addEventListener('message',ev=>{
+ if(!deckFrame||ev.source!==deckFrame.contentWindow)return;
+ const d=ev.data;if(!d||typeof d!=='object')return;
+ if(d.type==='pdlc-deck:hash'&&typeof d.hash==='string'&&/^#\d{1,2}(\.\d{1,2})?$/.test(d.hash)){S.deckHash=d.hash;save()}
+ else if(d.type==='pdlc-deck:ready'){deckState='ok';syncDeck(false)}
+ else if(d.type==='pdlc-deck:error'){deckState='err';deckStatus('err')}
+});
+
+/* ---------- Vues, modes ---------- */
+function setView(v){S.view=v;save();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render(true)}
+function render(now){
+ C=compute();
+ document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===S.view)));
+ $('#v-diagnostic').hidden=S.view!=='diagnostic';$('#v-raconter').hidden=S.view!=='raconter';
+ $('#m-prep').setAttribute('aria-pressed',String(S.mode==='prep'));$('#m-atelier').setAttribute('aria-pressed',String(S.mode==='atelier'));
+ if(S.view==='diagnostic')renderDiag();
+ syncDeck(now===true);
+}
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(b)setView(b.dataset.v)});
+$('#m-prep').addEventListener('click',()=>{S.mode='prep';save();render()});
+$('#m-atelier').addEventListener('click',()=>{S.mode='atelier';save();render()});
+$('#showHyp').addEventListener('change',e=>{S.showHyp=e.target.checked;save();render()});
+const ob=$('#ob');
+ob.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;S.chosen=true;
+ if(g==='tell'){S.view='raconter'}else{S.view='diagnostic';S.mode=g}ob.hidden=true;setView(S.view)});
+$('#reopen').addEventListener('click',()=>{ob.hidden=false;ob.querySelector('.obc').focus()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ob.hidden&&S.chosen)ob.hidden=true});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==S.view){S.view=h;save();render(true)}});
+
+/* ---------- Données partagées ---------- */
+let DB=null,canWrite=true,queue=Promise.resolve(),deferred=false;
+const syncEl=$('#sync');
+function setSync(s,l,t){syncEl.dataset.s=s;syncEl.querySelector('span').textContent=l;syncEl.title=t||''}
+function write(path,data){
+ if(!DB||!canWrite)return;
+ queue=queue.then(()=>(data===null?DB.doc(path).delete():DB.doc(path).set(data))).then(()=>setSync('live','Partagé','Modifications partagées en direct')).catch(()=>{canWrite=false;setSync('readonly','Lecture seule','Vous pouvez consulter, pas modifier les données partagées')});
+}
+const clean=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(o[k]!=null&&o[k]!=='')r[k]=o[k]});return r};
+let tmr={};
+function setVal(id,k,v,quiet){
+ const b=bucket();b[id]=Object.assign({},b[id],{[k]:v});save();
+ const path=(S.mode==='prep'?'hyp/':'client/')+id,data=clean(b[id]);
+ clearTimeout(tmr[path]);tmr[path]=setTimeout(()=>write(path,Object.keys(data).length?data:null),quiet?500:0);
+ if(quiet){C=compute();renderGraph();renderTabs();return}
+ renderDiag();
+}
+function setName(k,v){S.names[k]=v;save();write('names/'+k,v.trim()?{v:v.trim()}:null);if(S.view==='diagnostic')renderTabs()}
+function replaceAll(next){
+ ['hyp','client'].forEach(c=>{const keys=new Set([...Object.keys(S[c]),...Object.keys(next[c])]);keys.forEach(id=>{const d=clean(next[c][id]);write(c+'/'+id,Object.keys(d).length?d:null)})});
+ const names=next.names||{};
+ new Set([...Object.keys(S.names),...Object.keys(names)]).forEach(k=>write('names/'+k,names[k]?{v:names[k]}:null));
+ S.hyp=next.hyp;S.client=next.client;S.names=names;S.sel=null;save();render();
+}
+$('#demo').addEventListener('click',()=>replaceAll(JSON.parse(JSON.stringify(DEMO))));
+$('#reset').addEventListener('click',()=>replaceAll({hyp:{},client:{}}));
+
+/* ---------- Export / import JSON : le diagnostic circule en fichier, sans serveur ----------
+   Le fichier ne contient que hyp, client et names. À l'import, tout est filtré : étapes et rôles connus,
+   valeurs prévues, notes tronquées ; rien n'est jamais rendu en HTML. Fusionner garde les valeurs en place,
+   complète les champs vides et ajoute les notes nouvelles ; un écart sur douleur, IA ou porteur compte un conflit. */
+const KIT_FORMAT=1,NOTE_MAX=2000,NAME_MAX=80,FILE_MAX=1024*1024,STEP_IDS=new Set(STEPS.map(s=>s.id));
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+function cleanStep(v){
+ if(!isObj(v))return null;const o={};
+ if([0,1,2,3].includes(v.d))o.d=v.d;
+ if(v.ia==='oui'||v.ia==='non')o.ia=v.ia;
+ if(typeof v.note==='string'&&v.note.trim())o.note=v.note.slice(0,NOTE_MAX);
+ return Object.keys(o).length?o:null;
+}
+function cleanKit(src){
+ const out={hyp:{},client:{},names:{}};
+ ['hyp','client'].forEach(c=>{const m=isObj(src[c])?src[c]:{};Object.keys(m).forEach(id=>{if(!STEP_IDS.has(id))return;const v=cleanStep(m[id]);if(v)out[c][id]=v})});
+ const n=isObj(src.names)?src.names:{};
+ RK.forEach(k=>{if(typeof n[k]==='string'&&n[k].trim())out.names[k]=n[k].trim().slice(0,NAME_MAX)});
+ return out;
+}
+function parseKit(txt){
+ let j;try{j=JSON.parse(txt)}catch(e){throw new Error('Le fichier n\'est pas un JSON lisible.')}
+ if(!isObj(j)||j.kit!=='augmented-pdlc')throw new Error('Ce fichier ne vient pas de l\'Augmented PDLC Kit.');
+ if(j.format!==KIT_FORMAT)throw new Error('Format de fichier non pris en charge (attendu : '+KIT_FORMAT+').');
+ return cleanKit(j);
+}
+function mergeKit(cur,imp){
+ const out={hyp:{},client:{},names:Object.assign({},cur.names)};let added=0,conflicts=0;
+ ['hyp','client'].forEach(c=>{
+  new Set([...Object.keys(cur[c]),...Object.keys(imp[c])]).forEach(id=>{
+   const b=imp[c][id]||{},m=Object.assign({},cur[c][id]);
+   ['d','ia'].forEach(f=>{if(b[f]==null)return;if(m[f]==null){m[f]=b[f];added++}else if(m[f]!==b[f])conflicts++});
+   if(b.note){if(!m.note){m.note=b.note;added++}else if(!m.note.includes(b.note)){m.note=(m.note+'\n— '+b.note).slice(0,NOTE_MAX);added++}}
+   if(Object.keys(m).length)out[c][id]=m;
+  });
+ });
+ Object.keys(imp.names).forEach(k=>{if(!out.names[k]){out.names[k]=imp.names[k];added++}else if(out.names[k]!==imp.names[k])conflicts++});
+ return {next:out,added,conflicts};
+}
+const plural=(n,w)=>n+' '+(n>1?w.split(' ').map(x=>x+'s').join(' '):w);
+function exportKit(){
+ const data=Object.assign({kit:'augmented-pdlc',format:KIT_FORMAT,exportedAt:new Date().toISOString()},cleanKit(S));
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=`augmented-pdlc-diagnostic-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+let pendingImport=null;
+function impDialog(title,lead,acts){
+ hist=[];dk.textContent='Importer un diagnostic';dt.textContent=title;
+ db.innerHTML=`<p class="lead"></p><div class="acts">${acts}</div><p class="disc">Le fichier est lu sur ce poste : rien n'est envoyé.</p>`;
+ db.querySelector('.lead').textContent=lead;show();
+}
+function openImport(imp,fileName){
+ pendingImport=imp;
+ impDialog(fileName,`Le fichier contient ${plural(Object.keys(imp.hyp).length,'étape')} en hypothèse, ${plural(Object.keys(imp.client).length,'étape renseignée')} par l'équipe et ${plural(Object.keys(imp.names).length,'porteur')}. Fusionner garde vos valeurs et les complète ; Remplacer efface ce qui est en place.`,
+  '<button class="btn pri" data-imp="merge">Fusionner</button><button class="btn" data-imp="replace">Remplacer</button><button class="btn" data-imp="cancel">Annuler</button>');
+}
+$('#export').addEventListener('click',exportKit);
+$('#import').addEventListener('click',()=>{$('#impFile').value='';$('#impFile').click()});
+$('#impFile').addEventListener('change',async ev=>{
+ const f=ev.target.files&&ev.target.files[0];if(!f)return;
+ const fail=m=>impDialog('Import impossible',m+' Rien n\'a été modifié.','<button class="btn" data-imp="cancel">Fermer</button>');
+ if(f.size>FILE_MAX){fail('Le fichier dépasse 1 Mo.');return}
+ try{openImport(parseKit(await f.text()),f.name)}catch(e){fail(e.message)}
+});
+db.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-imp]');if(!b)return;
+ const imp=pendingImport;pendingImport=null;
+ if(b.dataset.imp==='cancel'||!imp){close();return}
+ if(b.dataset.imp==='replace'){replaceAll(imp);close();return}
+ const r=mergeKit(cleanKit(S),imp);replaceAll(r.next);
+ impDialog('Fusion terminée',`${plural(r.added,'donnée ajoutée')}. ${r.conflicts?plural(r.conflicts,'conflit')+' : la valeur en place a été gardée.':'Aucun conflit.'}`,'<button class="btn pri" data-imp="cancel">Fermer</button>');
+});
+function applyRemote(col,snap){
+ const m={};snap.docs.forEach(d=>{const x=d.data()||{};m[d.id]=col==='names'?(x.v||''):Object.assign({},x)});
+ S[col]=m;save();
+ const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='checkbox'))){deferred=true;return}
+ render();
+}
+document.addEventListener('focusout',()=>{if(deferred)setTimeout(()=>{const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='checkbox')))return;deferred=false;render()},80)});
+(async()=>{
+ try{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db)return;DB=db;setSync('connecting','Connexion…','');
+  if(user){try{if((await user.can('data.write'))===false)canWrite=false}catch(e){}}
+  const t=setTimeout(()=>setSync('offline','Hors ligne','Données partagées injoignables pour le moment'),10000);
+  ['hyp','client','names'].forEach(col=>{
+   db.collection(col).onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    clearTimeout(t);
+    canWrite?setSync('live','Partagé','Modifications partagées en direct'):setSync('readonly','Lecture seule','Vous pouvez consulter, pas modifier les données partagées');
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    applyRemote(col,snap);
+   },()=>{clearTimeout(t);setSync('offline','Hors ligne','')});
+  });
+ }catch(e){}
+})();
+
+/* ---------- Démarrage ---------- */
+if(!Object.keys(S.hyp).length&&!Object.keys(S.client).length){S.hyp=JSON.parse(JSON.stringify(DEMO.hyp));S.client=JSON.parse(JSON.stringify(DEMO.client))}
+const h0=location.hash.slice(1);if(VIEWS.includes(h0))S.view=h0;
+if(!VIEWS.includes(S.view))S.view='raconter';
+if(!S.chosen&&!h0)ob.hidden=false;
+render(true);
+}
+</script>
+</body>
+</html>
