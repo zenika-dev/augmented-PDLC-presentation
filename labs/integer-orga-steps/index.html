@@ -239,6 +239,7 @@ html.dfocus .dg:not(.tabson) #tabsPan{display:none}
 <button class="btn" id="demo">Charger le scénario fictif</button>
 <button class="btn" id="reset">Vider</button>
 <button class="btn" id="export" title="Télécharge le diagnostic en JSON sur ce poste">Exporter</button>
+<button class="btn" id="template" title="Télécharge un modèle JSON vide, toutes les étapes et responsabilités, à compléter puis importer">Modèle vide</button>
 <button class="btn" id="import" title="Charge un diagnostic exporté : remplacer ou fusionner">Importer…</button>
 <input type="file" id="impFile" accept="application/json,.json" hidden>
 </div>
@@ -985,13 +986,33 @@ function mergeKit(cur,imp){
  return {next:out,added,conflicts};
 }
 const plural=(n,w)=>n+' '+(n>1?w.split(' ').map(x=>x+'s').join(' '):w);
-function exportKit(){
- const data=Object.assign({kit:'augmented-pdlc',format:KIT_FORMAT,exportedAt:new Date().toISOString()},cleanKit(S));
- const d=new Date(),p=n=>String(n).padStart(2,'0');
+function download(data,name){
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
- a.download=`augmented-pdlc-diagnostic-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`};
+function exportKit(){
+ download(Object.assign({kit:'augmented-pdlc',format:KIT_FORMAT,exportedAt:new Date().toISOString()},cleanKit(S)),`augmented-pdlc-diagnostic-${stamp()}.json`);
+}
+/* Modèle vide : même format d'échange, toutes les étapes et responsabilités, champs vides à compléter hors du kit.
+   Les champs commençant par « _ » sont des aides de lecture : l'import les ignore, comme les valeurs laissées vides. */
+function templateKit(){
+ const step=s=>({_etape:s.label,d:null,ia:null,note:''});
+ const steps=()=>{const o={};STEPS.forEach(s=>o[s.id]=step(s));return o};
+ const names={},roles={};RK.forEach(k=>{names[k]='';roles[k]=R[k].n});
+ download({kit:'augmented-pdlc',format:KIT_FORMAT,exportedAt:new Date().toISOString(),
+  _aide:{
+   usage:'Complétez les champs puis importez ce fichier dans le kit (Importer…, puis Fusionner ou Remplacer). Les champs laissés vides sont ignorés.',
+   hyp:'Hypothèses du consultant, une entrée par étape du PDLC.',
+   client:'Réponses de l\'équipe en atelier, une entrée par étape du PDLC.',
+   d:'Douleur : 0, 1, 2 ou 3 ; null si non renseignée.',
+   ia:'Cas d\'usage IA : "oui" ou "non" ; null si non renseigné.',
+   note:`Texte libre, ${NOTE_MAX} caractères au plus.`,
+   names:`Porteur de chaque responsabilité : rôle ou initiales, pas de nom de personne, ${NAME_MAX} caractères au plus.`,
+   _etape:'Libellé de l\'étape, pour la lecture : il n\'est pas importé.',
+   responsabilites:roles},
+  hyp:steps(),client:steps(),names},`augmented-pdlc-modele-vide-${stamp()}.json`);
 }
 let pendingImport=null;
 function impDialog(title,lead,acts){
@@ -1005,6 +1026,7 @@ function openImport(imp,fileName){
   '<button class="btn pri" data-imp="merge">Fusionner</button><button class="btn" data-imp="replace">Remplacer</button><button class="btn" data-imp="cancel">Annuler</button>');
 }
 $('#export').addEventListener('click',exportKit);
+$('#template').addEventListener('click',templateKit);
 $('#import').addEventListener('click',()=>{$('#impFile').value='';$('#impFile').click()});
 $('#impFile').addEventListener('change',async ev=>{
  const f=ev.target.files&&ev.target.files[0];if(!f)return;
