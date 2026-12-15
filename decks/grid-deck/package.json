@@ -1,0 +1,23 @@
+{
+  "name": "grid-deck",
+  "private": true,
+  "version": "1.0.0",
+  "description": "You Write Faster. Do You Ship Faster?",
+  "type": "module",
+  "scripts": {
+    "build": "node ../../framework/build/build.mjs",
+    "dev": "node ../../framework/build/build.mjs --watch --serve",
+    "check:copy": "node ../../framework/build/check-copy.mjs",
+    "check:private": "node ../../framework/build/check-private.mjs",
+    "check:docs": "node ../../framework/build/check-docs.mjs",
+    "docs": "node ../../framework/build/check-docs.mjs --write",
+    "qa": "node ../../framework/qa/qa.mjs",
+    "gate": "node ../../framework/build/gate.mjs",
+    "outline": "node ../../framework/build/outline.mjs",
+    "stops:draft": "node ../../framework/build/draft-stops.mjs",
+    "boards": "node ../../framework/boards/boards.mjs"
+  },
+  "dependencies": {
+    "asciinema-player": "3.17.0"
+  }
+}

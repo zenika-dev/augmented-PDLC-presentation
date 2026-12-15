@@ -1,0 +1,686 @@
+{
+  "canvas": "https://claude.ai/artifact/7xUHWj2UE9E9veV2FoZZCs",
+  "round": 7,
+  "theme": "light",
+  "stops": {
+    "s01": {
+      "arrive": "opens on the whole grid",
+      "move": "slow",
+      "shot": "wide, three-quarter from above, the whole grid left to right",
+      "subjects": [
+        "style-grid.jpg"
+      ],
+      "leaders": [],
+      "red": "Ship",
+      "side": "left",
+      "note": "Grid dark: one turbine turning, one window lit at the far end. The nuclear plant joins at the back edge (not in this reference)."
+    },
+    "s02": {
+      "arrive": "pushes in to one house's meter",
+      "move": "slow",
+      "shot": "close on the wall meter of one house, dial centred",
+      "subjects": [
+        "subject-meter.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Meter",
+          "on": "subject-meter.jpg",
+          "at": [
+            0.55,
+            0.42
+          ]
+        }
+      ],
+      "red": "Measuring",
+      "side": "left",
+      "note": "Needle (what you feel) swings high; the digit counter on the dial (what is measured) reads low. Box and dial from this reference, on a house wall; needle grey, not red."
+    },
+    "s03": {
+      "arrive": "pulls back to the generators",
+      "shot": "wide on the generators, the nuclear plant at the back edge",
+      "subjects": [
+        "subject-nuclear.jpg",
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Nuclear plant",
+          "on": "subject-nuclear.jpg",
+          "at": [
+            0.38,
+            0.51
+          ]
+        },
+        {
+          "name": "Turbine",
+          "on": "style-grid.jpg",
+          "at": [
+            0.105,
+            0.32
+          ]
+        },
+        {
+          "name": "Solar field",
+          "on": "style-grid.jpg",
+          "at": [
+            0.155,
+            0.72
+          ],
+          "to": [
+            -40,
+            50
+          ]
+        },
+        {
+          "name": "Inverter",
+          "on": "style-grid.jpg",
+          "at": [
+            0.233,
+            0.63
+          ],
+          "to": [
+            50,
+            40
+          ]
+        }
+      ],
+      "red": "Multiplied",
+      "side": "left",
+      "note": "Appear in turn: nuclear plant, turbine, solar field; beat 2 all run. Grid check: nuclear comes in by transmission line, solar through its inverter."
+    },
+    "s04": {
+      "arrive": "follows the current to the outgoing line",
+      "shot": "three-quarter along the line from the substation outlet",
+      "subjects": [
+        "subject-line.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Line",
+          "on": "subject-line.jpg",
+          "at": [
+            0.36,
+            0.42
+          ]
+        }
+      ],
+      "red": "Overheats",
+      "side": "left",
+      "note": "Same geometry as the reference, deeper sag and more glow. Grid check: one line, exactly three conductors; overload does sag."
+    },
+    "s05": {
+      "arrive": "pushes in on the line, the street behind",
+      "shot": "close on the line, a window of the street in view",
+      "subjects": [
+        "subject-line.jpg",
+        "subject-street.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Line",
+          "on": "subject-line.jpg",
+          "at": [
+            0.36,
+            0.42
+          ]
+        },
+        {
+          "name": "Windows",
+          "on": "subject-street.jpg",
+          "at": [
+            0.16,
+            0.64
+          ],
+          "to": [
+            40,
+            50
+          ]
+        }
+      ],
+      "red": "Noise",
+      "side": "left",
+      "note": "Small sparks in energy red, no yellow, no lightning; one window flickers. Accepted pictogram: noise does not spark."
+    },
+    "s06": {
+      "arrive": "cut to a generator, then rides with the pulse",
+      "move": "cut",
+      "shot": "low three-quarter behind the pulse, heading for the substation",
+      "subjects": [
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Agent",
+          "on": "style-grid.jpg",
+          "at": [
+            0.105,
+            0.32
+          ],
+          "to": [
+            60,
+            -60
+          ]
+        },
+        {
+          "name": "Harness",
+          "on": "style-grid.jpg",
+          "at": [
+            0.31,
+            0.5
+          ],
+          "to": [
+            60,
+            150
+          ]
+        },
+        "One ticket"
+      ],
+      "red": "Current",
+      "side": "right",
+      "note": "New beat 2: the pulse ride ends, the generators and the street fade, and a thin bracket named Harness spans the substation compound (context and spec, sandbox, permissions, third-party connection, breakers, test bench). The line, human review, stays outside (owner, 2026-12-15)."
+    },
+    "s07": {
+      "arrive": "the pulse reaches the substation; the camera settles on the regulator kiosk",
+      "shot": "medium-close on the kiosk beside the substation's transformer, door open, the dial and the programme facing the camera",
+      "subjects": [
+        "subject-regulator.JPEG"
+      ],
+      "leaders": [
+        {
+          "name": "Spec",
+          "on": "subject-regulator.JPEG",
+          "at": [
+            0.414,
+            0.401
+          ],
+          "to": [
+            -70,
+            -60
+          ]
+        },
+        {
+          "name": "Plan",
+          "on": "subject-regulator.JPEG",
+          "at": [
+            0.511,
+            0.482
+          ],
+          "to": [
+            70,
+            -80
+          ]
+        }
+      ],
+      "red": "Instruct",
+      "side": "right",
+      "note": "Replaces the panel. Beat 1: the regulator, needle in its tolerance band, centred on the setpoint (spec and acceptance criteria). Beat 2: the approved switching programme lights, every step ticked (the plan). Modelling fix: the band is centred on the bold setpoint mark."
+    },
+    "s08": {
+      "arrive": "pushes into the substation, onto the capacitor bank",
+      "shot": "three-quarter from above on the bank, its three steps across the frame",
+      "subjects": [
+        "subject-capacitor-bank.JPEG"
+      ],
+      "leaders": [
+        {
+          "name": "Context file",
+          "on": "subject-capacitor-bank.JPEG",
+          "at": [
+            0.294,
+            0.59
+          ],
+          "to": [
+            -60,
+            70
+          ]
+        },
+        {
+          "name": "Skills",
+          "on": "subject-capacitor-bank.JPEG",
+          "at": [
+            0.687,
+            0.36
+          ],
+          "to": [
+            60,
+            -60
+          ]
+        }
+      ],
+      "red": "Context",
+      "side": "right",
+      "note": "Replaces the tangle. Beat 1: all three steps in, the busbar glowing (the cost). Beat 2: only the base step (the lean context file). Beat 3: one more step switches in for the pulse, then out (a skill loaded on demand). Modelling fixes: six cans per step with two bushings each; each switch wired into its step; the open gap at the busbar, so a step that is out is dead and white; every link of the connected step red."
+    },
+    "s09": {
+      "arrive": "pulls back to the compound",
+      "shot": "three-quarter from above on the fenced substation, the gate in front",
+      "subjects": [
+        "subject-lockout.JPEG"
+      ],
+      "leaders": [
+        {
+          "name": "Permissions",
+          "on": "subject-lockout.JPEG",
+          "at": [
+            0.6,
+            0.58
+          ],
+          "to": [
+            -60,
+            -70
+          ]
+        },
+        "Sandbox"
+      ],
+      "red": "Fence",
+      "side": "right",
+      "note": "Fence and gate as before (subject-fence.jpg); the gate's padlock becomes a lockout hasp with four padlocks, one per authorised holder. No beat 2: the third-party cabinet left the scene, plugins and tool servers moved to the extensions at s14 (owner, 2026-12-15)."
+    },
+    "s10": {
+      "arrive": "pushes in to the breaker cabinet",
+      "shot": "close on the three breakers, levers facing the camera",
+      "subjects": [
+        "subject-breaker.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Breakers",
+          "on": "subject-breaker.jpg",
+          "at": [
+            0.59,
+            0.62
+          ],
+          "to": [
+            150,
+            -140
+          ]
+        }
+      ],
+      "red": "Breaker",
+      "side": "left",
+      "note": "Three breakers, one per generator. Busbar on top stays live; the tripped breaker's wire to its generator turns grey. Accepted pictogram: modular breakers."
+    },
+    "s11": {
+      "arrive": "moves to the substation outlet",
+      "shot": "medium on the test bench beside the line's first span",
+      "subjects": [
+        "subject-test-bench.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Test bench",
+          "on": "subject-test-bench.jpg",
+          "at": [
+            0.58,
+            0.37
+          ]
+        }
+      ],
+      "red": "Evidence",
+      "side": "left",
+      "note": "Probes clipped to the line, no floating wire. Accepted pictogram: nobody clips a live medium-voltage line."
+    },
+    "s12": {
+      "arrive": "cut to the control desk, then pushes in square on its left screen",
+      "move": "cut",
+      "shot": "square on the desk's left screen, filling about two thirds of the frame; the card to the right",
+      "subjects": [
+        "subject-control-desk.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Control desk",
+          "on": "subject-control-desk.jpg",
+          "at": [
+            0.38,
+            0.31
+          ]
+        }
+      ],
+      "red": "Watch",
+      "side": "right",
+      "note": "Draft until the 2-minute recording exists. The camera does the recentring: it ends square on the left screen, and the terminal replay plays flat over it, readable from the back. On a phone the replay moves into the card."
+    },
+    "s13": {
+      "arrive": "pulls back to a side three-quarter on the desk and the generators",
+      "shot": "wide, side three-quarter: desk and generators both clear",
+      "subjects": [
+        "subject-control-desk.jpg",
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Control desk",
+          "on": "subject-control-desk.jpg",
+          "at": [
+            0.5,
+            0.51
+          ],
+          "to": [
+            -80,
+            -60
+          ]
+        },
+        {
+          "name": "Turbine",
+          "on": "style-grid.jpg",
+          "at": [
+            0.105,
+            0.32
+          ],
+          "to": [
+            60,
+            -46
+          ]
+        },
+        {
+          "name": "Solar field",
+          "on": "style-grid.jpg",
+          "at": [
+            0.155,
+            0.72
+          ],
+          "to": [
+            -40,
+            50
+          ]
+        },
+        "Nuclear plant"
+      ],
+      "red": "Generators",
+      "side": "right",
+      "note": "The desk's right screen shows the grid map from here on; s17 empties it."
+    },
+    "s14": {
+      "arrive": "pushes in on the desk",
+      "shot": "close on the selector, five ticks readable",
+      "subjects": [
+        "subject-control-desk.jpg",
+        "subject-extensions.JPEG"
+      ],
+      "leaders": [
+        {
+          "name": "Selector",
+          "on": "subject-control-desk.jpg",
+          "at": [
+            0.5,
+            0.48
+          ],
+          "to": [
+            190,
+            170
+          ]
+        },
+        {
+          "name": "Extensions",
+          "on": "subject-extensions.JPEG",
+          "at": [
+            0.47,
+            0.6
+          ],
+          "to": [
+            70,
+            -150
+          ]
+        }
+      ],
+      "red": "Selector",
+      "side": "left",
+      "note": "Turns across five positions: human, assisted, executed, autonomous, never delegated (P1). New, beat 2 (option A): no cut, the camera holds; to the right of the selector a rack of plug-in modules set in the desk lights up, named Extensions: plugins, tool servers and other add-ons, each running with the agent's rights (moved from s09, owner 2026-12-15). Ribbons red on modules 1 and 3 (wired live), white on 2 and 4; one empty slot. Modelling fixes: one round white lamp per module; one ribbon from each module into the desk; lid about half open."
+    },
+    "s15": {
+      "arrive": "pulls back along the line",
+      "shot": "long three-quarter down the whole line",
+      "subjects": [
+        "subject-line.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Line",
+          "on": "subject-line.jpg",
+          "at": [
+            0.36,
+            0.42
+          ]
+        },
+        "Line losses"
+      ],
+      "red": "Heat",
+      "side": "left",
+      "note": "Losses = tokens: glow along the whole length. Grid check: Joule losses, correct."
+    },
+    "s16": {
+      "arrive": "follows the line to its end",
+      "shot": "three-quarter on the last spans and the transformer",
+      "subjects": [
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Transformer",
+          "on": "style-grid.jpg",
+          "at": [
+            0.66,
+            0.66
+          ],
+          "to": [
+            -50,
+            50
+          ]
+        },
+        {
+          "name": "Line",
+          "on": "style-grid.jpg",
+          "at": [
+            0.5,
+            0.43
+          ]
+        }
+      ],
+      "red": "Queue",
+      "side": "left",
+      "note": "Waiting pulses thicken the line before the pad-mounted transformer. Accepted pictogram: a transformer holds no queue."
+    },
+    "s17": {
+      "arrive": "cut to the whole grid, dark",
+      "move": "cut",
+      "shot": "wide on the whole grid in blackout: the dark street at one end, the desk at the other",
+      "subjects": [
+        "style-grid.jpg",
+        "subject-control-desk.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Street",
+          "on": "style-grid.jpg",
+          "at": [
+            0.815,
+            0.52
+          ],
+          "to": [
+            -40,
+            90
+          ]
+        },
+        {
+          "name": "Control desk",
+          "on": "subject-control-desk.jpg",
+          "at": [
+            0.72,
+            0.6
+          ],
+          "to": [
+            -40,
+            90
+          ]
+        }
+      ],
+      "red": "Wiring",
+      "side": "left",
+      "note": "Every window dark, the map screen empty (P0); the stand-ins are still lit."
+    },
+    "s18": {
+      "arrive": "pushes in to one house's meter, then the street",
+      "shot": "medium on the street, one wall meter in front",
+      "subjects": [
+        "subject-meter.jpg",
+        "subject-street.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Meter",
+          "on": "subject-meter.jpg",
+          "at": [
+            0.55,
+            0.42
+          ]
+        },
+        {
+          "name": "Windows",
+          "on": "subject-street.jpg",
+          "at": [
+            0.16,
+            0.64
+          ],
+          "to": [
+            40,
+            50
+          ]
+        }
+      ],
+      "red": "Street",
+      "side": "left",
+      "note": "Windows light one by one (P0). The meter is one house's wall meter."
+    },
+    "s19": {
+      "arrive": "pulls back to the whole grid",
+      "shot": "wide; one part lights per beat",
+      "subjects": [
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Substation",
+          "on": "style-grid.jpg",
+          "at": [
+            0.29,
+            0.54
+          ],
+          "to": [
+            40,
+            140
+          ]
+        },
+        {
+          "name": "Meter",
+          "on": "style-grid.jpg",
+          "at": [
+            0.864,
+            0.42
+          ],
+          "to": [
+            -40,
+            -80
+          ]
+        },
+        "Breakers",
+        "Test bench"
+      ],
+      "red": "Monday",
+      "side": "left",
+      "note": "Beats follow the current; the card's role order: copy stage."
+    },
+    "s20": {
+      "arrive": "pulls back to the whole grid",
+      "move": "slow",
+      "shot": "wide, three-quarter from above, the whole grid lit",
+      "subjects": [
+        "style-grid.jpg"
+      ],
+      "leaders": [
+        {
+          "name": "Agent",
+          "on": "style-grid.jpg",
+          "at": [
+            0.105,
+            0.32
+          ]
+        },
+        {
+          "name": "Agent",
+          "on": "style-grid.jpg",
+          "at": [
+            0.155,
+            0.72
+          ],
+          "to": [
+            -40,
+            50
+          ]
+        },
+        {
+          "name": "Instructions",
+          "on": "style-grid.jpg",
+          "at": [
+            0.29,
+            0.54
+          ],
+          "to": [
+            10,
+            175
+          ]
+        },
+        {
+          "name": "Harness",
+          "on": "style-grid.jpg",
+          "at": [
+            0.33,
+            0.45
+          ],
+          "to": [
+            40,
+            -120
+          ]
+        },
+        {
+          "name": "Human review",
+          "on": "style-grid.jpg",
+          "at": [
+            0.5,
+            0.43
+          ]
+        },
+        {
+          "name": "Users",
+          "on": "style-grid.jpg",
+          "at": [
+            0.815,
+            0.52
+          ]
+        },
+        {
+          "name": "Delivered work",
+          "on": "style-grid.jpg",
+          "at": [
+            0.864,
+            0.42
+          ],
+          "to": [
+            -40,
+            -80
+          ]
+        },
+        "Sandbox",
+        "Permissions",
+        "Tests, types, linters, hooks",
+        "Evidence and fresh review",
+        "Developer",
+        "Delegation level"
+      ],
+      "red": "Power",
+      "side": "left",
+      "note": "Names name the metaphor. The harness bracket closes the recap. The wide shot names the harness and the big parts; Spec, Plan, Context file, Skills and Plugins and tool servers stay named at s07–s09 only (owner, 2026-12-15)."
+    }
+  }
+}

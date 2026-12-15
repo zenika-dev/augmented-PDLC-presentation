@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You Write Faster. Do You Ship Faster?</title>
+  <!-- Scripts on: the 3D deck. Scripts off (mail previewers): the cards as a page.
+       html.phone: a phone (coarse pointer, 600px or less one way), set before first paint and kept up as it turns -->
+  <script>(function (h, m) { h.className = "js"; var s = function () { h.classList.toggle("phone", m.matches); }; s(); m.addEventListener("change", s); })(document.documentElement, matchMedia("(pointer: coarse) and (max-height: 600px), (pointer: coarse) and (max-width: 600px)"));</script>
+  <link rel="stylesheet" href="../../brand/zenika/fonts.css">
+  <link rel="stylesheet" href="../../framework/css/tokens.css">
+  <link rel="stylesheet" href="../../framework/css/components.css">
+  <link rel="stylesheet" href="../../node_modules/asciinema-player/dist/bundle/asciinema-player.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="../../framework/css/hud.css">
+  <link rel="stylesheet" href="../../framework/css/dark.css">
+  <link rel="stylesheet" href="../../framework/css/fallback.css">
+</head>
+<body data-theme="light">
+
+<header class="nojs-banner">
+  <p>This is the reading version. Open this file in Chrome or Safari for the animated deck.</p>
+</header>
+
+<div class="backdrop backdrop-light"></div>
+<div class="backdrop backdrop-dark"></div>
+<div class="backdrop backdrop-core"></div>
+<div class="backdrop backdrop-blueprint"></div>
+
+<div id="stage"></div>
+<div id="cards"></div>
+
+<!-- Stops: framework/docs/contract.md lists the core's attributes, docs/attributes.md this scene's. -->
+<div id="stops">
+
+  <section id="s01" class="stop" data-section="the-surge" data-crumb="You Write Faster. Do You Ship Faster?" data-anchor="screen" data-side="left" data-shot="wide" data-run="turbine" data-windows="1" data-fence="0" data-gate="0" data-move="slow" data-gen="turbine">
+    <div class="card">
+      <p class="card-num">01</p>
+      <h2>You Write Faster. Do You <em>Ship</em> Faster?</h2>
+      <p class="card-desc">The generators are your AI agents; the street is your users. Follow one ticket between them, and keep one question in mind: where does the power go?</p>
+    </div>
+  </section>
+
+  <section id="s02" class="stop" data-section="the-surge" data-crumb="Feeling Is Not Measuring" data-answers="speed" data-source="METR 2025, METR 2026" data-anchor="screen" data-side="left" data-shot="meter" data-needle="0.9" data-fence="0" data-gate="0" data-labels="meter" data-energize="conductor" data-move="slow" data-gen="turbine">
+    <div class="card">
+      <p class="card-num">02</p>
+      <h2>Feeling Is Not <em>Measuring</em></h2>
+      <p class="card-desc">In 2025, sixteen experienced open-source developers believed AI made them 20% faster. Measured, they took 19% longer. A 2026 follow-up points to a speed-up, but its authors call that signal unreliable.</p>
+    </div>
+  </section>
+
+  <section id="s03" class="stop" data-section="the-surge" data-crumb="Generation Just Multiplied" data-anchor="screen" data-side="left" data-shot="generators" data-run="" data-fence="0" data-gate="0" data-labels="nuclear, turbine, solar, inverter">
+    <div class="beat"></div>
+    <div class="beat" data-run="nuclear, turbine, solar" data-energize="conductor"></div>
+    <div class="card">
+      <p class="card-num">03</p>
+      <h2>Generation Just <em>Multiplied</em></h2>
+      <p class="card-desc">Autocomplete suggested a line. Agents take a whole task, and several run at once. Each generator is an agent powered by a model; your engineering is the grid that carries their output.</p>
+    </div>
+  </section>
+
+  <section id="s04" class="stop" data-section="the-surge" data-crumb="The Line Overheats" data-answers="speed,measure" data-source="Chen &amp; Stratton 2026" data-anchor="screen" data-side="left" data-shot="line" data-sag="1" data-fence="0" data-gate="0" data-labels="line" data-energize="conductor" data-focus="line">
+    <div class="card">
+      <p class="card-num">04</p>
+      <h2>The Line <em>Overheats</em></h2>
+      <p class="card-desc">Across 655 firms, coding agents raised pull requests opened by 35.7%. Issues resolved rose only 13.7%, a borderline result. Time from review to merge grew 56.1%: code review became the bottleneck. The line is your team's review capacity.</p>
+    </div>
+  </section>
+
+  <section id="s05" class="stop" data-section="the-surge" data-crumb="More Power, More Noise" data-answers="measure" data-source="Agarwal et al. 2026" data-anchor="screen" data-side="left" data-shot="spark" data-sag="0.6" data-sparks="1" data-flicker="1" data-fence="0" data-gate="0" data-energize="conductor" data-labels="line">
+    <div class="card">
+      <p class="card-num">05</p>
+      <h2>More Power, More <em>Noise</em></h2>
+      <p class="card-desc">In open-source projects, adopting a coding agent raised static-analysis warnings by about 18% and cognitive complexity by about 39%, and the damage lasted. Output that damages the codebase is not progress.</p>
+    </div>
+  </section>
+
+  <section id="s06" class="stop" data-section="build-the-grid" data-crumb="One Ticket, One Current" data-anchor="screen" data-side="right" data-shot="ride" data-pulse-at="0.15" data-fence="0" data-gate="0" data-energize="conductor" data-move="cut" data-labels="pulse">
+    <div class="beat"></div>
+    <div class="beat" data-shot="harness" data-labels="harness" data-focus="substation, breakers, bench"></div>
+    <div class="card">
+      <p class="card-num">06</p>
+      <h2>One Ticket, One <em>Current</em></h2>
+      <p class="card-desc">The red pulse is one ordinary ticket. The substation's floor is the harness: everything around the agents that decides what ships. We build it in four moves: instruct, forbid, block, prove.</p>
+    </div>
+  </section>
+
+  <section id="s07" class="stop" data-section="build-the-grid" data-crumb="Instruct: Write the Spec First" data-answers="instruct" data-anchor="screen" data-side="right" data-shot="regulator" data-pulse-at="0.4" data-plan="0" data-fence="0" data-gate="0" data-labels="spec, plan" data-energize="conductor" data-focus="regulator" data-lead-at="spec=0.1/0.4, plan=0.5/0.3">
+    <div class="beat"></div>
+    <div class="beat" data-plan="1"></div>
+    <div class="card">
+      <p class="card-num">07</p>
+      <h2><em>Instruct</em>: Write the Spec First</h2>
+      <p class="card-desc">The substation is your instructions. The spec is the setpoint the agent holds to, and product owners write its acceptance criteria. Before a change across several files, approve the agent's plan. For a one-line fix, skip the ceremony.</p>
+    </div>
+  </section>
+
+  <section id="s08" class="stop" data-section="build-the-grid" data-crumb="Instruct: Less Context, Better Chosen" data-answers="instruct" data-source="Gloaguen et al. 2026" data-anchor="screen" data-side="right" data-shot="bank" data-labels="context, skills" data-fence="0" data-gate="0" data-energize="conductor" data-bank="3" data-focus="substation">
+    <div class="beat"></div>
+    <div class="beat" data-bank="1"></div>
+    <div class="beat" data-bank="2"></div>
+    <div class="card">
+      <p class="card-num">08</p>
+      <h2><em>Instruct</em>: Less Context, Better Chosen</h2>
+      <p class="card-desc">Repository context files do not generally raise task success, and they add over 20% to inference cost. Keep the context file, loaded on every run, to what the agent cannot find in the code, such as non-standard practices. Load skills only when a task needs them.</p>
+    </div>
+  </section>
+
+  <section id="s09" class="stop" data-section="build-the-grid" data-crumb="Forbid: Fence the Compound" data-answers="forbid" data-anchor="screen" data-side="right" data-shot="forbid" data-labels="fence, gate" data-energize="conductor" data-focus="fence, gate">
+    <div class="card">
+      <p class="card-num">09</p>
+      <h2><em>Forbid</em>: Fence the Compound</h2>
+      <p class="card-desc">The fence is your sandbox; the padlocks on its gate, your permissions. A prompt asks; a sandbox enforces. Limit files, network and credentials.</p>
+    </div>
+  </section>
+
+  <section id="s10" class="stop" data-section="build-the-grid" data-crumb="Block: Let the Breaker Trip" data-answers="block" data-anchor="screen" data-side="left" data-shot="breakers" data-trip="1" data-labels="breakers" data-energize="conductor" data-focus="breakers">
+    <div class="card">
+      <p class="card-num">10</p>
+      <h2><em>Block</em>: Let the Breaker Trip</h2>
+      <p class="card-desc">Breakers are your automatic checks: tests, types, linters and hooks. When one fails, it stops that change, and the other agents keep working. Each mistake the agent repeats earns a new breaker.</p>
+    </div>
+  </section>
+
+  <section id="s11" class="stop" data-section="build-the-grid" data-crumb="Prove: Bring the Evidence" data-answers="prove" data-anchor="screen" data-side="left" data-shot="bench" data-bench="1" data-labels="bench" data-energize="conductor" data-focus="bench">
+    <div class="card">
+      <p class="card-num">11</p>
+      <h2><em>Prove</em>: Bring the Evidence</h2>
+      <p class="card-desc">The test bench is your evidence. Every change arrives with its proof: tests that ran, a review by an agent with fresh context, and mutation testing to check the tests themselves.</p>
+    </div>
+  </section>
+
+  <section id="s12" class="stop" data-section="build-the-grid" data-crumb="Watch the Breaker Trip" data-answers="instruct,forbid,block,prove" data-anchor="screen" data-side="right" data-shot="screen" data-screens="term" data-energize="conductor" data-move="cut" data-focus="desk">
+    <div class="card" data-demo="take-02">
+      <p class="card-num">12</p>
+      <h2><em>Watch</em> the Breaker Trip</h2>
+      <p class="card-desc">A recorded GitHub Copilot CLI session on a toy repository. The agent loads a skill and plans; a hook refuses the secrets file; a check it cannot read fails, so it fixes the code; a reviewer agent with its own context checks the change.</p>
+    </div>
+  </section>
+
+  <section id="s13" class="stop" data-section="build-the-grid" data-crumb="Several Generators, One Attention" data-answers="prove" data-anchor="screen" data-side="right" data-shot="desk" data-screens="map" data-labels="desk, turbine, solar, nuclear" data-energize="conductor" data-lead-at="turbine=0.42/0.36">
+    <div class="card">
+      <p class="card-num">13</p>
+      <h2>Several <em>Generators</em>, One Attention</h2>
+      <p class="card-desc">Each generator is an agent. Parallel agents pay off on independent tasks. Isolate each one, and start no more than your review capacity can absorb.</p>
+    </div>
+  </section>
+
+  <section id="s14" class="stop" data-section="build-the-grid" data-crumb="You Hold the Selector" data-answers="forbid,prove" data-anchor="screen" data-side="left" data-shot="selector" data-selector="3" data-screens="map" data-labels="selector" data-energize="conductor" data-focus="desk">
+    <div class="beat"></div><div class="beat" data-labels="selector, extensions, plugins" data-focus="selector, extensions" data-lead-at="extensions=0.66/0.7, plugins=0.84/0.84"></div>
+    <div class="card">
+      <p class="card-num">14</p>
+      <h2>You Hold the <em>Selector</em></h2>
+      <p class="card-desc">The selector sets how much you delegate: human, assisted, executed, autonomous, never delegated. Turn it up when the evidence earns it, and back down when it does not. Every plugin, tool server or extension you add runs with your agent's rights: treat it as part of your supply chain.</p>
+    </div>
+  </section>
+
+  <section id="s15" class="stop" data-section="keep-the-lights-on" data-crumb="Every Metre Loses Heat" data-anchor="screen" data-side="left" data-shot="losses" data-sag="0.5" data-screens="map" data-labels="losses" data-energize="conductor" data-focus="line" data-lead-side="right">
+    <div class="card">
+      <p class="card-num">15</p>
+      <h2>Every Metre Loses <em>Heat</em></h2>
+      <p class="card-desc">Every agent session burns tokens, as every metre of line loses heat. Long sessions, bloated context and the largest model on every task all add to the bill.</p>
+    </div>
+  </section>
+
+  <section id="s16" class="stop" data-section="keep-the-lights-on" data-crumb="Your Speed, Their Queue" data-answers="block,measure" data-anchor="screen" data-side="left" data-shot="queue" data-queue="1" data-screens="map" data-labels="transformer, line" data-energize="conductor" data-focus="line, transformer">
+    <div class="card">
+      <p class="card-num">16</p>
+      <h2>Your Speed, Their <em>Queue</em></h2>
+      <p class="card-desc">When agents produce faster than people review, pull requests queue for review. Keep them small enough to review in one sitting. Managers, review time is capacity: plan it and protect it.</p>
+    </div>
+  </section>
+
+  <section id="s17" class="stop" data-section="keep-the-lights-on" data-crumb="When Nobody Knows the Wiring" data-source="(Im)Paired Programming 2026" data-anchor="screen" data-side="left" data-shot="blackout" data-windows="0" data-labels="street, desk" data-move="cut">
+    <div class="card">
+      <p class="card-num">17</p>
+      <h2>When Nobody Knows the <em>Wiring</em></h2>
+      <p class="card-desc">In a study of 54 students, a coding agent helped them finish the first task and harmed their understanding of the code. A blackout is understanding debt: read what you submit, and be able to repair it without the agent.</p>
+    </div>
+  </section>
+
+  <section id="s18" class="stop" data-section="read-the-meter" data-crumb="Count What Reaches the Street" data-answers="measure" data-anchor="screen" data-side="left" data-shot="street" data-screens="map" data-labels="meter, windows" data-energize="conductor" data-focus="street">
+    <div class="card">
+      <p class="card-num">18</p>
+      <h2>Count What Reaches the <em>Street</em></h2>
+      <p class="card-desc">Lines of code measure generation, not delivery. Count what reaches users: delivered tickets, time to merge and rework, against a baseline you record now.</p>
+    </div>
+  </section>
+
+  <section id="s19" class="stop" data-section="read-the-meter" data-crumb="Monday Morning" data-anchor="screen" data-side="left" data-shot="wide" data-screens="map" data-energize="substation" data-labels="substation">
+    <div class="beat"></div>
+    <div class="beat" data-energize="breakers, bench" data-labels="breakers, bench"></div>
+    <div class="beat" data-energize="meter" data-labels="meter"></div>
+    <div class="card">
+      <p class="card-num">19</p>
+      <h2><em>Monday</em> Morning</h2>
+      <p class="card-desc">Product owners: write acceptance criteria an agent can test. Developers: give every task a check the agent can run, and bring the evidence. Managers: measure review time.</p>
+    </div>
+  </section>
+
+  <section id="s20" class="stop" data-section="read-the-meter" data-crumb="Where Do You Lose Power?" data-answers="speed,instruct,forbid,block,prove,measure" data-anchor="screen" data-side="left" data-shot="wide" data-screens="map" data-labels="nuclear, turbine, solar, substation, harness, fence, gate, breakers, bench, line, losses, pulse, desk, selector, meter, street, windows" data-energize="conductor" data-move="slow">
+    <div class="card">
+      <p class="card-num">20</p>
+      <h2>Where Do You Lose <em>Power</em>?</h2>
+      <p class="card-desc">Instruct, forbid, block, prove, then read the meter. Point to the part your team is missing: that is where your speed leaks away. Contact: mads@zenika.com</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="hud">
+  <button class="hud-theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>
+  <button class="hud-fullscreen" type="button" aria-label="Full screen" aria-pressed="false"></button>
+  <nav class="hud-nav" aria-label="Where we are">
+    <div class="hud-crumb"><span class="crumb-act"></span><span class="crumb-part"></span></div>
+    <ol class="hud-acts" aria-hidden="true"></ol>
+    <ul class="hud-checklist" aria-label="Questions answered so far"></ul>
+  </nav>
+  <div class="hud-footer">
+    <span class="hud-source"></span>
+    <span class="hud-meta"><span class="hud-version" aria-hidden="true"></span><span class="hud-counter"></span></span>
+  </div>
+</div>
+
+<footer class="nojs-footer">© ZENIKA 2026 · All Rights Reserved</footer>
+
+<div class="rotate">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"/><line x1="29" y1="51" x2="35" y2="51"/></svg>
+  <p>Rotate for the full immersive experience</p>
+</div>
+
+<script src="dist/deck.js"></script>
+</body>
+</html>

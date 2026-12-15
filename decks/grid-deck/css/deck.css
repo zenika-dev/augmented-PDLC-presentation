@@ -1,0 +1,89 @@
+/* You Write Faster. Do You Ship Faster?: the deck's own components and theme, on top of framework/css/ (framework/docs/contract.md, The theme).
+   Line-art colours on :root (--art-*, --art-dark-*). Role tokens in the deck layer: the light theme on
+   body:not([data-theme="dark"]) (so the reading version and print get it too), the dark one on
+   body[data-theme="dark"]. */
+@layer deck {
+  /* The grid is dense line art (the transmission pylon, the desk) right under the HUD block and the footer: a
+     firmer veil and a deeper muted grey keep the HUD's small text at 4.5:1 over it */
+  body:not([data-theme="dark"]) {
+    --hud-veil: rgb(255 255 255 / 0.74);
+    --fg-muted: #3f4143;
+  }
+  /* The same on the blueprint: the white line art under the HUD block and the footer needs a firmer dark veil,
+     a lighter muted grey and an opaque halo */
+  body[data-theme="dark"] {
+    --hud-veil: rgb(30 26 30 / 0.84);
+    --fg-muted: #d6d2d8;
+    --halo: rgb(32 26 32);
+  }
+  /* The footer crosses bright line art on the blueprint (pylons, the desk): its source, version and counter sit on a flat
+     plate of the halo's colour, so they read on a dark ground */
+  body[data-theme="dark"] :is(.hud-source, .hud-version, .hud-counter) {
+    background: var(--halo);
+    padding: 0 calc(8 * var(--u));
+    border-radius: calc(6 * var(--u));
+    color: var(--fg);
+  }
+}
+
+@layer components {
+}
+
+/* The s12 recording on the desk's left screen (src/demo.js): a terminal laid on the screen's face in the CSS3D
+   layer; it never takes pointer or keyboard input, so the deck keeps both */
+@layer deck {
+  .demo-screen { pointer-events: none; background: #fbfaf8; overflow: hidden; }
+  .demo-screen .ap-wrapper, .demo-screen .ap-player { width: 100%; height: 100%; }
+}
+
+/* The terminal player's own stylesheet is unlayered, so what overrides it is too. A light terminal on the paper
+   deck (light theme; the dark one follows): ink on a near-white ground, every colour at 4.5:1 or more, dim text (the prompt sign, waits, loading
+   lines) readable; ANSI red stays the energy red's dark shade, for what the recording itself prints red */
+.demo-screen .ap-wrapper { background: transparent; }
+.demo-screen .ap-player { border-radius: 0; }
+.demo-screen .ap-overlay-start { display: none; }
+.demo-screen pre.ap-term-text .ap-faint { opacity: 1; color: #5e5a66; }
+.ap-player.asciinema-player-theme-grid {
+  --term-color-foreground: #1e1e24;
+  --term-color-background: #fbfaf8;
+  --term-color-0: #fbfaf8;
+  --term-color-1: #b8152a;
+  --term-color-2: #2d7536;
+  --term-color-3: #85600a;
+  --term-color-4: #2c5cad;
+  --term-color-5: #8a3aae;
+  --term-color-6: #1c7379;
+  --term-color-7: #1e1e24;
+  --term-color-8: #5e5a66;
+  --term-color-9: #b8152a;
+  --term-color-10: #2d7536;
+  --term-color-11: #85600a;
+  --term-color-12: #2c5cad;
+  --term-color-13: #8a3aae;
+  --term-color-14: #1c7379;
+  --term-color-15: #1e1e24;
+}
+/* The dark terminal for the dark theme: light ink on a near-black ground, every colour at 4.5:1 or more; never
+   red text on dark, so ANSI red takes the accent on dark */
+body[data-theme="dark"] .demo-screen { background: #17161a; }
+body[data-theme="dark"] .demo-screen pre.ap-term-text .ap-faint { color: #a9a4ae; }
+body[data-theme="dark"] .ap-player.asciinema-player-theme-grid {
+  --term-color-foreground: #ebe6ec;
+  --term-color-background: #17161a;
+  --term-color-0: #17161a;
+  --term-color-1: #ff6b7a;
+  --term-color-2: #8fd694;
+  --term-color-3: #f2cf7a;
+  --term-color-4: #8fb4f2;
+  --term-color-5: #d6a2f2;
+  --term-color-6: #7fd3d6;
+  --term-color-7: #ebe6ec;
+  --term-color-8: #a9a4ae;
+  --term-color-9: #ff6b7a;
+  --term-color-10: #8fd694;
+  --term-color-11: #f2cf7a;
+  --term-color-12: #8fb4f2;
+  --term-color-13: #d6a2f2;
+  --term-color-14: #7fd3d6;
+  --term-color-15: #ffffff;
+}
