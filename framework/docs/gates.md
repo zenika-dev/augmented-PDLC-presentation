@@ -31,7 +31,7 @@ Warnings do not fail the gate: an attribute on a beat that only a stop reads, a 
 
 Options: `--page en,fr,<edition>`, `--vp 1920x1080,844x390p` (`p`: a phone in landscape), `--only 3,5.2` (steps), `--theme light|dark`, `--jobs 3`, `--gl metal|swiftshader` (SwiftShader times out past about a thousand draw calls), `--dpr 2` (shots at a phone's pixel density; the default 1 keeps shots comparable; `qa scene` runs at `qa.scene.dpr`), `--out <dir>`. Shots and reports go to `qa/out/` (`report.json`), which git ignores.
 
-The deck exposes what the checks need on `window.deck`: `go(i, instant, beat)`, `next`, `previous`, `stops`, `holdPulse(r)` (freeze the energy wave: deterministic frames), `drawn()` (frames drawn: the loop at rest), `drawCalls()`, `vocabulary()` (the label groups, tags and leader keys the built scene holds), `inspect()` (the scene's structure, one frame's cost and the groups drawing the most meshes), `frameStats(on)` (the main-thread time of each frame drawn while on).
+The deck exposes what the checks need on `window.deck`: `go(i, instant, beat)`, `next`, `previous`, `stops`, `holdPulse(r)` (freeze the energy wave: deterministic frames), `drawn()` (frames drawn: the loop at rest), `drawCalls()`, `vocabulary()` (the label groups, tags and leader keys the built scene holds), `inspect()` (the scene's structure, one frame's cost and the groups drawing the most meshes), `frameStats(on)` (the main-thread time of each frame drawn while on), `quality()` (the render scale moves and ambient motion draw at, and the display's frame interval).
 
 ## By hand
 

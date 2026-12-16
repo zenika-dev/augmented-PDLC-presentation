@@ -11,7 +11,7 @@ Where the deck stands in the process (`framework/docs/process.md`). The `/deck` 
 | 4 Copy | approved | cards and voiceover: owner, 2026-12-15 |
 | 5 Theme | 2026-12-15 | light and dark, terminal follows the theme |
 | 6 Gate | passed | 2026-12-15 |
-| 7 Delivery | v1.0.0 | dist/grid-deck.html, 2026-12-15 |
+| 7 Delivery | v1.1.0 | dist/grid-deck.html, 2026-12-16 (v1.0.0: 2026-12-15) |
 
 Canvas: https://claude.ai/artifact/7xUHWj2UE9E9veV2FoZZCs (round 2 approved; round 3 = renders from the scene, 2026-12-14; Zenika Design System installed). Board plan: `docs/boards.json`.
 
@@ -40,6 +40,19 @@ Plan (PRD §12): Mon 14 Dec stages 0–1 · Tue 15 stage 2 (P0 first) · Wed 16 
 - Grid check: the owner checks the boards, with the agent's electrical-accuracy checklist on each board.
 - Round 1 review: s02 needle high, digit counter on the dial low; s13 side three-quarter, desk and generators both clear; s17 wide on the whole dark grid; the desk's right screen shows the grid map from s13, empty at s17; s19 three beats, one per role (product owners → substation, developers → breakers and test bench, managers → meter). Outline stage directions for s02, s13, s17, s19 edited to match.
 - s12: the demo plays in the desk's left screen (outline). The camera does the recentring: it ends square on the screen, filling about two thirds of the frame, and the terminal replay plays flat over it as page markup, not a texture, so it stays crisp and readable (as `decks/programme-rollout` plays its runs). On a phone the replay moves into the card. Proposed in round 2; to confirm on the board.
+
+## Decisions (owner, 2026-12-16): feedback on v1.0.0
+
+- Rendering: a large optimization pass, sharpness included ("too dense and low poly"). The owner allowed changes to `framework/` for it (amends PRD "Do not change framework/"): render scale decoupled from the screen's density (2× within 9 Mpx, the frame at rest always at the full scale, moving frames lower when the GPU lags), ambient motion at 30 fps, landed stops skip the scene's state and fades, leader names written only on change, the CSS3D layer skipped when empty, outlines in the colour of the part that draws them, a curve's facets no longer drawn, lines inside crowded detail lighter. Deck: far variants of the lattice pylons and the panels' cell lines (LOD), clipY guards.
+- s03: beat 2 removed; the generators run and the conductors are lit from arrival.
+- s05: sparks redrawn: forked arcs round a small flash, chips falling below the wire, bursts out of step.
+- s06: a looping pulse was tried, then reverted (owner: too disturbing); the pulse now breathes in place and a ring pings out round the conductor.
+- s06 beat 2: the camera jumped to the harness view (the stop's `data-move="cut"` carries to its beats); the beat now has its own slow move (2.6 s).
+- s03: the nuclear plant, then the solar field, rise once the camera has landed (reveal timers in `src/scene.js`), their lines fading in; complete at once with reduced motion.
+- s10: a slotted wiring duct under the breakers (owner's choice): the lower wires drop into it, so the connection reads. The supply cables from the turbine and the solar field rose to their floor glands through the cabinet floor, showing their open ends as white shards on a tall window (owner's screenshot): they now end flat inside the plinth, under the glands. Before that, bottom terminals redrawn: the lower seam crease, the bottom openings and the DIN clip slider (all seen edge on or peeking round the wires) removed, screws clear of the chamfers, wires entering the faces plain; the name pinned clear of them.
+- s12: compact card and the HUD's breadcrumb only (`data-hud="crumb"`, owner's choice); the camera closer: terminal text about 19 px at 1080p (was about 12).
+- s04/s15: the line keeps "Human review"; at s15 its glow is named "Tokens burnt" and the line's name shows beside it, on the first span (`review` leader), so the losses read as heat on the review line (owner's choice).
+- s20: every name pinned (`data-lead-at`), one layout at every size, no overlap.
 
 ## Open questions
 

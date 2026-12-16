@@ -87,7 +87,7 @@
       ],
       "red": "Multiplied",
       "side": "left",
-      "note": "Appear in turn: nuclear plant, turbine, solar field; beat 2 all run. Grid check: nuclear comes in by transmission line, solar through its inverter."
+      "note": "Appear in turn, running as they arrive: nuclear plant, turbine, solar field (beat 2 removed, owner 2026-12-16). Grid check: nuclear comes in by transmission line, solar through its inverter."
     },
     "s04": {
       "arrive": "follows the current to the outgoing line",

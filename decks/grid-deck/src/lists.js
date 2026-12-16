@@ -40,7 +40,8 @@ export const NAMES = [
   { id: "breakers", text: "Tests, types, linters, hooks" },
   { id: "bench", text: "Evidence and fresh review" },
   { id: "line", text: "Human review" },
-  { id: "losses", text: "Tokens" },
+  { id: "losses", text: "Tokens burnt" },
+  { id: "review", text: "Human review" }, // the line's name on its first span (s15)
   { id: "pulse", text: "One ticket" },
   { id: "transformer", text: "" },
   { id: "desk", text: "Developer" },

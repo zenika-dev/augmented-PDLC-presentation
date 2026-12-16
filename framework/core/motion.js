@@ -32,6 +32,9 @@ export function createMotion(hooks = {}, prefs) {
     get ambient() {
       return ambient;
     },
+    // Whether the scene folds its ambient motion into the state (adjust, after): the state then changes every
+    // frame while the motion runs
+    folds: !!(hooks.adjust || hooks.after),
     // The blended state, before the scene takes it (adjust) and after (after)
     adjust(state) {
       hooks.adjust?.(state);

@@ -177,7 +177,8 @@ export function buildSubstation() {
 
   // The incoming terminals (local (o, outTerminal, 0)): the transmission line's three phases land on them
   const inTerm = PHASES.map((o) => local(o, S.outTerminal, 0));
-  // The breakers' cabinet is protection.js: the supplies end at its floor glands, from below
+  // The breakers' cabinet is protection.js: the supplies end under its floor glands, flat inside the cabinet's
+  // plinth (a cable rising to the gland would bend up through the floor and show its open end above it)
   const G = S.glands;
   const lay = TOP + 0.07; // a cable's axis lying on the slab: its top (0.54) passes under the fence's bottom rail
 
@@ -303,16 +304,16 @@ export function buildSubstation() {
     nuclear.add(tube(new THREE.CubicBezierCurve3(v(ms.x, 3.62, e.z), v(ms.x, 3.2, e.z), v(ms.x + 0.2, 3.2, ms.z + p * 0.1), v(ms.x + 0.2, 2.85, ms.z + p * 0.05)), 0.04, 16));
   });
   const gx = G.nuclear;
-  nuclear.add(tube(laid([v(ms.x + 0.2, 2.55, ms.z), v(ms.x + 0.2, lay, ms.z), v(ms.x + 0.2, lay, gx.z - 1.6), v(gx.x, lay, gx.z - 0.9), v(gx.x, lay, gx.z - 0.35), v(gx.x, gx.y, gx.z)], 0.4), 0.08, 120));
+  nuclear.add(tube(laid([v(ms.x + 0.2, 2.55, ms.z), v(ms.x + 0.2, lay, ms.z), v(ms.x + 0.2, lay, gx.z - 1.6), v(gx.x, lay, gx.z - 0.9), v(gx.x, lay, gx.z)], 0.4), 0.08, 120));
 
   // ---- the local generators' cables: from their bays at the slab's left edge, under the fence line, along the
   // slab and in through the cabinet's left wall to their floor glands
   const tb = S.bays.turbine, sb = S.bays.solar;
   const wallX = S.breakers.x - 0.85; // a little outside the cabinet's left wall
   const gt = G.turbine, gs = G.solar;
-  const turbineRoute = laid([v(tb.x, TOP, tb.z), v(tb.x + 0.4, lay, tb.z), v(tb.x + 1.2, lay, tb.z), v(tb.x + 1.6, lay, 1.5), v(wallX - 0.4, lay, 1.5), v(wallX, lay, gt.z + 0.2), v(gt.x, lay, gt.z + 0.2), v(gt.x, gt.y, gt.z)], 0.5);
+  const turbineRoute = laid([v(tb.x, TOP, tb.z), v(tb.x + 0.4, lay, tb.z), v(tb.x + 1.2, lay, tb.z), v(tb.x + 1.6, lay, 1.5), v(wallX - 0.4, lay, 1.5), v(wallX, lay, gt.z), v(gt.x, lay, gt.z)], 0.5);
   turbine.add(tube(turbineRoute, 0.07, 220));
-  solar.add(tube(laid([v(sb.x, TOP, sb.z), v(sb.x + 0.4, lay, sb.z), v(wallX - 0.6, lay, sb.z), v(wallX, lay, gs.z + 0.4), v(gs.x - 0.2, lay, gs.z + 0.4), v(gs.x, gs.y, gs.z)], 0.5), 0.07, 220));
+  solar.add(tube(laid([v(sb.x, TOP, sb.z), v(sb.x + 0.4, lay, sb.z), v(wallX - 0.6, lay, sb.z), v(wallX, lay, gs.z), v(gs.x, lay, gs.z)], 0.5), 0.07, 220));
   // Route markers where each cable comes onto the slab
   for (const z of [tb.z, sb.z]) gantK.add(bx(0.08, 0.5, 0.08, min.x + 0.5, TOP + 0.25, z - 0.35));
 

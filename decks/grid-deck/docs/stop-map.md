@@ -6,7 +6,7 @@ One row per outline stop (`inputs/outline.md`, parsed into `.deck/outline.json`)
 |---|---|---|---|---|---|---|
 | s01 | The surge | You Write Faster. Do You Ship Faster? | The whole grid as an outline, generator to street | All, dark | Grid dark, one turbine turning, one window lit (P0) | 0–1 |
 | s02 | The surge | Feeling Is Not Measuring | A meter at the street end: feeling is not reading | Meter, close | Needle high, counter on the dial low (P2) | 1–3 |
-| s03 | The surge | Generation Just Multiplied | Several generators, not one: agents in parallel | Nuclear plant and its transmission line, turbine, solar field, inverter | Generators appear one by one; beat 2 all run, current rises (P0) | 3–5 |
+| s03 | The surge | Generation Just Multiplied | Several generators, not one: agents in parallel | Nuclear plant and its transmission line, turbine, solar field, inverter | Generators appear one by one, each running as it arrives, current rising (P0) | 3–5 |
 | s04 | The surge | The Line Overheats | One outgoing line = human review, the bottleneck | Line, substation outlet | Sag deepens, glow rises (P0) | 5–8 |
 | s05 | The surge | More Power, More Noise | Noise on the line: damage, not progress | Line, one window | Small sparks in energy colour, a window flickers (P2) | 8–9 |
 | s06 | Build the grid | One Ticket, One Current | The pulse: one ticket travels the grid; the substation's floor = the harness | Generator, pulse; beat 2 the substation compound | A pulse leaves a generator; camera rides with it (P2); beat 2 the compound in focus, the rest faded, named Harness | 9–10 |

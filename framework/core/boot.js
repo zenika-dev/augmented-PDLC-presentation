@@ -20,6 +20,7 @@ import { createHud } from "./hud.js";
 import { bindInput, readHash } from "./input.js";
 import { createDeck } from "./deck.js";
 import { createMotion } from "./motion.js";
+import { createQuality } from "./quality.js";
 import { readEdition, pageLang } from "../data/lists.js";
 
 // Themes the scene's palette follows (body[data-theme]): 0 paper, 1 blueprint. A theme not listed is paper
@@ -53,6 +54,24 @@ export function boot(scene, config = {}) {
   const engraving = new CSS3DRenderer();
   engraving.domElement.className = "engraving";
   stage.appendChild(engraving.domElement);
+  // The CSS3D layer walks the whole scene: drawn only while one of its objects shows, and once more after the
+  // last one hides (it hides their elements then)
+  const css3d = [];
+  let css3dWas = true;
+  function engravingShown() {
+    let on = false;
+    for (const o of css3d) {
+      let shown = true;
+      for (let p = o; p && shown; p = p.parent) shown = p.visible;
+      if (shown) {
+        on = true;
+        break;
+      }
+    }
+    const draw = on || css3dWas;
+    css3dWas = on;
+    return draw;
+  }
 
   const labels = new CSS2DRenderer();
   labels.domElement.className = "labels";
@@ -92,6 +111,7 @@ export function boot(scene, config = {}) {
   setNames(scene.lists().names);
   const engine = scene.create(threeScene, { buildSets: makeSets });
   const leaders = createLeaders(engine.root, labels.domElement);
+  threeScene.traverse((o) => o.isCSS3DObject && css3d.push(o));
   const resolveShot = createShots(scene, scene.sets?.shots);
 
   // ---------- deck ----------
@@ -144,6 +164,16 @@ export function boot(scene, config = {}) {
   let lastDraw = 0;
   let drawn = 0; // frames drawn, for headless checks of the idle loop
   let setsMoving = false;
+  // Ambient motion (a spin, a running part, the pulse) draws about 30 frames a second; moves draw every frame
+  const AMBIENT_MS = 30;
+  const quality = createQuality();
+  let lastScale = 1; // the scale the last frame was drawn at: the frame at rest is drawn again at 1 if it was less
+  // Once a move has landed, the scene's state stops changing: the blend, the scene's set() and the focus fades
+  // are skipped until a step, a beat or ambient motion folded into the state changes it again
+  let setFrom = null;
+  let setTo = null;
+  let focusFrom = null;
+  let fading = true;
   function wake(ms) {
     awakeUntil = Math.max(awakeUntil, performance.now() + ms);
     if (looping) return;
@@ -183,6 +213,7 @@ export function boot(scene, config = {}) {
 
   function step(now) {
     motion.tick(now, S.current);
+    quality.tick(now);
     // The frame's time can be a hair older than a key press's performance.now(): never below 0
     const raw = Math.max(0, Math.min(1, (now - S.started) / deck.duration()));
     if (S.portal && now - S.shotStarted >= S.shotDuration) deck.landPortal();
@@ -190,25 +221,39 @@ export function boot(scene, config = {}) {
     const moving = theme !== themeTarget() || raw < 1 || camRaw < 1 || settling || now < awakeUntil;
     const ambient = motion.ambient || (!prefs.reduced && !!S.shown.pulse);
     if (!moving && !ambient) {
+      // At rest: the last frame again at the full scale if it was drawn on fewer pixels
+      if (lastScale < 1) {
+        lineart.render(threeScene, camera, 1);
+        lastScale = 1;
+        drawn++;
+      }
+      quality.rest();
       looping = false;
       return;
     }
     requestAnimationFrame(frame);
-    // The slow spin, the pulse and the running Idea need no more than 60 frames a second (120 Hz screens)
-    if (!moving && now - lastDraw < 15) return;
+    // The slow spin, the pulse and the running Idea need no more than about 30 frames a second
+    if (!moving && now - lastDraw < AMBIENT_MS) return;
     lastDraw = now;
     drawn++;
 
     motion.pulse(now, S.current && S.shown.pulse);
     blendTheme();
     const t = ease(Number.isFinite(raw) ? raw : 1);
-    if (S.from && S.to) {
+    const landed = raw >= 1 && S.from === setFrom && S.to === setTo && !(motion.ambient && motion.folds);
+    if (S.from && S.to && !landed) {
       const state = blendState(S.from, S.to, t);
       motion.adjust(state);
       engine.set(state);
       motion.after(state, now);
+      setFrom = raw >= 1 ? S.from : null;
+      setTo = raw >= 1 ? S.to : null;
     }
-    const fading = engine.focus(S.focusTags, prefs.reduced ? 1 : motion.approach(5), S.contextTags);
+    const focusKey = `${S.focusTags}|${S.contextTags}`;
+    if (!landed || fading || focusKey !== focusFrom) {
+      fading = engine.focus(S.focusTags, prefs.reduced ? 1 : motion.approach(5), S.contextTags);
+      focusFrom = focusKey;
+    }
     const posing = engine.sets ? engine.sets.update(prefs.reduced ? 1 : motion.approach(2.5)) : false;
     // A set's pose or turntable still moving: body[data-set-moving] while it does, deck:set-landed once it stops,
     // so a card can wait for the room it belongs to
@@ -222,11 +267,15 @@ export function boot(scene, config = {}) {
     camera.lookAt(shot.target);
     camera.rotateZ((shot.roll || 0) * RAD);
     threeScene.updateMatrixWorld();
-    lineart.render(threeScene, camera);
-    engraving.render(threeScene, camera);
+    lastScale = quality.frame(now, moving ? "move" : "ambient", AMBIENT_MS);
+    lineart.render(threeScene, camera, lastScale);
+    if (engravingShown()) engraving.render(threeScene, camera);
     labels.render(threeScene, camera);
     if (S.labelsChanged) {
       S.labelsChanged = false;
+      // Each step: the CSS3D objects again, in case the scene added some since
+      css3d.length = 0;
+      threeScene.traverse((o) => o.isCSS3DObject && css3d.push(o));
       plainLabels = [...labels.domElement.querySelectorAll(".label.is-on:not(.lead)")];
       bandNames = plainLabels.filter((el) => el.classList.contains("label-band"));
     }
@@ -257,9 +306,12 @@ export function boot(scene, config = {}) {
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    // Up to 2× and a pixel budget about 4K's: past it (5K and 6K screens) the composite pass costs more than
-    // the extra sharpness gives; never below 1×
-    renderer.setPixelRatio(Math.max(1, Math.min(window.devicePixelRatio, 2, Math.sqrt(9e6 / (w * h)))));
+    // 2× the CSS pixels whatever the screen, within a pixel budget about 4K's: on a 1× screen (a projector) the
+    // browser's downscale of the canvas smooths the lines; past the budget (5K and 6K screens) the composite costs
+    // more than the extra sharpness gives; never below 1×. Moving frames may draw on fewer pixels (quality.js)
+    const full = Math.max(1, Math.min(2, Math.sqrt(9e6 / (w * h))));
+    renderer.setPixelRatio(full);
+    quality.setFull(full);
     renderer.setSize(w, h);
     lineart.setSize();
     labels.setSize(w, h);
@@ -360,6 +412,7 @@ export function boot(scene, config = {}) {
     },
     holdPulse: (r = null) => motion.hold(r),
     drawn: () => drawn,
+    quality: () => quality.levels,
     // The scene's structure and what one frame costs (qa scene): draw calls and triangles rendered, meshes, materials,
     // geometries, the meshes that break the contract (no tags, not line art) or crowd one parent unbaked, and the
     // groups drawing the most meshes in this frame (heaviest: [path, visible meshes], two levels deep)

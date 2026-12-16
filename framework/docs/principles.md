@@ -49,7 +49,8 @@ The design contract every deck built on this framework keeps. Each rule comes fr
 
 - **Motion lives in the camera, the scene's ambient motion and the energy pulse.**
 - **Respect `prefers-reduced-motion`**, followed live: no camera moves, no spin, no pulse.
-- **The frame loop runs only while something moves** (`wake()`); a deck at rest draws nothing.
+- **The frame loop runs only while something moves** (`wake()`); a deck at rest draws nothing. Ambient motion alone draws about 30 frames a second, moves every frame; once a move has landed, the scene's state, its focus fades and the leader names are left alone until something changes them.
+- **Sharp at rest, smooth in motion.** The line art draws at twice the page's CSS pixels whatever the screen (within a 9-megapixel budget), so a 1× projector gets smoothed lines from the browser's downscale. A GPU that cannot keep the pace draws its moving frames on fewer pixels, down to one per CSS pixel (`framework/core/quality.js`, moves and ambient motion judged apart), and the frame at rest is drawn again at the full scale.
 
 ## Reach
 

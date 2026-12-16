@@ -56,20 +56,21 @@ export function applyFocus(meshes, targets, t) {
 
 // Role lens: a part carrying one of these tags draws in the energy colour while context flows through it
 export function energize(root, tags) {
+  // Every group holding an energized mesh, found by walking up from each one
+  const lit = new Set();
   root.traverse((obj) => {
     const u = obj.isMesh && obj.material.uniforms;
     if (!u || !u.role) return;
     const on = tags && tags.some((t) => (obj.userData.tags || []).includes(t));
     obj.userData.energized = !!on;
     u.role.value = on ? ROLE.energy : obj.userData.role;
+    if (on) for (let p = obj; p && !lit.has(p); p = p.parent) lit.add(p);
   });
   // A leader name lights with its part, so the energized parts read against the names on screen
   root.traverse((obj) => {
     const el = obj.userData.leader;
     if (!el || !obj.parent) return;
-    let on = false;
-    obj.parent.traverse((m) => (on = on || !!m.userData.energized));
-    el.classList.toggle("is-energized", on);
+    el.classList.toggle("is-energized", lit.has(obj.parent));
   });
 }
 

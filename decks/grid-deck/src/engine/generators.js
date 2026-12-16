@@ -177,6 +177,7 @@ function buildTurbine() {
 
 // ---------- solar field ----------
 
+const CELLS_FAR = 90; // camera distance (world units) from which a panel's cell lines no longer show
 const PANEL = { w: 4.8, h: 3.2, tilt: 25 * RAD, cy: 1.6, cols: 6, rows: 4 };
 const SLOTS = [-1, 0, 1].flatMap((c) => [-1, 1].map((r) => [c * 5.6, r * 3.2])); // [dx, dz] round the field's centre
 
@@ -192,21 +193,29 @@ function buildPanel(px, pz) {
   face.add(at(plate(w, h, 0.1, 0.06, SOLAR, { border: 0.12 }), 0, 0, 0.04));
   // Cell grid: thin lines every cell, stronger ones between blocks of 2 × 2 (the reference's six blocks)
   const [iw, ih] = [w - 0.24, h - 0.24];
+  // The cell lines are thinner than a pixel from afar, where they would draw dashed: they show only near
+  // (three.js LOD on the camera's distance), the block lines always
   const lines = [];
+  const cells = [];
   const zc = 0.075;
   for (let i = 1; i < cols; i++) {
     const x = -iw / 2 + (iw * i) / cols;
-    lines.push(crease(v(x, -ih / 2, zc), v(x, ih / 2, zc), i % 2 ? 0.05 : 0.085));
+    (i % 2 ? cells : lines).push(crease(v(x, -ih / 2, zc), v(x, ih / 2, zc), i % 2 ? 0.05 : 0.085));
   }
   for (let j = 1; j < rows; j++) {
     const y = -ih / 2 + (ih * j) / rows;
-    lines.push(crease(v(-iw / 2, y, zc), v(iw / 2, y, zc), j % 2 ? 0.05 : 0.085));
+    (j % 2 ? cells : lines).push(crease(v(-iw / 2, y, zc), v(iw / 2, y, zc), j % 2 ? 0.05 : 0.085));
   }
+  const fine = new THREE.LOD();
+  fine.addLevel(mesh(joinGeometries(cells), WHITE, SOLAR), 0);
+  fine.addLevel(new THREE.Object3D(), CELLS_FAR);
+  face.add(fine);
   // A busbar strip along the low edge and a reflection strip across one corner
   lines.push(crease(v(-iw / 2 + 0.1, -ih / 2 + 0.08, zc + 0.01), v(-iw / 2 + 0.9, -ih / 2 + 0.08, zc + 0.01), 0.05));
   lines.push(crease(v(iw / 2 - 1.0, ih / 2 - 0.15, zc + 0.01), v(iw / 2 - 0.25, ih / 2 - 0.75, zc + 0.01), 0.05));
   face.add(mesh(joinGeometries(lines), WHITE, SOLAR));
   g.add(face);
+  g.userData.fine = fine;
   // Two legs on feet, a rail under the module
   const legX = w / 2 - 0.65;
   const legH = cy - 0.2;
@@ -270,7 +279,7 @@ function buildSolar() {
   const lead = leader("solar", ["solar", "all", "generators"]);
   lead.position.set(0.6, 0.3, 0.12);
   named.face.children[0].add(lead);
-  panels.forEach((p) => bake(p.group));
+  panels.forEach((p) => bake(p.group, { keep: [p.group.userData.fine] }));
   const inv = buildInverter();
 
   // Panel strings: from each module down its leg, along the ground to the trunk between the rows, the trunk
@@ -337,5 +346,5 @@ export function buildGenerators() {
   }
 
   apply(null);
-  return { group, points, apply, tick, routes: { turbine: turbine.route } };
+  return { group, points, apply, tick, routes: { turbine: turbine.route }, fades: { solar: [...solar.panels, solar.inverter, solar.cable] } };
 }

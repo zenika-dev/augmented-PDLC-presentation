@@ -60,10 +60,12 @@ function catenary(p, q, sag, n = 44) {
 
 // A lattice pylon of one circuit in triangle: a lower crossarm carrying two phases, an upper arm on one side
 // carrying the third, a peak above. Returns its geometries and the three phases' attachment points (A, B, C
-// in order across the line)
+// in order across the line). far: the variant the distant shots see, one diagonal a face and panel instead of a
+// cross, struts only at the arms, arms unlaced: at a few centimetres a pixel the full lattice draws as a dark mass
 const LOW_ARM = 12;
 const HIGH_ARM = 15;
-function pylon(base, d, top) {
+const PYLON_FAR = 110; // camera distance (world units) from which the far variant shows
+function pylon(base, d, top, far = false) {
   const a = across(d);
   const W = (u, y, s) => base.clone().addScaledVector(a, u).addScaledVector(d, s).setY(y);
   const geos = [];
@@ -80,10 +82,17 @@ function pylon(base, d, top) {
     const hi = corners(levels[i]);
     for (let k = 0; k < 4; k++) {
       const k2 = (k + 1) % 4;
-      bar(lo[k], hi[k], 0.13);
-      bar(hi[k], hi[k2], 0.07);
-      bar(lo[k], hi[k2], 0.06);
-      bar(lo[k2], hi[k], 0.06);
+      bar(lo[k], hi[k], far ? 0.16 : 0.13);
+      if (!far) {
+        bar(hi[k], hi[k2], 0.07);
+        bar(lo[k], hi[k2], 0.06);
+        bar(lo[k2], hi[k], 0.06);
+        continue;
+      }
+      if (levels[i] === LOW_ARM || levels[i] === HIGH_ARM) bar(hi[k], hi[k2], 0.1);
+      // one diagonal, alternating panel to panel so the faces zigzag
+      if (i % 2) bar(lo[k], hi[k2], 0.09);
+      else bar(lo[k2], hi[k], 0.09);
     }
   }
   // Peak
@@ -101,6 +110,7 @@ function pylon(base, d, top) {
     bar(b2, tip, 0.09);
     bar(t1, tip, 0.08);
     if (!top0) bar(t2, tip, 0.08);
+    if (far) return tip;
     const p1 = b1.clone().lerp(tip, 0.45);
     const p2 = b2.clone().lerp(tip, 0.45);
     bar(p1, p2, 0.06);
@@ -362,7 +372,15 @@ export function buildNuclear() {
   // ---------- the transmission line ----------
   const dirs = [d0.clone().add(d1).normalize(), d1.clone().add(d2).normalize()];
   const pylons = P.map((p, i) => pylon(p, dirs[i], L.transmission.top));
-  group.add(mesh(joinGeometries(pylons.flatMap((p) => p.geos)), WHITE, PYL));
+  // Near and far variants, swapped by the camera's distance from the pair (three.js LOD, updated as it renders)
+  const mid = P[0].clone().add(P[1]).multiplyScalar(0.5);
+  const near = joinGeometries(pylons.flatMap((p) => p.geos)).translate(-mid.x, -mid.y, -mid.z);
+  const farGeo = joinGeometries(P.flatMap((p, i) => pylon(p, dirs[i], L.transmission.top, true).geos)).translate(-mid.x, -mid.y, -mid.z);
+  const lattice = new THREE.LOD();
+  lattice.position.copy(mid);
+  lattice.addLevel(mesh(near, WHITE, PYL), 0);
+  lattice.addLevel(mesh(farGeo, WHITE, PYL), PYLON_FAR);
+  group.add(lattice);
 
   // One circuit, three conductors: gantry → pylon 1 → pylon 2 → the substation's incoming gantry
   const a2 = across(d2);
@@ -373,7 +391,7 @@ export function buildNuclear() {
   group.add(span0);
   const spans = [0, 1, 2].flatMap((i) => [catenary(s1[i], s2[i], 1.3), catenary(s2[i], land[i], 1.0)]);
   group.add(mesh(joinGeometries(spans), WHITE, COND));
-  bake(group, { keep: [rise, span0] });
+  bake(group, { keep: [rise, span0, lattice] });
 
   // ---------- names and anchors ----------
   // The reactor's dome, front side (dome centre local (-10, 10.6, 10), radius 5.85)
@@ -404,5 +422,5 @@ export function buildNuclear() {
     else clipY(rise);
   }
 
-  return { group, points, apply, landing: land, fence: yard.fence };
+  return { group, points, apply, landing: land, fence: yard.fence, fades: { nuclear: [rise] } };
 }

@@ -76,15 +76,51 @@ function createEngine(threeScene, { buildSets }) {
 
   const meshes = [];
   root.traverse((o) => o.isMesh && o.material.uniforms?.dim && meshes.push(o));
+  // The generators a stop calls in (s03: the plant, then the solar field) rise once the camera has landed, in
+  // view, their lines fading in as they rise: a reveal (0–1) caps each one's gen value. Ambient time, so it plays
+  // after the move; with reduced motion (and in print and the checks' shots) it is complete at once
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const REVEAL = { nuclear: [1.9, 1.3], solar: [2.8, 1.3] }; // [delay, duration] in seconds from the move's start
+  const reveal = { nuclear: 1, solar: 1 };
+  const timers = { nuclear: 0, solar: 0 };
+  const fading = {};
+  parts.forEach((p) =>
+    Object.entries(p.fades || {}).forEach(([k, objs]) => {
+      fading[k] = [];
+      objs.forEach((o) => o.traverse((m) => m.isMesh && m.material.uniforms?.dim && fading[k].push(m)));
+    }),
+  );
+  const reveals = (state, dt, reduced) => {
+    let changed = false;
+    let running = false;
+    for (const k of Object.keys(REVEAL)) {
+      if (state.gen[k] < 0.001) {
+        reveal[k] = 0;
+        timers[k] = 0;
+        continue;
+      }
+      if (reveal[k] >= 1) continue;
+      const [delay, length] = REVEAL[k];
+      timers[k] += dt;
+      const r = reduced ? 1 : clamp01((timers[k] - delay) / length);
+      if (r === reveal[k]) {
+        running = true;
+        continue;
+      }
+      reveal[k] = r;
+      changed = true;
+      running = running || r < 1;
+      const e = r * r * (3 - 2 * r);
+      fading[k]?.forEach((m) => (m.material.uniforms.dim.value = 1 - e));
+    }
+    return { changed, running };
+  };
   let current = defaultState();
   let key = null;
   let targets = null;
-  // The generators that arrive together (s03) come in one after the other: the nuclear plant first, then the
-  // solar field, over the same move
-  const clamp01 = (x) => Math.min(1, Math.max(0, x));
   const apply = (state) => {
     const g = state.gen;
-    const s = { ...state, gen: { ...g, nuclear: clamp01(g.nuclear * 2), solar: clamp01(g.solar * 2 - 1) } };
+    const s = { ...state, gen: { ...g, nuclear: Math.min(g.nuclear, reveal.nuclear), solar: Math.min(g.solar, reveal.solar) } };
     parts.forEach((p) => p.apply(s));
     demo.set(s.screens.term);
     return { points };
@@ -94,8 +130,14 @@ function createEngine(threeScene, { buildSets }) {
     root,
     sets,
     points,
-    // Ambient motion: each part that runs (the turbine's rotor, a flickering window) advances by dt
-    tick: (dt, state) => parts.reduce((moving, p) => (p.tick ? p.tick(dt, state) || moving : moving), false),
+    // Ambient motion: each part that runs (the turbine's rotor, a flickering window) advances by dt; the reveals
+    // run in either case, complete at once with reduced motion
+    tick: (dt, state, reduced) => {
+      const r = reveals(state, dt, reduced);
+      if (r.changed) apply(state);
+      if (reduced) return false;
+      return parts.reduce((moving, p) => (p.tick ? p.tick(dt, state) || moving : moving), r.running);
+    },
     get state() {
       return current;
     },
@@ -152,7 +194,7 @@ const SHOTS = {
   forbid: shot(155, 38, 46, v(-8, 1.2, 6.5), 6.5, 3), // s09: the fence, the gate's hasp
   breakers: shot(180, 6, 3.9, v(-1.5, 1.72, 2.6), -0.5), // s10: the breakers on their rail
   bench: shot(162, 45, 9, v(0.3, 1.3, 5.5), -1.4), // s11: the test bench
-  screen: deskShot(169.34, 3, 4.1, v(-0.6461, 1.8, -0.1885), 0.38), // s12: square on the desk's left screen
+  screen: deskShot(169.34, 3, 2.76, v(-0.6461, 1.637, -0.1885), 0.3), // s12: square on the desk's left screen, filling the frame left of the card
   desk: shot(160, 14, 115, v(-24, 13, 4), 12, 3), // s13: side three-quarter, desk and generators clear
   selector: deskShot(171.34, 45, 4.2, v(0.6, 1.05, 0.25), -0.59), // s14: the selector
   queue: shot(170, 16, 34, v(42, 5, 0), -6, 2), // s16: before the transformer
@@ -169,16 +211,14 @@ export default defineScene({
   create: createEngine,
   defaults: defaultState,
   stopState: stateOf,
-  // A beat may change any part of the state (s03 beat 2 starts every generator)
+  // A beat may change any part of the state
   beatState: (to, shown) => stateOf(shown),
   shots: SHOTS,
   defaultShot: "wide",
   anchor: (name, layout) => layout?.points?.[name] ?? v(0, 0, 0),
   motion(engine) {
     return {
-      tick: (dt, stop, reduced) => (reduced ? false : engine.tick(dt, engine.state)),
-      adjust() {},
-      after() {},
+      tick: (dt, stop, reduced) => engine.tick(dt, engine.state, reduced),
       reset() {},
     };
   },

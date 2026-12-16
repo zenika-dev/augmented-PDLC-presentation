@@ -5,8 +5,9 @@
 // Built in world coordinates from LAYOUT; the group stays at the origin.
 //
 // State: sag (0–1) deepens every span and swells the glow sleeve round the conductors; sparks (0–1) shows three
-// small spark clusters on one span (they crackle in tick); queue (0–1) shows the waiting pulses on the last span;
-// pulse (-1 hidden, 0–1) places the one bead along its path, turbine → substation → line → street.
+// spark clusters on one span (they crackle in tick: forked arcs, thrown chips); queue (0–1) shows the waiting
+// pulses on the last span; pulse (-1 hidden, 0–1) places the one bead along its path, turbine → substation → line
+// → street.
 // The sagging parts are built twice (normal and overloaded) with one topology and blended in place: apply()
 // writes vertex positions, it never builds a geometry.
 import * as THREE from "three";
@@ -283,8 +284,13 @@ export function buildLine({ routes = {} } = {}) {
   conductors.add(lineLead);
   const lossLead = leader("losses", GROUPS("losses"));
   glow.add(lossLead);
+  // The line's name again on the first span, for the stop that shows its losses (s15) and not the span the
+  // first name sits on; in no "all" view, so the line never carries its name twice
+  const reviewLead = leader("review", ["review"]);
+  conductors.add(reviewLead);
   const LINE_AT = [spanOf(3, 2), 0.7]; // the front conductor of the span before the last pole
   const LOSS_AT = [spanOf(1, 2), 0.5]; // the front conductor of the second span
+  const REVIEW_AT = [spanOf(0, 2), 0.62]; // the front conductor of the first span (s15)
 
   // ---------- the queue: pulses waiting on the last span, nearest the transformer first ----------
   const QUEUE_PER = 7;
@@ -313,26 +319,90 @@ export function buildLine({ routes = {} } = {}) {
   const queue = add(blended([queueShape(0), queueShape(1)], T.queue));
   bead.dispose();
 
-  // ---------- sparks: three small clusters of short kinked streaks on the span before the last pole ----------
+  // ---------- sparks: three clusters crackling on the span before the last pole ----------
+  // Each cluster: a few forked arcs out from the wire round a small flash (four shapes built once, one shown per
+  // burst, turned about the wire), and chips thrown out that fall below the wire, shrinking as they go
   const rnd = seeded(5);
   const SPARK_AT = [[spanOf(3, 1), 0.6], [spanOf(3, 0), 0.78], [spanOf(3, 1), 0.9]];
-  const sparks = SPARK_AT.map(() => {
-    const parts = [new THREE.IcosahedronGeometry(0.14, 0)];
-    for (let i = 0; i < 7; i++) {
-      // Out from the wire, mostly across the line (the wire runs along x)
-      const a = rnd() * Math.PI * 2;
-      const d = v(0.35 * (rnd() - 0.5), Math.cos(a), Math.sin(a)).normalize();
-      const len = 0.4 + rnd() * 0.35;
-      const p0 = d.clone().multiplyScalar(0.12);
-      const p1 = d.clone().multiplyScalar(0.12 + len * 0.55).add(v(0, (rnd() - 0.5) * 0.12, (rnd() - 0.5) * 0.12));
-      const p2 = d.clone().multiplyScalar(0.12 + len);
-      parts.push(crease(p0, p1, 0.055), crease(p1, p2, 0.05));
+  const SHAPES = 4;
+  const CHIPS = 8;
+  // A jagged bolt from p along d: n segments, each kinked across its way, thinning out; forks branch off it
+  const bolt = (parts, p, d, len, n, w, forks) => {
+    const side = new THREE.Vector3().crossVectors(d, Math.abs(d.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0)).normalize();
+    const up = new THREE.Vector3().crossVectors(d, side);
+    let a = p.clone();
+    for (let i = 1; i <= n; i++) {
+      const b = p.clone().addScaledVector(d, (len * i) / n);
+      if (i < n) b.addScaledVector(side, (rnd() - 0.5) * 0.16).addScaledVector(up, (rnd() - 0.5) * 0.16);
+      // Each segment runs a hair past its ends, so the kinks close
+      const k = b.clone().sub(a).multiplyScalar(0.06);
+      parts.push(crease(a.clone().sub(k), b.clone().add(k), w * (1 - (0.45 * i) / n)));
+      if (forks > 0 && i === Math.max(1, Math.floor(n / 2))) {
+        const f = d.clone().addScaledVector(side, (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5)).normalize();
+        bolt(parts, b, f, len * (0.35 + rnd() * 0.2), Math.max(2, n - 2), w * 0.7, forks - 1);
+      }
+      a = b;
     }
-    const m = add(geo(joinGeometries(parts), T.spark));
-    m.visible = false;
-    return m;
+  };
+  const sparks = SPARK_AT.map(() => {
+    const cluster = add(new THREE.Group());
+    cluster.visible = false;
+    const shapes = Array.from({ length: SHAPES }, () => {
+      const parts = [new THREE.OctahedronGeometry(0.07, 0)];
+      // The flash: short rays all round
+      for (let i = 0; i < 6; i++) {
+        const d = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize();
+        parts.push(crease(d.clone().multiplyScalar(0.04), d.clone().multiplyScalar(0.16 + rnd() * 0.1), 0.03));
+      }
+      // Three or four arcs fanned round the wire in the plane the audience sees (the wire runs along x, the
+      // camera looks along z): out of that plane they would foreshorten into strokes
+      const arcs = 3 + Math.floor(rnd() * 2);
+      for (let i = 0; i < arcs; i++) {
+        const a = ((i + 0.2 + rnd() * 0.6) / arcs) * Math.PI * 2;
+        const d = v(Math.cos(a), Math.sin(a), 0.5 * (rnd() - 0.5)).normalize();
+        bolt(parts, d.clone().multiplyScalar(0.06), d, 0.6 + rnd() * 0.4, 4 + Math.floor(rnd() * 2), 0.085, 1 + Math.floor(rnd() * 2));
+      }
+      const m = geo(joinGeometries(parts), T.spark);
+      m.visible = false;
+      cluster.add(m);
+      return m;
+    });
+    const chips = Array.from({ length: CHIPS }, () => {
+      const m = geo(new THREE.OctahedronGeometry(0.06, 0), T.spark);
+      m.visible = false;
+      cluster.add(m);
+      // Thrown out across the wire and up a little: velocity (m/s), life (s)
+      const a = rnd() * Math.PI * 2;
+      const speed = 1.6 + rnd() * 2.2;
+      return { m, vel: v(Math.cos(a), 0.5 + Math.abs(Math.sin(a)), 0.4 * (rnd() - 0.5)).normalize().multiplyScalar(speed), life: 0.45 + rnd() * 0.35 };
+    });
+    return { cluster, shapes, chips, shape: 0, t: 0, next: 0, flash: 0 };
   });
-  const flick = SPARK_AT.map(() => ({ s: 1, r: 0, t: 0 }));
+  const GRAVITY = 9.8;
+  // A cluster's look at time t after its burst (shape shown while the flash lasts, chips in flight)
+  const pose = (c, t) => {
+    const on = t < c.flash && !(t > c.flash * 0.45 && t < c.flash * 0.6); // a double crack
+    c.shapes.forEach((m, i) => (m.visible = on && i === c.shape));
+    c.chips.forEach((ch) => {
+      const k = t / ch.life;
+      ch.m.visible = k > 0 && k < 1;
+      if (!ch.m.visible) return;
+      ch.m.position.copy(ch.vel).multiplyScalar(t).y -= 0.5 * GRAVITY * t * t;
+      ch.m.scale.setScalar(Math.max(1e-3, 1 - k));
+    });
+  };
+  // At rest (reduced motion, print, the checks' shots): each cluster caught mid-crack, in its own shape
+  let crackling = false;
+  const still = () =>
+    sparks.forEach((c, i) => {
+      c.t = 0;
+      c.next = 0.3 * i; // the first bursts out of step
+      c.shape = i % SHAPES;
+      c.flash = 0.5;
+      c.shapes[c.shape].rotation.x = 0;
+      pose(c, 0.12 + i * 0.04);
+    });
+  still();
 
   // ---------- the pulse and its path: turbine → its cable → its breaker → the MV busbar → the outgoing
   // gantry → the middle conductor → the transformer → its LV side → the first LV pole → the meter house ----------
@@ -354,9 +424,20 @@ export function buildLine({ routes = {} } = {}) {
     const f = (d - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]);
     return out.copy(path[i - 1]).lerp(path[i], f);
   };
-  const pulse = add(geo(new THREE.SphereGeometry(0.32, 16, 12), T.pulse));
+  // The bead breathes and a ring pings out round the conductor it rides (tick); the name hangs from the holder,
+  // so it stays still
+  const pulse = add(new THREE.Group());
   pulse.visible = false;
-  pulse.add(at(leader("pulse", GROUPS("pulse")), 0, 0.3, 0));
+  const ball = geo(new THREE.SphereGeometry(0.32, 24, 16), T.pulse);
+  const ping = geo(new THREE.TorusGeometry(0.36, 0.035, 6, 40), T.pulse);
+  ping.visible = false;
+  pulse.add(ball, ping, at(leader("pulse", GROUPS("pulse")), 0, 0.3, 0));
+  const BREATH = 1.2; // seconds a breath
+  const PING = 1.6; // seconds a ping, out to 2.2 times the ring's size
+  let glowT = 0;
+  const tangent = new THREE.Vector3();
+  const ahead = new THREE.Vector3();
+  const Z = new THREE.Vector3(0, 0, 1);
 
   // ---------- anchors (live: apply() moves them in place) ----------
   const points = {
@@ -378,15 +459,15 @@ export function buildLine({ routes = {} } = {}) {
       lineLead.position.copy(points.line).y += COND_R;
       onSpan(LOSS_AT[0], LOSS_AT[1], sagAt(LOSS_AT[0], sag), points.losses);
       lossLead.position.copy(points.losses).y += GLOW_R[0] + (GLOW_R[1] - GLOW_R[0]) * sag;
-      SPARK_AT.forEach(([sp, t], i) => onSpan(sp, t, sagAt(sp, sag), sparks[i].position));
+      onSpan(REVIEW_AT[0], REVIEW_AT[1], sagAt(REVIEW_AT[0], sag), reviewLead.position).y += COND_R;
+      SPARK_AT.forEach(([sp, t], i) => onSpan(sp, t, sagAt(sp, sag), sparks[i].cluster.position));
     }
     glow.visible = sag > 0.04;
 
     const sp = Math.min(1, Math.max(0, state.sparks ?? 0));
-    sparks.forEach((m, i) => {
-      m.visible = sp > 0.02;
-      m.scale.setScalar(Math.max(1e-3, sp * flick[i].s));
-      m.rotation.x = flick[i].r;
+    sparks.forEach((c) => {
+      c.cluster.visible = sp > 0.02;
+      c.cluster.scale.setScalar(Math.max(1e-3, sp));
     });
 
     const q = Math.round(Math.min(1, Math.max(0, state.queue ?? 0)) * QUEUE_N);
@@ -397,22 +478,45 @@ export function buildLine({ routes = {} } = {}) {
     pulse.visible = u >= 0;
     along(u, pulse.position);
     points.pulse.copy(pulse.position);
+    // The ring lies round the path where the bead is
+    along(Math.min(1, u + 0.002), ahead);
+    tangent.copy(ahead).sub(along(Math.max(0, u - 0.002), new THREE.Vector3()));
+    if (tangent.lengthSq() > 1e-8) ping.quaternion.setFromUnitVectors(Z, tangent.normalize());
     return points;
   }
 
-  // The sparks crackle: each cluster jumps in size and turn a few times a second
+  // The sparks crackle: each cluster bursts, its chips fly and fall, then a quiet gap; the clusters out of step
   function tick(dt, state = {}) {
-    if (!(state.sparks > 0.02)) return false;
-    flick.forEach((f, i) => {
-      f.t -= dt;
-      if (f.t > 0) return;
-      f.t = 0.06 + Math.random() * 0.12;
-      f.s = 0.55 + Math.random() * 0.6;
-      f.r = Math.random() * Math.PI * 2;
-      sparks[i].scale.setScalar(state.sparks * f.s);
-      sparks[i].rotation.x = f.r;
-    });
-    return true;
+    let moving = false;
+    if (pulse.visible) {
+      moving = true;
+      glowT += dt;
+      ball.scale.setScalar(1 + 0.12 * (1 - Math.cos((2 * Math.PI * glowT) / BREATH)));
+      const k = (glowT % PING) / PING;
+      ping.visible = true;
+      ping.scale.setScalar(1 + 1.2 * k * (2 - k));
+    } else if (ping.visible) {
+      ping.visible = false;
+      ball.scale.setScalar(1);
+    }
+    if (state.sparks > 0.02) {
+      moving = crackling = true;
+      sparks.forEach((c) => {
+        c.t += dt;
+        if (c.t >= c.next) {
+          c.t = 0;
+          c.shape = (c.shape + 1 + Math.floor(Math.random() * (SHAPES - 1))) % SHAPES;
+          c.shapes[c.shape].rotation.z = Math.random() * Math.PI * 2;
+          c.flash = 0.08 + Math.random() * 0.08;
+          c.next = 0.55 + Math.random() * 0.75;
+        }
+        pose(c, c.t);
+      });
+    } else if (crackling) {
+      crackling = false;
+      still();
+    }
+    return moving;
   }
 
   apply({});

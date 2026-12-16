@@ -23,9 +23,8 @@ This talk follows one ticket from the generator to the street. Keep one question
 In 2025, experienced developers felt faster with AI and measured 19% slower. The 2026 follow-up points the other way, but its authors call the signal unreliable. · answers: speed · source: METR 2025, METR 2026
 
 **s03: Generation Just Multiplied**
-*Pull back as the nuclear plant, the turbine and the solar field appear, one after the other.*
+*Pull back to the turbine; once the camera has landed, the nuclear plant rises, then the solar field, each running as it arrives; the current rises.*
 Autocomplete suggested a line. Agents take a task, and several run at once. The model is the turbine; your work is the grid around it.
-*Beat 2: every generator starts, and the current rises.*
 
 **s04: The Line Overheats**
 *Follow the current to the single outgoing line, which sags deeply and glows.*

@@ -46,7 +46,7 @@ editions/<name>/       client editions, never committed
 | `holdOnBeat` | no | state keys that keep their current value when a beat changes the state |
 | `anchor(name, layout)` | no | the world point a card hangs from (`data-anchor`) |
 | `pulseBand(id, layout)` | no | `[lo, hi]`: the height the energy wave may light (`data-pulse-band`) |
-| `motion(engine)` | no | ambient motion: `{ tick(dt, stop, reduced) → still moving, adjust(state), after(state, now), reset() }` |
+| `motion(engine)` | no | ambient motion: `{ tick(dt, stop, reduced) → still moving, adjust(state), after(state, now), reset() }`. A tick moves its own objects; `adjust`/`after` fold the motion into the state, which then goes through `set()` on every frame while it runs: leave them out when the motion needs no state, and a landed stop skips `set()` |
 | `sets` | no | `{ defs: [defineSet(…)], shots, attach, leads(), defaultSet }` (below) |
 | `schema` | no | the scene's attributes for the lint and the reference: `attributes(L)`, `shotKinds(L)`, `shotNames()`, `anchor(L)` |
 | `debug` | no | fields added to `window.deck` |

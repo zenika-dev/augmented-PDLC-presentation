@@ -109,7 +109,7 @@ export function createLeaders(root, container) {
       else it.obj.getWorldPosition(world);
       const p = screen.copy(world).project(camera);
       const there = shown(it.obj) && p.z < 1;
-      it.el.style.visibility = there ? "" : "hidden";
+      set(it, "vis", there ? "" : "hidden", (v) => (it.el.style.visibility = v));
       if (!there || !it.el.classList.contains("is-on")) {
         it.ex = null;
         return;
@@ -177,12 +177,12 @@ export function createLeaders(root, container) {
         it.ex += (best.ex - it.ex) * glide;
         it.ey += (best.ey - it.ey) * glide;
       }
-      it.el.style.transform = `translate(${it.ax.toFixed(1)}px, ${it.ay.toFixed(1)}px)`;
-      it.line.setAttribute("points", `0,0 ${it.ex.toFixed(1)},${it.ey.toFixed(1)}`);
+      set(it, "at", `translate(${it.ax.toFixed(1)}px, ${it.ay.toFixed(1)}px)`, (v) => (it.el.style.transform = v));
+      set(it, "points", `0,0 ${it.ex.toFixed(1)},${it.ey.toFixed(1)}`, (v) => it.line.setAttribute("points", v));
       const left = forceSide ? forceSide < 0 : it.ex < 0;
       // The name's bottom border (the tail) sits on the elbow; the note hangs below in the same box
-      it.box.style.transform = `translate(${it.ex.toFixed(1)}px, ${(it.ey - it.size[1]).toFixed(1)}px) translate(${left ? -100 : 0}%, 0)`;
-      it.box.style.textAlign = left ? "right" : "left";
+      set(it, "box", `translate(${it.ex.toFixed(1)}px, ${(it.ey - it.size[1]).toFixed(1)}px) translate(${left ? -100 : 0}%, 0)`, (v) => (it.box.style.transform = v));
+      set(it, "align", left ? "right" : "left", (v) => (it.box.style.textAlign = v));
     });
     return gliding;
   }
@@ -190,6 +190,14 @@ export function createLeaders(root, container) {
   // Font sizes follow the viewport: measure again after a resize
   function resize() {
     items.forEach((it) => (it.size = null));
+  }
+
+  // Writes a style only when it changes: most frames (a spin, the pulse) move no name
+  function set(it, key, value, write) {
+    const seen = (it.written ||= {});
+    if (seen[key] === value) return;
+    seen[key] = value;
+    write(value);
   }
 
   return { update, resize };

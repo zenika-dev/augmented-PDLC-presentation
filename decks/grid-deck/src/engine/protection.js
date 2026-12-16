@@ -308,7 +308,7 @@ function breakerBody(x) {
 // A cross-slot screw head on a face towards +z
 function screw(x, y, z, r = 0.04) {
   return {
-    head: [disc(r, 0.018, x, y, z, 18), hoop(r + 0.004, 0.006, x, y, z + 0.004, 18)],
+    head: [disc(r, 0.018, x, y, z, 28), hoop(r + 0.004, 0.006, x, y, z + 0.004, 28)],
     slot: [crease(v(x - r * 0.65, y, z + 0.02), v(x + r * 0.65, y, z + 0.02), 0.009, 0.009), crease(v(x, y - r * 0.65, z + 0.02), v(x, y + r * 0.65, z + 0.02), 0.009, 0.009)],
   };
 }
@@ -358,6 +358,20 @@ function buildBreakers(root) {
     box.push(disc(0.012, 0.01, cx + sx * (PITCH_B + WB / 2 + 0.035), YC + 0.09, MOUNT + 0.16, 10));
   }
 
+  // A slotted wiring duct under the breakers, as in a real panel: the lower wires drop from the breakers into its
+  // top and leave its underside for the glands (the wires themselves run whole behind its cover). The cover's
+  // fingers are dark slits standing proud of its face, never flush with it
+  const DUCT = { w: 1.05, h: 0.12, top: YC - 0.41, front: ZW + 0.06 };
+  const ductD = DUCT.front - MOUNT;
+  const ductZ = MOUNT + ductD / 2;
+  box.push(
+    bx(DUCT.w, DUCT.h, ductD, cx, DUCT.top - DUCT.h / 2, ductZ),
+    bx(DUCT.w + 0.02, 0.016, ductD + 0.012, cx, DUCT.top + 0.008, ductZ + 0.006), // the lid
+  );
+  for (let sx = -DUCT.w / 2 + 0.03; sx <= DUCT.w / 2 - 0.03 + 1e-6; sx += 0.035) {
+    ink.push(bx(0.008, 0.07, 0.004, cx + sx, DUCT.top - 0.016 - 0.035, DUCT.front + 0.002));
+  }
+
   // Glands on the floor where the lower wires leave for their generators' supply cables
   BX.forEach((x) => {
     box.push(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 6).translate(x, FLOOR + 0.01, ZW));
@@ -400,17 +414,16 @@ function buildBreakers(root) {
       crease(v(sx, YC - 0.3, MOUNT + 0.244), v(sx, YC - 0.2, MOUNT + 0.244), 0.01, 0.01),
       crease(v(sx, YC + 0.07, MOUNT + 0.404), v(sx, YC + 0.17, MOUNT + 0.404), 0.01, 0.01),
       crease(v(sx, YC - 0.17, MOUNT + 0.404), v(sx, YC - 0.12, MOUNT + 0.404), 0.01, 0.01),
-      crease(v(sx, YC - 0.31 - 0.004, MOUNT + 0.01), v(sx, YC - 0.31 - 0.004, MOUNT + 0.235), 0.01, 0.01),
     );
-    // terminal screws on the shoulders, top and bottom
+    // terminal screws on the shoulders, top and bottom, clear of the chamfers and the raised front
     for (const sy of [1, -1]) {
-      const s = screw(x, YC + sy * 0.25, MOUNT + 0.24);
+      const s = screw(x, YC + sy * 0.24, MOUNT + 0.24);
       body.push(...s.head);
       dark.push(...s.slot);
-      // terminal openings where the wires enter (top and bottom faces), and the clamp slot behind
-      dark.push(bx(0.08, 0.006, 0.07, x, YC + sy * (0.31 + 0.002), ZW));
-      body.push(bx(0.12, 0.01, 0.03, x - 0.02, YC + sy * (0.31 + 0.004), MOUNT + 0.05));
     }
+    // the top face's terminal opening and clamp slot (the shots from above see it); the wires enter the faces plain
+    dark.push(bx(0.08, 0.006, 0.07, x, YC + 0.312, ZW));
+    body.push(bx(0.12, 0.01, 0.03, x - 0.02, YC + 0.314, MOUNT + 0.05));
     // label window above the lever (blank: no lettering)
     body.push(slab(0.15, 0.05, 0.008, 0.008, x - 0.01, YC + 0.12, MOUNT + 0.4, 0.012));
     // lever cradle: cheeks either side of the hub, the recess behind it, the hub itself
@@ -420,10 +433,8 @@ function buildBreakers(root) {
       new THREE.CylinderGeometry(0.042, 0.042, 0.12, 20).rotateZ(Math.PI / 2).translate(x, LEVER_Y, LEVER_Z),
     );
     dark.push(bx(0.12, 0.12, 0.004, x, LEVER_Y, MOUNT + 0.401));
-    // test dot and the DIN clip's slider at the bottom back
+    // test dot (no DIN clip slider under the body: from the front it peeks out round the lower wire)
     dark.push(disc(0.011, 0.006, x - 0.09, LEVER_Y - 0.1, MOUNT + 0.4, 10));
-    body.push(bx(0.08, 0.04, 0.09, x, YC - 0.33, MOUNT + 0.07));
-    dark.push(bx(0.03, 0.012, 0.004, x, YC - 0.33, MOUNT + 0.116));
     root.add(part(body, T), part(dark, T, INK));
 
     // The lever: a paddle on the hub, its grip with an inset window; pivots about x
@@ -444,9 +455,9 @@ function buildBreakers(root) {
     // The turbine's own wire carries no conductor tag: the role lens lights its overlay instead (below), which the
     // trip cuts away, so the wire beneath shows grey while the busbar and the other two stay red
     const gl = S.glands[gname];
-    root.add(mesh(rod(v(x, BUS, ZW), v(x, YC + 0.31 - 0.03, ZW), 0.018, 12), WHITE, ["breakers", "conductor", "conductor:busbar"]));
+    root.add(mesh(rod(v(x, BUS, ZW), v(x, YC + 0.31 - 0.03, ZW), 0.018, 24), WHITE, ["breakers", "conductor", "conductor:busbar"]));
     const own = gname === "turbine" ? ["breakers", "wire:turbine"] : ["breakers", "conductor", `conductor:${gname}`];
-    root.add(mesh(rod(v(gl.x, WIRE_TOP, gl.z), v(gl.x, gl.y, gl.z), 0.02, 12), WHITE, own));
+    root.add(mesh(rod(v(gl.x, WIRE_TOP, gl.z), v(gl.x, gl.y, gl.z), 0.02, 24), WHITE, own));
   });
 
   // The busbar along the top, on two standoff insulators; three taps rise from it through the roof bushings
@@ -490,7 +501,7 @@ function buildBreakers(root) {
   // The red that drains from the turbine's lower wire: an overlay just over it, a conductor like the others (red
   // only where a stop energizes the conductors, white elsewhere), cut from the top as trip rises
   const gt = S.glands.turbine;
-  const overlay = mesh(rod(v(gt.x, WIRE_TOP, gt.z), v(gt.x, gt.y, gt.z), 0.0235, 12), WHITE, ["breakers", "conductor", "conductor:turbine"]);
+  const overlay = mesh(rod(v(gt.x, WIRE_TOP, gt.z), v(gt.x, gt.y, gt.z), 0.0235, 24), WHITE, ["breakers", "conductor", "conductor:turbine"]);
   overlay.name = "drain";
   root.add(overlay);
   return { levers, overlay };
@@ -702,11 +713,14 @@ export function buildProtection() {
   const ease = (t) => t * t * (3 - 2 * t);
   const clamp = (t) => Math.min(1, Math.max(0, t));
 
+  // The cut each clipped part was last given: clipY walks its meshes, so only a change calls it
+  const clipped = { fence: null, trip: null };
   function apply(state = {}) {
     // Fence: rises out of the slab top, cut at the slab so nothing shows beneath it
     const f = clamp(state.fence ?? 1);
     fence.g.visible = f > 0.001;
-    if (fence.g.visible) {
+    if (fence.g.visible && f !== clipped.fence) {
+      clipped.fence = f;
       fence.g.position.y = -(1 - f) * (H + 0.05);
       clipY(fence.g, TOP - fence.g.position.y);
     }
@@ -718,7 +732,10 @@ export function buildProtection() {
     const tr = clamp(state.trip ?? 0);
     lever.rotation.x = UP + (DOWN - UP) * tr * tr * tr;
     breakers.overlay.visible = tr < 0.999;
-    if (breakers.overlay.visible) clipY(breakers.overlay, -Infinity, WIRE_TOP - tr * span);
+    if (breakers.overlay.visible && tr !== clipped.trip) {
+      clipped.trip = tr;
+      clipY(breakers.overlay, -Infinity, WIRE_TOP - tr * span);
+    }
     // Bench: needles rise, lamps light in turn
     const b = clamp(state.bench ?? 0);
     bench.needles.forEach((n, i) => (n.rotation.z = -(NEEDLE_REST + (NEEDLE_UP[i] - NEEDLE_REST) * ease(clamp(b * 1.25 - i * 0.15))) * RAD));

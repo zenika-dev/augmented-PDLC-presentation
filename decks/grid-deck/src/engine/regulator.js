@@ -331,12 +331,16 @@ export function buildRegulator() {
 
   // plan: the programme comes up on its holder from the sheet's foot
   const lo = P.y + HY - SH / 2 - 0.01, hi = P.y + HY + SH / 2 + 0.06;
+  let clippedAt = null;
   function apply(state) {
     if (!state) return;
     const p = Math.min(1, Math.max(0, state.plan ?? 0));
     sheet.visible = p > 0.001;
+    // clipY walks the sheet's meshes: only when the level changes
+    if (!sheet.visible || p === clippedAt) return;
+    clippedAt = p;
     if (p >= 0.999) clipY(sheet);
-    else if (sheet.visible) clipY(sheet, -Infinity, lo + (hi - lo) * p);
+    else clipY(sheet, -Infinity, lo + (hi - lo) * p);
   }
 
   return { group, points, apply };

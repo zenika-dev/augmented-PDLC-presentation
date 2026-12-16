@@ -53,7 +53,7 @@ So ask which of the two your team reads today. If it is the needle, you are in g
 
 ## 3 · Generation Just Multiplied (#3) · 2:00
 
-> On screen: the camera pulls back. The nuclear plant appears on the horizon with its transmission line, then the turbine, then the solar field and its inverter. They stand still.
+> On screen: the camera pulls back to the turbine. Once it has landed, the nuclear plant rises on the horizon with its transmission line, then the solar field and its inverter. All three run; the current rises in the conductors.
 
 Two years ago, generation meant autocomplete. It suggested a line. You accepted it or you did not, and you stayed at the keyboard the whole time.
 
@@ -62,8 +62,6 @@ Agents work differently. You hand one a whole task. It reads the code, edits sev
 That is what these generators are. Each one is an agent. The nuclear plant, the turbine, the solar field: three agents, each powered by a model. The model is what drives the generator. You do not build it. You choose it.
 
 Everything else is yours: the instructions, the sandbox, the checks, the review, the users at the end. That engineering is the grid that carries the agents' output.
-
-**▸ click · #3.2 · every generator runs; the current rises in the conductors**
 
 Now start them all.
 
@@ -381,7 +379,7 @@ You also plug things into your agent: rulesets, output filters, memory, plugins,
 
 ## 15 · Every Metre Loses Heat (#15) · 1:30
 
-> On screen: the line glows along its whole length. One name appears on the drawing: Tokens.
+> On screen: the line glows along its whole length. Two names appear on the drawing: Human review on the line, Tokens burnt on its glow.
 
 Back to the line, for its second problem.
 

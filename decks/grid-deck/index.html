@@ -49,9 +49,7 @@
     </div>
   </section>
 
-  <section id="s03" class="stop" data-section="the-surge" data-crumb="Generation Just Multiplied" data-anchor="screen" data-side="left" data-shot="generators" data-run="" data-fence="0" data-gate="0" data-labels="nuclear, turbine, solar, inverter">
-    <div class="beat"></div>
-    <div class="beat" data-run="nuclear, turbine, solar" data-energize="conductor"></div>
+  <section id="s03" class="stop" data-section="the-surge" data-crumb="Generation Just Multiplied" data-anchor="screen" data-side="left" data-shot="generators" data-run="nuclear, turbine, solar" data-fence="0" data-gate="0" data-energize="conductor" data-labels="nuclear, turbine, solar, inverter">
     <div class="card">
       <p class="card-num">03</p>
       <h2>Generation Just <em>Multiplied</em></h2>
@@ -77,7 +75,7 @@
 
   <section id="s06" class="stop" data-section="build-the-grid" data-crumb="One Ticket, One Current" data-anchor="screen" data-side="right" data-shot="ride" data-pulse-at="0.15" data-fence="0" data-gate="0" data-energize="conductor" data-move="cut" data-labels="pulse">
     <div class="beat"></div>
-    <div class="beat" data-shot="harness" data-labels="harness" data-focus="substation, breakers, bench"></div>
+    <div class="beat" data-shot="harness" data-move="slow" data-labels="harness" data-focus="substation, breakers, bench"></div>
     <div class="card">
       <p class="card-num">06</p>
       <h2>One Ticket, One <em>Current</em></h2>
@@ -114,7 +112,7 @@
     </div>
   </section>
 
-  <section id="s10" class="stop" data-section="build-the-grid" data-crumb="Block: Let the Breaker Trip" data-answers="block" data-anchor="screen" data-side="left" data-shot="breakers" data-trip="1" data-labels="breakers" data-energize="conductor" data-focus="breakers">
+  <section id="s10" class="stop" data-section="build-the-grid" data-crumb="Block: Let the Breaker Trip" data-answers="block" data-anchor="screen" data-side="left" data-shot="breakers" data-trip="1" data-labels="breakers" data-lead-at="breakers=0.84/0.56" data-energize="conductor" data-focus="breakers">
     <div class="card">
       <p class="card-num">10</p>
       <h2><em>Block</em>: Let the Breaker Trip</h2>
@@ -130,8 +128,8 @@
     </div>
   </section>
 
-  <section id="s12" class="stop" data-section="build-the-grid" data-crumb="Watch the Breaker Trip" data-answers="instruct,forbid,block,prove" data-anchor="screen" data-side="right" data-shot="screen" data-screens="term" data-energize="conductor" data-move="cut" data-focus="desk">
-    <div class="card" data-demo="take-02">
+  <section id="s12" class="stop" data-section="build-the-grid" data-crumb="Watch the Breaker Trip" data-answers="instruct,forbid,block,prove" data-anchor="screen" data-side="right" data-shot="screen" data-hud="crumb" data-screens="term" data-energize="conductor" data-move="cut" data-focus="desk">
+    <div class="card card-compact" data-demo="take-02">
       <p class="card-num">12</p>
       <h2><em>Watch</em> the Breaker Trip</h2>
       <p class="card-desc">A recorded GitHub Copilot CLI session on a toy repository. The agent loads a skill and plans; a hook refuses the secrets file; a check it cannot read fails, so it fixes the code; a reviewer agent with its own context checks the change.</p>
@@ -155,7 +153,7 @@
     </div>
   </section>
 
-  <section id="s15" class="stop" data-section="keep-the-lights-on" data-crumb="Every Metre Loses Heat" data-anchor="screen" data-side="left" data-shot="losses" data-sag="0.5" data-screens="map" data-labels="losses" data-energize="conductor" data-focus="line" data-lead-side="right">
+  <section id="s15" class="stop" data-section="keep-the-lights-on" data-crumb="Every Metre Loses Heat" data-anchor="screen" data-side="left" data-shot="losses" data-sag="0.5" data-screens="map" data-labels="review, losses" data-energize="conductor" data-focus="line" data-lead-side="right">
     <div class="card">
       <p class="card-num">15</p>
       <h2>Every Metre Loses <em>Heat</em></h2>
@@ -198,7 +196,7 @@
     </div>
   </section>
 
-  <section id="s20" class="stop" data-section="read-the-meter" data-crumb="Where Do You Lose Power?" data-answers="speed,instruct,forbid,block,prove,measure" data-anchor="screen" data-side="left" data-shot="wide" data-screens="map" data-labels="nuclear, turbine, solar, substation, harness, fence, gate, breakers, bench, line, losses, pulse, desk, selector, meter, street, windows" data-energize="conductor" data-move="slow">
+  <section id="s20" class="stop" data-section="read-the-meter" data-crumb="Where Do You Lose Power?" data-answers="speed,instruct,forbid,block,prove,measure" data-anchor="screen" data-side="left" data-shot="wide" data-screens="map" data-labels="nuclear, turbine, solar, substation, harness, fence, gate, breakers, bench, line, losses, pulse, desk, selector, meter, street, windows" data-energize="conductor" data-move="slow" data-lead-at="nuclear=0.427/0.399, turbine=0.523/0.613, solar=0.590/0.876, substation=0.657/0.680, fence=0.667/0.738, selector=0.695/0.797, bench=0.749/0.694, breakers=0.729/0.754, gate=0.745/0.806, desk=0.745/0.853, harness=0.70/0.55, line=0.76/0.40, meter=0.86/0.33, street=0.95/0.40, windows=0.87/0.62">
     <div class="card">
       <p class="card-num">20</p>
       <h2>Where Do You Lose <em>Power</em>?</h2>
