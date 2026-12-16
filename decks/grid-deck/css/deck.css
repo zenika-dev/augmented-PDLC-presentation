@@ -12,9 +12,9 @@
   /* The same on the blueprint: the white line art under the HUD block and the footer needs a firmer dark veil,
      a lighter muted grey and an opaque halo */
   body[data-theme="dark"] {
-    --hud-veil: rgb(30 26 30 / 0.84);
-    --fg-muted: #d6d2d8;
-    --halo: rgb(32 26 32);
+    --hud-veil: var(--brand-dark-veil, rgb(30 26 30 / 0.84));
+    --fg-muted: var(--brand-dark-muted, #d6d2d8);
+    --halo: var(--brand-dark-solid, rgb(32 26 32));
   }
   /* The footer crosses bright line art on the blueprint (pylons, the desk): its source, version and counter sit on a flat
      plate of the halo's colour, so they read on a dark ground */

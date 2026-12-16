@@ -33,6 +33,8 @@ The build checks each stop's attributes against these lists (`framework/build/li
 
 ## Theme
 
+An edition can bring its client's brand as a package (`framework/docs/contract.md`, The brand): `editions/<name>/brand/fonts.css` and `editions/<name>/brand/brand.css`, linked instead of `brand/zenika/`'s, before `framework/css/tokens.css`. It then loads `framework/css/dark.css` too, which takes its dark theme from the brand's `--brand-dark-*` values. Role overrides in `theme.css` stay possible on top, for what the brand values do not reach.
+
 The components read role tokens (`framework/css/tokens.css`, on `body`): `--ink`, `--ink-strong`, `--ink-muted`, `--emph` (the red word in titles), `--emph-small` (small red text, from `--red-text`), `--panel-*`, `--label-*`, `--lead-*`, `--hud-veil`, `--crumb`, `--bar-track`, `--bar-fill`, `--question-now`. Optional ones fall back to a role: `--card-fg`, `--ink-lit`, `--kicker`, `--sub`, `--card-num`, `--lead-energy-note`. An edition sets them on `body` for both themes and on `body[data-theme="dark"]` for its dark theme, rather than restyling components. Our stylesheets sit in cascade layers (tokens, components, themes, fallback); the edition's `theme.css` stays outside them, so its rules win without heavier selectors. Phone rules use `html.phone`, which the page head sets. `framework/css/dark.css` is the public decks' dark theme, written the same way.
 
 The engine's line art reads `--art-*` (light) and `--art-dark-*` (dark) on `:root` (`framework/render/lineart.js`). The energy colour's keys are `--art-energy-lo`, `--art-energy-hi`, `--art-energy-line`; the older `--art-red-*` names still work. A body with `data-theme-default="dark"` opens dark; a `.hud-theme` button lets the viewer switch.

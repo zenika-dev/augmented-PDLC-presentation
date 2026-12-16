@@ -1,6 +1,7 @@
 // Run before every push (npm run check:private): fails when client material could leave the machine.
 // - nothing under editions/ may be tracked;
-// - no term listed in editions/*/private-terms.txt (one per line, # for comments; whole words, any case)
+// - no term listed in editions/*/private-terms.txt or decks/*/editions/*/private-terms.txt (one per line, # for
+//   comments; whole words, any case)
 //   may appear in the tracked files or in the commits not yet on origin/main.
 // The terms live in the ignored editions, so this script names no client itself.
 // It checks the whole repository whichever folder it runs in: a deck's, or the root of a repository of decks.
@@ -11,8 +12,10 @@ import { pathToFileURL } from "node:url";
 
 const TOP = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const config = existsSync("deck.config.mjs") ? (await import(pathToFileURL(resolve("deck.config.mjs")).href)).default : {};
-// The repository's editions/ always, and the deck's own folder of editions when it names another
-const EDITION_DIRS = [...new Set([join(TOP, "editions"), ...(config.editions ? [resolve(config.editions)] : [])])];
+// The repository's editions/, every deck's own editions/ (decks/<name>/editions, whichever folder this runs in),
+// and the folder the current deck's config names when it names another
+const deckEditions = existsSync(join(TOP, "decks")) ? readdirSync(join(TOP, "decks")).map((d) => join(TOP, "decks", d, "editions")) : [];
+const EDITION_DIRS = [...new Set([join(TOP, "editions"), ...deckEditions, ...(config.editions ? [resolve(config.editions)] : [])])];
 
 const git = (...args) => {
   try {

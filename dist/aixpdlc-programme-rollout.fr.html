@@ -25,12 +25,79 @@
 }
 </style>
   <style>
-/* Brand tokens: brand/zenika/brand-guidelines.md §1–2 */
+/* Zenika, as a brand package (framework/docs/contract.md, Brands): every colour, gradient and typeface the decks
+   take from the brand, under the --brand-* names framework/css/tokens.css maps onto its roles. A page links it
+   after the brand's fonts.css and before framework/css/tokens.css; another brand is another folder with the same
+   two files. Values: brand/zenika/brand-guidelines.md §1–2 */
 
-/* Cascade layers, first to last: later layers win whatever their selectors' weight. A client edition's
-   theme.css stays outside any layer, so it wins over all of them without raising specificity. A deck's own
-   theme (css/deck.css) goes in the deck layer: after the framework's themes, before the reading version */
-@layer tokens, components, themes, deck, fallback;
+@layer brand, tokens, components, themes, deck, fallback;
+
+@layer brand {
+  :root {
+    /* Palette */
+    --brand-primary: #ee2238; /* the energy colour and the red word in titles */
+    --brand-primary-text: #c8102e; /* the primary as small text: 4.8:1 on the backdrop's blue end */
+    --brand-secondary: #bf1d67; /* raspberry: the signature gradient's second stop */
+    --brand-accent-on-dark: #ff6b7a; /* the primary's role on dark: never red text on dark */
+    --brand-ink: #1e1e1e; /* text, and the dark surface */
+    --brand-muted: #5e615f; /* the brand's #747775, deepened to 4.5:1 on the tile grey and the backdrop */
+    --brand-neutral: #efefef;
+    --brand-rule: #d9d9d9;
+    --brand-muted-on-dark: #b7b7b7;
+    --brand-tint: #fdecee; /* the primary as a light tint: the lit tile */
+    /* Warm greys of the drawing's names: the leader name, its line and its note */
+    --brand-ink-soft: #4a4648;
+    --brand-line: #8b8590;
+    --brand-note: #4f4b53;
+    --brand-halo: rgba(245, 241, 247, 0.9); /* glow behind HUD text on the drawing */
+
+    /* Gradients: always 135°, two stops, except the backdrop (the slide template's, horizontal) */
+    --brand-grad: linear-gradient(135deg, #ee2238 0%, #bf1d67 100%);
+    --brand-grad-backdrop: linear-gradient(90deg, #fff6f5 6%, #e3e8fc 100%);
+    --brand-grad-dark: linear-gradient(135deg, #1e1e1e 0%, #2b1622 100%); /* brand dark to a raspberry black */
+    --brand-backdrop: #f2effa; /* the backdrop as one colour, where a gradient cannot go */
+    --brand-fallback: #d81f4d; /* the signature gradient as one colour */
+
+    /* Type */
+    --brand-font: "Nunito", Arial, sans-serif;
+
+    /* Dark theme (framework/css/dark.css): a raspberry-tinted black */
+    --brand-dark-panel: rgb(36 30 36 / 0.84);
+    --brand-dark-ink: #ebe6ec;
+    --brand-dark-line: #9a929e;
+    --brand-dark-box: rgb(36 30 36 / 0.78);
+    --brand-halo-dark: rgba(32, 26, 32, 0.9);
+    --brand-dark-solid: rgb(32 26 32); /* the dark surface as one opaque colour: a plate behind HUD text */
+    --brand-dark-veil: rgb(30 26 30 / 0.84); /* a denser HUD veil, for decks whose drawing runs under the HUD */
+    --brand-dark-muted: #d6d2d8; /* muted text on that veil (4.5:1) */
+
+    /* Line art (framework/render/lineart.js): paper, and blueprint on dark */
+    --art-lo: #ecebef;
+    --art-hi: #ffffff;
+    --art-line: #6f6a72;
+    --art-energy-lo: #e81c35;
+    --art-energy-hi: #ff7c8a;
+    --art-energy-line: #9e1028;
+    --art-dark-lo: #1e1e1e;
+    --art-dark-hi: #2a2a2a;
+    --art-dark-line: #f4f4f4;
+    --art-dark-energy-lo: #c81a30;
+    --art-dark-energy-hi: #ff6b7a;
+    --art-dark-energy-line: #ff8a96;
+  }
+}
+</style>
+  <style>
+/* Role tokens: what the components read, built on the brand a page links (framework/docs/contract.md, Brands).
+   A brand package (brand/<name>/brand.css, linked before this file) sets the --brand-* values; the palette names
+   below (--red, --dark, --grey…) are their aliases, kept for the decks' own stylesheets and the client editions.
+   Each alias falls back to Zenika's value, so a page that links no brand (an older edition) looks as before */
+
+/* Cascade layers, first to last: later layers win whatever their selectors' weight. The brand's values come
+   first; a client edition's theme.css stays outside any layer, so it wins over all of them without raising
+   specificity. A deck's own theme (css/deck.css) goes in the deck layer: after the framework's themes, before
+   the reading version */
+@layer brand, tokens, components, themes, deck, fallback;
 
 @layer tokens {
   /* Nunito faces live in fonts.css (inlined for file:// use) */
@@ -41,28 +108,28 @@
     --fl: 1px;
     --fl-phone: 0.8px;
 
-    /* Core palette */
-    --red: #ee2238;
-    --red-text: #c8102e; /* the red for small text: 4.8:1 on the backdrop's blue end, where --red gives 3.5:1 */
-    --raspberry: #bf1d67;
-    --dark: #1e1e1e;
-    --grey: #5e615f; /* the brand's #747775, deepened: 4.5:1 or more on the tile grey and the backdrop (WCAG AA) */
-    --light-grey: #efefef;
-    --rule-grey: #d9d9d9;
+    /* Palette: the brand's (brand/<name>/brand.css), under the names the stylesheets use */
+    --red: var(--brand-primary, #ee2238);
+    --red-text: var(--brand-primary-text, #c8102e); /* the primary for small text (4.5:1 on the backdrop) */
+    --raspberry: var(--brand-secondary, #bf1d67);
+    --dark: var(--brand-ink, #1e1e1e);
+    --grey: var(--brand-muted, #5e615f); /* 4.5:1 or more on the tile grey and the backdrop (WCAG AA) */
+    --light-grey: var(--brand-neutral, #efefef);
+    --rule-grey: var(--brand-rule, #d9d9d9);
     --white: #ffffff;
-    --accent-on-dark: #ff6b7a;
-    --footer-on-dark: #b7b7b7;
-    --gradient-fallback: #d81f4d;
+    --accent-on-dark: var(--brand-accent-on-dark, #ff6b7a);
+    --footer-on-dark: var(--brand-muted-on-dark, #b7b7b7);
+    --gradient-fallback: var(--brand-fallback, #d81f4d);
+    --backdrop-fallback: var(--brand-backdrop, #f2effa);
 
-    /* Signature gradient and section palettes: always 135°, two stops */
-    --grad-red: linear-gradient(135deg, #ee2238 0%, #bf1d67 100%);
-    /* Deck backdrop: the Zenika slide template, pastel and horizontal (an exception to the 135° rule) */
-    --grad-backdrop: linear-gradient(90deg, #fff6f5 6%, #e3e8fc 100%);
-    /* Closing stop: brand dark towards a raspberry-tinted black, never pure #000 */
-    --grad-dark: linear-gradient(135deg, #1e1e1e 0%, #2b1622 100%);
+    /* Gradients: the brand's signature (the energy's), the deck backdrop, the dark surface */
+    --grad-red: var(--brand-grad, linear-gradient(135deg, #ee2238 0%, #bf1d67 100%));
+    --grad-backdrop: var(--brand-grad-backdrop, linear-gradient(90deg, #fff6f5 6%, #e3e8fc 100%));
+    --grad-dark: var(--brand-grad-dark, linear-gradient(135deg, #1e1e1e 0%, #2b1622 100%));
 
-    /* Type */
-    --font: "Nunito", Arial, sans-serif;
+    /* Type: titles may take their own face (--brand-font-title), else the text's */
+    --font: var(--brand-font, "Nunito", Arial, sans-serif);
+    --font-title: var(--brand-font-title, var(--font));
 
     /* Shape */
     --radius: 16px;
@@ -72,7 +139,7 @@
     --fg: var(--dark);
     --fg-muted: var(--grey); /* the HUD's muted text: 4.5:1 or more on its veil over the backdrop */
     --accent: var(--red);
-    --halo: rgba(245, 241, 247, 0.9); /* glow behind HUD text that sits on the engine */
+    --halo: var(--brand-halo, rgba(245, 241, 247, 0.9)); /* glow behind HUD text that sits on the engine */
   }
 
   /* Roles: what the components read. A theme (css/dark.css, a client edition) repaints the deck by setting
@@ -100,14 +167,14 @@
     --engraved: var(--grey);
     --engraved-shadow: 0 1px 0 #ffffff;
     /* Leader names */
-    --lead-name: #4a4648;
-    --lead-line: #8b8590;
+    --lead-name: var(--brand-ink-soft, #4a4648);
+    --lead-line: var(--brand-line, #8b8590);
     --lead-energy: var(--red);       /* line of an energized part or a role */
     --lead-energy-name: var(--dark); /* its name */
     --lead-box: rgb(255 255 255 / 0.74);
     --lead-dot-ring: #ffffff;
     --lead-kicker: var(--red-text);
-    --lead-note: #4f4b53; /* 4.5:1 or more on the leader box, even over an energized (red) part */
+    --lead-note: var(--brand-note, #4f4b53); /* 4.5:1 or more on the leader box, even over an energized part */
     /* HUD */
     --hud-veil: rgb(255 255 255 / 0.55);
     --crumb: var(--fg);
@@ -125,10 +192,10 @@
     --tile-badge-fg: var(--white);
     /* The lit tile stays light, a red tint inside a red outline: a dark fill washes out on a projector in a
        bright room */
-    --tile-on-bg: #fdecee;
+    --tile-on-bg: var(--brand-tint, #fdecee);
     --tile-on-border: var(--red);
     --tile-on-fg: var(--dark);
-    --tile-on-muted: #4a4648;
+    --tile-on-muted: var(--brand-ink-soft, #4a4648);
     --tile-on-badge-bg: var(--energy-text); /* white digits: 5.6:1 (on --red only 3.9:1) */
     --tile-on-badge-fg: var(--white);
     --tile-on-emph: var(--red-text); /* the red words inside the lit tile */
@@ -143,7 +210,7 @@
     --fg: var(--white);
     --fg-muted: var(--footer-on-dark);
     --accent: var(--accent-on-dark);
-    --halo: rgba(32, 26, 32, 0.9);
+    --halo: var(--brand-halo-dark, rgba(32, 26, 32, 0.9));
   }
 
   body[data-theme="core"] {
@@ -171,7 +238,7 @@
   body {
     font-family: var(--font);
     color: var(--fg);
-    background: #f2effa;
+    background: var(--backdrop-fallback);
   }
 
   /* ---------- Themes: stacked backdrops cross-fade behind the transparent canvas ---------- */
@@ -186,7 +253,7 @@
   }
 
   /* Zenika pastel: the paper the line-art engine is drawn on */
-  .backdrop-light { background: #f2effa; background: var(--grad-backdrop); opacity: 1; }
+  .backdrop-light { background: var(--backdrop-fallback); background: var(--grad-backdrop); opacity: 1; }
   .backdrop-dark { background: var(--dark); }
   .backdrop-core { background: var(--gradient-fallback); background: var(--grad-energy); }
   .backdrop-blueprint { background: var(--dark); background: var(--grad-dark); }
@@ -475,6 +542,7 @@
   .card h1,
   .card h2 {
     margin: 0;
+    font-family: var(--font-title);
     font-weight: 800;
     line-height: 1.1;
     color: var(--ink-strong);
@@ -2517,15 +2585,15 @@ body:not([data-theme="dark"]) .ap-player.asciinema-player-theme-dusk {
 }
 </style>
   <style>
-/* Dark theme of the public decks (the .hud-theme switch). The engine turns to its blueprint palette
-   (framework/core/boot.js); here the role tokens (framework/css/tokens.css) repaint the backdrop, cards, labels, leader names
-   and HUD. Never red text on dark: --accent-on-dark. Client editions set the same tokens in their theme
-   and do not load this file */
+/* Dark theme (the .hud-theme switch). The engine turns to its blueprint palette (framework/core/boot.js); here
+   the role tokens (framework/css/tokens.css) repaint the backdrop, cards, labels, leader names and HUD, from the
+   brand's dark values (--brand-dark-*, framework/docs/contract.md, Brands). Never the primary as text on dark:
+   --accent-on-dark. An edition with its own brand package loads this file too; an older one sets the roles itself */
 
 @layer themes {
   body[data-theme="dark"] {
-    --dark-panel: rgb(36 30 36 / 0.84);
-    --dark-ink: #ebe6ec;
+    --dark-panel: var(--brand-dark-panel, rgb(36 30 36 / 0.84));
+    --dark-ink: var(--brand-dark-ink, #ebe6ec);
     --dark-muted: var(--footer-on-dark);
     --fg-muted: var(--dark-muted);
 
@@ -2553,10 +2621,10 @@ body:not([data-theme="dark"]) .ap-player.asciinema-player-theme-dusk {
 
     /* Leader names */
     --lead-name: var(--white);
-    --lead-line: #9a929e;
+    --lead-line: var(--brand-dark-line, #9a929e);
     --lead-energy: var(--accent-on-dark);
     --lead-energy-name: var(--white);
-    --lead-box: rgb(36 30 36 / 0.78);
+    --lead-box: var(--brand-dark-box, rgb(36 30 36 / 0.78));
     --lead-dot-ring: var(--dark);
     --lead-kicker: var(--accent-on-dark);
     --lead-note: var(--dark-muted);
@@ -2582,7 +2650,7 @@ body:not([data-theme="dark"]) .ap-player.asciinema-player-theme-dusk {
     --tile-on-bg: var(--white);
     --tile-on-border: var(--white);
     --tile-on-fg: var(--dark);
-    --tile-on-muted: #4a4648;
+    --tile-on-muted: var(--brand-ink-soft, #4a4648);
     --tile-on-badge-bg: var(--energy-text);
     --tile-on-emph: var(--energy-text); /* the lit tile is white */
     --tile-on-badge-fg: var(--white);

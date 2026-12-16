@@ -1,12 +1,12 @@
-/* Dark theme of the public decks (the .hud-theme switch). The engine turns to its blueprint palette
-   (framework/core/boot.js); here the role tokens (framework/css/tokens.css) repaint the backdrop, cards, labels, leader names
-   and HUD. Never red text on dark: --accent-on-dark. Client editions set the same tokens in their theme
-   and do not load this file */
+/* Dark theme (the .hud-theme switch). The engine turns to its blueprint palette (framework/core/boot.js); here
+   the role tokens (framework/css/tokens.css) repaint the backdrop, cards, labels, leader names and HUD, from the
+   brand's dark values (--brand-dark-*, framework/docs/contract.md, Brands). Never the primary as text on dark:
+   --accent-on-dark. An edition with its own brand package loads this file too; an older one sets the roles itself */
 
 @layer themes {
   body[data-theme="dark"] {
-    --dark-panel: rgb(36 30 36 / 0.84);
-    --dark-ink: #ebe6ec;
+    --dark-panel: var(--brand-dark-panel, rgb(36 30 36 / 0.84));
+    --dark-ink: var(--brand-dark-ink, #ebe6ec);
     --dark-muted: var(--footer-on-dark);
     --fg-muted: var(--dark-muted);
 
@@ -34,10 +34,10 @@
 
     /* Leader names */
     --lead-name: var(--white);
-    --lead-line: #9a929e;
+    --lead-line: var(--brand-dark-line, #9a929e);
     --lead-energy: var(--accent-on-dark);
     --lead-energy-name: var(--white);
-    --lead-box: rgb(36 30 36 / 0.78);
+    --lead-box: var(--brand-dark-box, rgb(36 30 36 / 0.78));
     --lead-dot-ring: var(--dark);
     --lead-kicker: var(--accent-on-dark);
     --lead-note: var(--dark-muted);
@@ -63,7 +63,7 @@
     --tile-on-bg: var(--white);
     --tile-on-border: var(--white);
     --tile-on-fg: var(--dark);
-    --tile-on-muted: #4a4648;
+    --tile-on-muted: var(--brand-ink-soft, #4a4648);
     --tile-on-badge-bg: var(--energy-text);
     --tile-on-emph: var(--energy-text); /* the lit tile is white */
     --tile-on-badge-fg: var(--white);

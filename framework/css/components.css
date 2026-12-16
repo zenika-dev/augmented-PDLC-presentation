@@ -15,7 +15,7 @@
   body {
     font-family: var(--font);
     color: var(--fg);
-    background: #f2effa;
+    background: var(--backdrop-fallback);
   }
 
   /* ---------- Themes: stacked backdrops cross-fade behind the transparent canvas ---------- */
@@ -30,7 +30,7 @@
   }
 
   /* Zenika pastel: the paper the line-art engine is drawn on */
-  .backdrop-light { background: #f2effa; background: var(--grad-backdrop); opacity: 1; }
+  .backdrop-light { background: var(--backdrop-fallback); background: var(--grad-backdrop); opacity: 1; }
   .backdrop-dark { background: var(--dark); }
   .backdrop-core { background: var(--gradient-fallback); background: var(--grad-energy); }
   .backdrop-blueprint { background: var(--dark); background: var(--grad-dark); }
@@ -319,6 +319,7 @@
   .card h1,
   .card h2 {
     margin: 0;
+    font-family: var(--font-title);
     font-weight: 800;
     line-height: 1.1;
     color: var(--ink-strong);

@@ -5,7 +5,7 @@ Zenika's line-art decks, each a package under `decks/`, all built on the deck fr
 - `decks/augmented-pdlc/`: the augmented PDLC, the executive keynote (EN/FR). Its rules: `decks/augmented-pdlc/CLAUDE.md`.
 - `decks/programme-rollout/`: rolling out the augmented PDLC as a programme (EN/FR), on the keynote's engine and sets. Its rules: `decks/programme-rollout/CLAUDE.md`.
 - `framework/`: the shared core, CSS, build, checks (`framework/qa/`), docs (`framework/docs/`), stage skills and agents. Change it only for a need every deck has, and say so.
-- `brand/zenika/`: the brand's shared assets (Nunito, inlined by `brand/zenika/fonts.css`; the monogram; `brand/zenika/brand-guidelines.md`).
+- `brand/zenika/`: the brand package (`brand.css`: its colours, gradients and faces under the `--brand-*` variables, `framework/docs/contract.md` The brand; Nunito, inlined by `fonts.css`; the monogram; `brand-guidelines.md`). Every deck page links `fonts.css` then `brand.css` before the framework's CSS.
 - `dist/`: the files to host or mail, one per deck and language, written by each deck's build. Their names are the public links: never rename them.
 - `editions/<name>/` (gitignored, never committed or pushed): private client editions; each runs on a deck's bundle (today all on `decks/augmented-pdlc/`).
 

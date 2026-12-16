@@ -1,0 +1,61 @@
+/* Zenika, as a brand package (framework/docs/contract.md, Brands): every colour, gradient and typeface the decks
+   take from the brand, under the --brand-* names framework/css/tokens.css maps onto its roles. A page links it
+   after the brand's fonts.css and before framework/css/tokens.css; another brand is another folder with the same
+   two files. Values: brand/zenika/brand-guidelines.md §1–2 */
+
+@layer brand, tokens, components, themes, deck, fallback;
+
+@layer brand {
+  :root {
+    /* Palette */
+    --brand-primary: #ee2238; /* the energy colour and the red word in titles */
+    --brand-primary-text: #c8102e; /* the primary as small text: 4.8:1 on the backdrop's blue end */
+    --brand-secondary: #bf1d67; /* raspberry: the signature gradient's second stop */
+    --brand-accent-on-dark: #ff6b7a; /* the primary's role on dark: never red text on dark */
+    --brand-ink: #1e1e1e; /* text, and the dark surface */
+    --brand-muted: #5e615f; /* the brand's #747775, deepened to 4.5:1 on the tile grey and the backdrop */
+    --brand-neutral: #efefef;
+    --brand-rule: #d9d9d9;
+    --brand-muted-on-dark: #b7b7b7;
+    --brand-tint: #fdecee; /* the primary as a light tint: the lit tile */
+    /* Warm greys of the drawing's names: the leader name, its line and its note */
+    --brand-ink-soft: #4a4648;
+    --brand-line: #8b8590;
+    --brand-note: #4f4b53;
+    --brand-halo: rgba(245, 241, 247, 0.9); /* glow behind HUD text on the drawing */
+
+    /* Gradients: always 135°, two stops, except the backdrop (the slide template's, horizontal) */
+    --brand-grad: linear-gradient(135deg, #ee2238 0%, #bf1d67 100%);
+    --brand-grad-backdrop: linear-gradient(90deg, #fff6f5 6%, #e3e8fc 100%);
+    --brand-grad-dark: linear-gradient(135deg, #1e1e1e 0%, #2b1622 100%); /* brand dark to a raspberry black */
+    --brand-backdrop: #f2effa; /* the backdrop as one colour, where a gradient cannot go */
+    --brand-fallback: #d81f4d; /* the signature gradient as one colour */
+
+    /* Type */
+    --brand-font: "Nunito", Arial, sans-serif;
+
+    /* Dark theme (framework/css/dark.css): a raspberry-tinted black */
+    --brand-dark-panel: rgb(36 30 36 / 0.84);
+    --brand-dark-ink: #ebe6ec;
+    --brand-dark-line: #9a929e;
+    --brand-dark-box: rgb(36 30 36 / 0.78);
+    --brand-halo-dark: rgba(32, 26, 32, 0.9);
+    --brand-dark-solid: rgb(32 26 32); /* the dark surface as one opaque colour: a plate behind HUD text */
+    --brand-dark-veil: rgb(30 26 30 / 0.84); /* a denser HUD veil, for decks whose drawing runs under the HUD */
+    --brand-dark-muted: #d6d2d8; /* muted text on that veil (4.5:1) */
+
+    /* Line art (framework/render/lineart.js): paper, and blueprint on dark */
+    --art-lo: #ecebef;
+    --art-hi: #ffffff;
+    --art-line: #6f6a72;
+    --art-energy-lo: #e81c35;
+    --art-energy-hi: #ff7c8a;
+    --art-energy-line: #9e1028;
+    --art-dark-lo: #1e1e1e;
+    --art-dark-hi: #2a2a2a;
+    --art-dark-line: #f4f4f4;
+    --art-dark-energy-lo: #c81a30;
+    --art-dark-energy-hi: #ff6b7a;
+    --art-dark-energy-line: #ff8a96;
+  }
+}

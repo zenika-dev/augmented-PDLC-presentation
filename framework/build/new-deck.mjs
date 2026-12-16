@@ -38,8 +38,10 @@ const step = (s) => console.log(`new-deck: ${s}`);
 const inRepo = !relative(HOME, out).startsWith("..") && !!JSON.parse(readFileSync(join(HOME, "package.json"), "utf8")).workspaces;
 // The framework seen from the deck's folder, and from its src/
 const fwRel = inRepo ? relative(out, FW).split("\\").join("/") : "framework";
-// The brand's fonts (brand/<name>/fonts.css), if the repository has one
+// The brand package (brand/<name>/: fonts.css and brand.css, framework/docs/contract.md, Brands), if the
+// repository has one
 const brandFonts = existsSync(join(HOME, "brand")) ? readdirSync(join(HOME, "brand")).map((b) => join(HOME, "brand", b, "fonts.css")).find(existsSync) : null;
+const brandCss = brandFonts && existsSync(join(dirname(brandFonts), "brand.css")) ? join(dirname(brandFonts), "brand.css") : null;
 
 // 1. The framework (a repository of its own), without anything the starter builds or writes
 const SKIP = new Set(["node_modules", "dist", "qa", ".deck"]);
@@ -80,14 +82,16 @@ const config = read("deck.config.mjs")
 write("deck.config.mjs", config);
 // In a repository of decks the page links the brand's fonts where they are; a repository of its own copies them
 const fontsHref = inRepo && brandFonts ? relative(out, brandFonts).split("\\").join("/") : "css/fonts.css";
+const brandHref = brandCss ? (inRepo ? relative(out, brandCss).split("\\").join("/") : "css/brand.css") : null;
 const html = read("index.html")
   .replace(/href="\.\.\/css\//g, `href="${fwRel}/css/`)
-  .replace(new RegExp(`(\\s*)<link rel="stylesheet" href="${fwRel.replace(/[./]/g, "\\$&")}\\/css\\/tokens\\.css">`), `$1<link rel="stylesheet" href="${fontsHref}">$&`)
+  .replace(new RegExp(`(\\s*)<link rel="stylesheet" href="${fwRel.replace(/[./]/g, "\\$&")}\\/css\\/tokens\\.css">`), `$1<link rel="stylesheet" href="${fontsHref}">${brandHref ? `$1<link rel="stylesheet" href="${brandHref}">` : ""}$&`)
   .replace(new RegExp(`(<link rel="stylesheet" href="${fwRel.replace(/[./]/g, "\\$&")}\\/css\\/components\\.css">)`), '$1\n  <link rel="stylesheet" href="css/deck.css">')
   .replace(/<meta name="single-file" content="[^"]*">/, `<meta name="single-file" content="${slug}.html">`)
   .replace(/<title>[^<]*<\/title>/, `<title>${title.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>`)
   .replace(/docs\/attributes\.md this scene's \(data-lift\)\./, "docs/attributes.md this scene's.");
 write("index.html", html);
+if (brandHref === "css/brand.css") cpSync(brandCss, join(out, "css/brand.css"));
 if (fontsHref === "css/fonts.css") {
   if (brandFonts) cpSync(brandFonts, join(out, "css/fonts.css"));
   else write("css/fonts.css", "/* The deck's fonts: @font-face rules with the files inlined, so the mailed file needs no network */\n");

@@ -77,6 +77,26 @@ A set is a place a stop visits (`data-set`): `{ name, build() → { group, parts
 
 An edition's `#edition` block overrides `hud`, `leaders`, `sets` and the copy's title style (`"copy": { "titles": "sentence" }`), and patches the scene's lists (the PDLC repository's `docs/editions.md` lists its keys).
 
+## The brand
+
+A brand is a package in `brand/<name>/`: `fonts.css` (its faces, inlined by the build) and `brand.css` (its values, in `@layer brand`), plus its logo and guidelines. A page links the two before `framework/css/tokens.css`; `npm run new-deck` links the repository's brand. `brand/zenika/` is the public decks' brand; a client edition can bring its own package (kept in its ignored folder) and link it instead. Brand values live there only: `framework/css/` holds roles, no brand colour.
+
+| Variable | What it is |
+|---|---|
+| `--brand-primary`, `--brand-primary-text` | the energy colour and the title's red word; the same as small text (4.5:1 on the backdrop) |
+| `--brand-secondary` | the signature gradient's second colour |
+| `--brand-accent-on-dark` | the primary's role on dark surfaces (never the primary as text on dark) |
+| `--brand-ink`, `--brand-muted`, `--brand-neutral`, `--brand-rule`, `--brand-muted-on-dark` | text and the dark surface; muted text (4.5:1); a neutral fill; rules; muted text on dark |
+| `--brand-tint`, `--brand-ink-soft`, `--brand-line`, `--brand-note`, `--brand-halo` | the primary as a light tint (the lit tile); the leader names' greys; the glow behind HUD text |
+| `--brand-grad`, `--brand-grad-backdrop`, `--brand-grad-dark` | the signature gradient (the energy's: the HUD bar, the core backdrop), the page backdrop, the dark surface |
+| `--brand-backdrop`, `--brand-fallback` | the backdrop and the signature gradient as one colour |
+| `--brand-font`, `--brand-font-title` | the text's face; the titles' (defaults to the text's) |
+| `--brand-dark-panel`, `--brand-dark-ink`, `--brand-dark-line`, `--brand-dark-box`, `--brand-halo-dark` | the dark theme (`framework/css/dark.css`): cards, text, leader lines and boxes, the glow |
+| `--brand-dark-solid`, `--brand-dark-veil`, `--brand-dark-muted` | the dark surface as one opaque colour, a denser HUD veil and its muted text (decks that need them) |
+| `--art-*`, `--art-dark-*` | the line art, below |
+
+`framework/css/tokens.css` maps them onto its palette names (`--red`, `--dark`, `--grey`, `--grad-red`…) and roles, each with Zenika's value as fallback: a page that links no brand looks as the public decks do.
+
 ## The theme
 
 Role tokens (`framework/css/tokens.css` lists them: `--ink`, `--panel-*`, `--lead-*`, `--hud-veil`, `--bar-*`, `--tile-*`…) and the line-art colours on `:root`: `--art-<key>` for paper, `--art-dark-<key>` for blueprint, keys `lo`, `hi`, `line`, `energy-lo`, `energy-hi`, `energy-line`, `soft-*`, `accent-*` (the old `--art-red-*` names still work), plus `--art-stipple`, `--art-dim-ink`, `--art-dim-alpha`.

@@ -83,11 +83,16 @@ function single({ src, out, lang, edition: isEdition }) {
   if (errors.length) throw new Error(`stop attributes that name nothing:\n  ${errors.join("\n  ")}`);
   // Images first: the bundle inlined below must not be scanned for src="…"
   html = html.replace(/src="([^":]+\.(png|svg|jpe?g|webp|gif))"/g, (_, path, ext) => `src="data:${MIME[ext]};base64,${readFileSync(from(path)).toString("base64")}"`);
-  // Stylesheets, whatever the order of the link's attributes
+  // Stylesheets, whatever the order of the link's attributes; the images their url() name (a brand's motif)
+  // resolve from the stylesheet's own folder and are inlined with it
   html = html.replace(/<link\b[^>]*>/g, (tag) => {
     if (attr(tag, "rel") !== "stylesheet") return tag;
     const href = attr(tag, "href");
-    return href && !/^(https?:|data:)/.test(href) ? `<style>\n${readFileSync(from(href), "utf8")}</style>` : tag;
+    if (!href || /^(https?:|data:)/.test(href)) return tag;
+    const css = readFileSync(from(href), "utf8").replace(/url\(\s*(["']?)([^"')]+\.(png|svg|jpe?g|webp|gif))\1\s*\)/g, (m, q, path, ext) =>
+      /^(data:|https?:|#)/.test(path) ? m : `url("data:${MIME[ext]};base64,${readFileSync(join(dirname(from(href)), path)).toString("base64")}")`,
+    );
+    return `<style>\n${css}</style>`;
   });
   html = html.replace(/<script src="([^"]+\.js)"><\/script>/g, (_, path) => `<script>\n${readFileSync(from(path), "utf8").replace(/<\/script/gi, "<\\/script")}</script>`);
   // A card that asks the questions in full gets them written in, so the reading version (no scripts) shows them
