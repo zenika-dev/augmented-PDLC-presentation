@@ -79,7 +79,7 @@ Human, assisted, executed, autonomous, never delegated. Turn it up when evidence
 
 ## Act 3: Keep the lights on
 
-**s15: Every Metre Loses Heat**
+**s15: Long Lines Lose Heat**
 *The line glows along its length.*
 Tokens are your line losses. Long sessions, bloated context and the largest model for every task all burn budget.
 
@@ -89,7 +89,7 @@ Keep pull requests small enough to review in one sitting. Managers, review time 
 
 **s17: When Nobody Knows the Wiring**
 *Wide on the whole grid in blackout: the street goes dark and the desk's map screen is empty.*
-In a study of 54 students, agents made the first task faster and weakened understanding of the code. Read what you submit, and be able to repair it without the agent. · source: (Im)Paired Programming 2026
+In a study of 54 students, agents made the first task faster and weakened understanding of the code. Read what you submit: the understanding you skip is debt. Beat 2: plan a backup supply, a second model provider or a model you host, as a hospital keeps a standby generator. · source: (Im)Paired Programming 2026
 
 ## Act 4: Read the meter
 

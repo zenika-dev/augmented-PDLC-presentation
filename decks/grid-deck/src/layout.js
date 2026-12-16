@@ -31,6 +31,9 @@ export const LAYOUT = {
     // The regulator kiosk (s07): the tap changer's voltage regulator and the switching programme, door open, front
     // towards +z (accepted simplification 8: drawn outdoors)
     regulator: v(-6, 0.4, 4.72), // back clear of the solar cable (z 4), the open door clear of the fence (z 7.7)
+    // The relay cabinet (s09 beat 2): the extensions rack on its mounting plate, front towards +z, in the front-left
+    // floor between the solar cable (z 4) and the fence (z 7.7), left of the regulator kiosk; its door opens clear of both
+    relay: v(-9.2, 0.4, 5.6),
     // Topology (accurate for a source substation): the transmission line lands on the incoming gantry and feeds
     // the transformer's HV side; the transformer's MV side and the local generators (turbine, solar) each reach
     // their own breaker; the three breakers sit under the MV busbar, which feeds the outgoing gantry (s08 run)
@@ -70,6 +73,9 @@ export const LAYOUT = {
     lvPoles: [v(50, 0, 0.5), v(57, 0, 0.5), v(64, 0, 0.5), v(71, 0, 0.5)],
     lvHeight: 6,
     windows: 12, // lit-able windows in the street, two on each house's front; the state counts them
+    // The standby generator set (s17 beat 2) on the far front house's right, its long side along z; the transfer
+    // switch on that house's right wall
+    standby: { at: v(71.7, 0, 6.6), house: 5 },
   },
 
   // The control desk: in front of the generators, facing them (owner 2026-12-14), at the table's left edge
@@ -94,6 +100,7 @@ export const defaultState = () => ({
   bench: 0, // 0–1: the test bench reads: probes on, lamps lit, needles up (s11)
   windows: 12, // 0–12: how many windows are lit, in their lighting order (s01 one, s17 none, s18 one by one, s20 all)
   flicker: 0, // 0–1: one window flickers (s05)
+  backup: 0, // 0–1: the standby generator runs and its house's two windows light, whatever `windows` says (s17 beat 2)
   needle: 0.35, // 0–1: the wall meter's needle, what you feel (s02 high)
   selector: 2, // 0–4: the selector's position: human, assisted, executed, autonomous, never delegated (s14)
   pulse: -1, // -1 hidden, 0–1: one pulse along the path from the turbine through the substation and the line to the street (s06, s07)

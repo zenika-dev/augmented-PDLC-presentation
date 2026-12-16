@@ -1,6 +1,6 @@
 {
   "canvas": "https://claude.ai/artifact/7xUHWj2UE9E9veV2FoZZCs",
-  "round": 7,
+  "round": 9,
   "theme": "light",
   "stops": {
     "s01": {
@@ -256,7 +256,9 @@
       "arrive": "pulls back to the compound",
       "shot": "three-quarter from above on the fenced substation, the gate in front",
       "subjects": [
-        "subject-lockout.JPEG"
+        "subject-lockout.JPEG",
+        "subject-third-party.JPEG",
+        "subject-extensions.JPEG"
       ],
       "leaders": [
         {
@@ -271,11 +273,35 @@
             -70
           ]
         },
-        "Sandbox"
+        "Sandbox",
+        {
+          "name": "Extensions",
+          "on": "subject-extensions.JPEG",
+          "at": [
+            0.42,
+            0.55
+          ],
+          "to": [
+            -60,
+            90
+          ]
+        },
+        {
+          "name": "Plugins and tool servers",
+          "on": "subject-extensions.JPEG",
+          "at": [
+            0.5,
+            0.42
+          ],
+          "to": [
+            90,
+            -80
+          ]
+        }
       ],
       "red": "Fence",
       "side": "right",
-      "note": "Fence and gate as before (subject-fence.jpg); the gate's padlock becomes a lockout hasp with four padlocks, one per authorised holder. No beat 2: the third-party cabinet left the scene, plugins and tool servers moved to the extensions at s14 (owner, 2026-12-15)."
+      "note": "Round 9 (reviewer: extensions belong in the harness). New beat 2: the camera moves inside the fence to a relay cabinet on the slab (the cabinet of subject-third-party.JPEG, plinth and open door, now standing inside the compound, clear of the gate, breakers and bench). In it, the module rack of subject-extensions.JPEG, upright on the back plate: four plug-in modules and a blank cover, ribbons into the cabinet, red (live) on modules 1 and 3. Names: Extensions (the rack), Plugins and tool servers (live module 3). Electrically: substations do house vendors’ plug-in protection and communication modules wired to the switchgear, a known supply-chain exposure. Card beat 2: the supply-chain sentence moved from s14."
     },
     "s10": {
       "arrive": "pushes in to the breaker cabinet",
@@ -396,8 +422,7 @@
       "arrive": "pushes in on the desk",
       "shot": "close on the selector, five ticks readable",
       "subjects": [
-        "subject-control-desk.jpg",
-        "subject-extensions.JPEG"
+        "subject-control-desk.jpg"
       ],
       "leaders": [
         {
@@ -411,23 +436,11 @@
             190,
             170
           ]
-        },
-        {
-          "name": "Extensions",
-          "on": "subject-extensions.JPEG",
-          "at": [
-            0.47,
-            0.6
-          ],
-          "to": [
-            70,
-            -150
-          ]
         }
       ],
       "red": "Selector",
       "side": "left",
-      "note": "Turns across five positions: human, assisted, executed, autonomous, never delegated (P1). New, beat 2 (option A): no cut, the camera holds; to the right of the selector a rack of plug-in modules set in the desk lights up, named Extensions: plugins, tool servers and other add-ons, each running with the agent's rights (moved from s09, owner 2026-12-15). Ribbons red on modules 1 and 3 (wired live), white on 2 and 4; one empty slot. Modelling fixes: one round white lamp per module; one ribbon from each module into the desk; lid about half open."
+      "note": "Round 9: the extensions rack leaves the desk (moved to the substation, s09 beat 2); the right pedestal and the desk top close as plain panels. One beat: the selector alone, five positions: human, assisted, executed, autonomous, never delegated."
     },
     "s15": {
       "arrive": "pulls back along the line",
@@ -488,7 +501,8 @@
       "shot": "wide on the whole grid in blackout: the dark street at one end, the desk at the other",
       "subjects": [
         "style-grid.jpg",
-        "subject-control-desk.jpg"
+        "subject-control-desk.jpg",
+        "subject-street.jpg"
       ],
       "leaders": [
         {
@@ -514,11 +528,23 @@
             -40,
             90
           ]
+        },
+        {
+          "name": "Standby generator",
+          "on": "subject-street.jpg",
+          "at": [
+            0.85,
+            0.7
+          ],
+          "to": [
+            60,
+            -60
+          ]
         }
       ],
       "red": "Wiring",
       "side": "left",
-      "note": "Every window dark, the map screen empty (P0); the stand-ins are still lit."
+      "note": "Round 9 (reviewer: the fallback is a backup supply, not hand maintenance). Stop as before: the whole grid dark. New beat 2: the camera pushes in on the street; beside one building, a containerised standby generator set (a box on a skid with its exhaust stack and louvres) and an automatic transfer switch box on that building’s wall, one cable between them. The generator starts (a slow hum, none under reduced motion) and only that building’s windows light; the rest of the street stays dark: a backup serves its critical load, not the grid. No illustration yet for the genset: an owner-supplied one is welcome. Name: Standby generator."
     },
     "s18": {
       "arrive": "pushes in to one house's meter, then the street",

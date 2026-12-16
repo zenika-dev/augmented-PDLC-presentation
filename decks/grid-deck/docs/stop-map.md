@@ -18,7 +18,7 @@ One row per outline stop (`inputs/outline.md`, parsed into `.deck/outline.json`)
 | s12 | Build the grid | Watch the Breaker Trip | Control desk screen (the demo's four moves); no new grid stroke | Control desk, screen | The left screen plays the recorded terminal session (take-02, GitHub Copilot CLI), square to camera (P2) | 22½–24½ (demo 2 min max) |
 | s13 | Build the grid | Several Generators, One Attention | One control desk facing parallel generators | Generators, control desk | Generators light in parallel; the desk's right screen shows the grid map (P2) | 24½–27 |
 | s14 | Build the grid | You Hold the Selector | Selector = delegation level; the rack beside it = extensions, its live modules = plugins and tool servers | Control desk, selector, extensions rack | Selector at one position (the five-position turn, P1, cut by the owner 2026-12-15); beat 2 the rack in focus, Extensions and Plugins and tool servers named | 27–30 |
-| s15 | Keep the lights on | Every Metre Loses Heat | Losses along the line = tokens | Line | Line glows along its length (P2) | 30–31½ |
+| s15 | Keep the lights on | Long Lines Lose Heat | Losses along the line = tokens | Line | Line glows along its length (P2) | 30–31½ |
 | s16 | Keep the lights on | Your Speed, Their Queue | The queue before the transformer = review capacity | Line, transformer | Line thickens with waiting pulses (P2) | 31½–33½ |
 | s17 | Keep the lights on | When Nobody Knows the Wiring | Blackout = understanding debt | Street, control desk | Every window dark; the desk's map screen empty (P0) | 33½–35½ |
 | s18 | Read the meter | Count What Reaches the Street | The meter reads delivered work | Meter, street | Windows light one by one (P0) | 35½–37 |

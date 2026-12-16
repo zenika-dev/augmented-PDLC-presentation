@@ -3,7 +3,10 @@
 // cable from the pad-mounted transformer's LV terminal, a service drop from a pole to each house's meter mast.
 // Built in world coordinates from LAYOUT. The meter house's meter is the close-up (s02, s18): detailed box, round
 // dial, grey needle (the state's `needle`), a five-wheel digit counter drawn as seven-segment bars. Twelve windows
-// light in order (`windows`), one flickers (`flicker`, in tick). Everything else is baked.
+// light in order (`windows`), one flickers (`flicker`, in tick). Beside the far front house (S.standby.house), a
+// standby generator set on its skid and an automatic transfer switch on that house's side wall, one cable between
+// them: with `backup` that house's two windows light whatever `windows` says, the rest of the street staying dark
+// (a backup serves its own load, not the grid). Everything else is baked.
 import * as THREE from "three";
 import { mesh } from "../../../../framework/scene/parts.js";
 import { WHITE, INK, bake, crease, roundRect, joinGeometries } from "../../../../framework/scene/kit.js";
@@ -24,6 +27,8 @@ const NEEDLE = [...MAIN, "needle"];
 const POLE = ["street", "pole", "pole:lv"];
 const LV = ["street", "conductor", "conductor:lv"];
 const SERVICE = [...LV, "service"];
+const GEN = ["street", "standby"];
+const GEN_LIVE = ["street", "standby", "backup"]; // the cable and the run lamp: energized when the set runs (s17 beat 2)
 const GROUPS = (id) => [id, "all"]; // no family group: "street" is also the Street's own id
 
 // House: gable front towards +z (door, step, one window, the attic window, the meter), ridge along z
@@ -401,6 +406,54 @@ export function buildStreet() {
     poleInk(boxGeo(0.07, 0.11, 0.09).translate(tap.x, tap.y - 0.02, tap.z));
   });
 
+  // ---- the standby generator: a skid, the acoustic enclosure (doors, louvres, the radiator grille at the back),
+  // the exhaust stack with its rain cap, the control panel and run lamp on the front end; the transfer switch on
+  // the house's side wall; the cable from the set along the ground and up into the switch
+  {
+    const G = S.standby.at;
+    const L = 2.8, Wg = 1.3, Hg = 1.5, base = 0.22;
+    const gen = (...g) => add("gen", WHITE, GEN, ...g);
+    const genInk = (...g) => add("genInk", INK, GEN, ...g);
+    const live = (...g) => add("genLive", WHITE, GEN_LIVE, ...g);
+    const at = (g, x, y, z) => g.translate(G.x + x, G.y + y, G.z + z);
+    for (const sx of [-1, 1]) gen(at(boxGeo(0.12, 0.14, L + 0.2), sx * 0.55, 0.07, 0));
+    gen(at(boxGeo(Wg + 0.1, 0.08, L + 0.2), 0, 0.18, 0));
+    gen(at(boxGeo(Wg, Hg, L), 0, base + Hg / 2, 0), at(boxGeo(Wg + 0.1, 0.06, L + 0.1), 0, base + Hg + 0.03, 0));
+    // Doors on both long sides (ink outlines, a handle each) and louvre blades above them
+    for (const sx of [-1, 1]) {
+      const x = sx * (Wg / 2 + 0.006);
+      for (const z0 of [-L / 2 + 0.2, 0.1]) {
+        const dw = L / 2 - 0.3, dh = 1.0, y0 = base + 0.12, zc = z0 + dw / 2;
+        genInk(at(boxGeo(0.012, 0.025, dw), x, y0, zc), at(boxGeo(0.012, 0.025, dw), x, y0 + dh, zc));
+        genInk(at(boxGeo(0.012, dh, 0.025), x, y0 + dh / 2, z0), at(boxGeo(0.012, dh, 0.025), x, y0 + dh / 2, z0 + dw));
+        genInk(at(boxGeo(0.03, 0.14, 0.04), x + sx * 0.012, y0 + dh / 2, z0 + dw - 0.1));
+        for (let j = 0; j < 3; j++) {
+          const y = y0 + dh + 0.1 + j * 0.08;
+          gen(crease(v(G.x + x, G.y + y, G.z + z0 + 0.05), v(G.x + x, G.y + y, G.z + z0 + dw - 0.05), 0.05, 0.03));
+        }
+      }
+    }
+    // Radiator grille on the back end
+    for (let j = 0; j < 6; j++) gen(crease(v(G.x - Wg / 2 + 0.15, G.y + base + 0.3 + j * 0.16, G.z - L / 2 - 0.006), v(G.x + Wg / 2 - 0.15, G.y + base + 0.3 + j * 0.16, G.z - L / 2 - 0.006), 0.06, 0.03));
+    // Exhaust stack and rain cap, near the back
+    gen(at(new THREE.CylinderGeometry(0.07, 0.08, 0.7, 14), 0.25, base + Hg + 0.4, -L / 2 + 0.5));
+    gen(at(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 14).rotateX(0.35), 0.25, base + Hg + 0.77, -L / 2 + 0.52));
+    // Control panel on the front end: a framed plate, two ink gauges, the run lamp
+    const fz = L / 2 + 0.006;
+    gen(at(plateGeo(0.7, 0.5, 0.04, 0.02, 0.04), 0, base + 1.0, fz));
+    for (const x of [-0.18, 0.02]) genInk(at(discGeo(0.07, 0.02, 18), x, base + 1.05, fz + 0.04));
+    live(at(new THREE.SphereGeometry(0.05, 14, 8), 0.22, base + 1.05, fz + 0.05));
+    // The transfer switch on the house's right wall: a box, its door outline and a lamp; the cable into its foot
+    const Hh = S.houses[S.standby.house];
+    const ax = Hh.x + W / 2 + 0.01, ay = 1.45, az = Hh.z + FRONT - 0.7;
+    gen(boxGeo(0.14, 0.7, 0.5).translate(ax + 0.07, ay, az));
+    genInk(boxGeo(0.01, 0.6, 0.02).translate(ax + 0.145, ay, az - 0.2), boxGeo(0.01, 0.6, 0.02).translate(ax + 0.145, ay, az + 0.2));
+    genInk(boxGeo(0.01, 0.02, 0.42).translate(ax + 0.145, ay + 0.3, az), boxGeo(0.01, 0.02, 0.42).translate(ax + 0.145, ay - 0.3, az));
+    live(new THREE.SphereGeometry(0.035, 12, 8).translate(ax + 0.15, ay + 0.18, az + 0.12));
+    const cz = Math.min(az, G.z + L / 2 - 0.3);
+    live(tube(bend([v(G.x - Wg / 2 - 0.01, 0.6, cz), v(G.x - Wg / 2 - 0.25, 0.1, cz), v(ax + 0.6, 0.1, az), v(ax + 0.2, 0.1, az), v(ax + 0.2, ay - 0.36, az)], 0.15), 0.045));
+  }
+
   // ---- meshes, names, the live parts ----
   const made = {};
   buckets.forEach(({ color, tags, geos }, key) => {
@@ -420,6 +473,7 @@ export function buildStreet() {
   const w0 = windowsAt[h0][0];
   hang(made.win, "windows", w0.clone().add(v(-LOW.w / 2 - 0.04, LOW.h / 2 + 0.04, 0.07)));
   hang(made.main, "meter", meterMain.clone().add(v(-0.26, 0.28, 0)));
+  hang(made.gen, "standby", v(S.standby.at.x - 0.4, S.standby.at.y + 1.78, S.standby.at.z + 1.2));
   const h4 = S.houses[4];
   hang(made.house, "street", v(h4.x, 4.3, h4.z + FRONT + 0.01));
 
@@ -443,14 +497,17 @@ export function buildStreet() {
     street: v(60, 3, 0.5),
     windows: w0.clone(),
     meter: meterMain.clone(),
+    standby: S.standby.at.clone().add(v(0, 1, 0)),
   };
 
   // State: windows lit in order (the next one scales in), the needle's angle, one window's flicker (tick)
   let level = S.windows;
+  let backup = 0;
+  const BACKUP = new Set(lits[S.standby.house].map((m) => order.indexOf(m)));
   let flickT = 0;
   let flickOff = false;
   const show = (k) => {
-    const f = Math.min(1, Math.max(0, level - k)) * (k === FLICK && flickOff ? 0 : 1);
+    const f = Math.max(Math.min(1, Math.max(0, level - k)), BACKUP.has(k) ? backup : 0) * (k === FLICK && flickOff ? 0 : 1);
     const m = order[k];
     m.visible = f > 0.001;
     m.scale.set(f, f, 1);
@@ -458,6 +515,7 @@ export function buildStreet() {
   const apply = (state) => {
     if (!state) return;
     level = state.windows ?? S.windows;
+    backup = Math.min(1, Math.max(0, state.backup ?? 0));
     order.forEach((_, k) => show(k));
     const u = Math.min(1, Math.max(0, state.needle ?? 0.35));
     needle.rotation.z = -(-DIAL.sweep / 2 + DIAL.sweep * u) * RAD;

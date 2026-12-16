@@ -135,7 +135,7 @@ Instruct, forbid, block, prove. Then we read the meter.
 
 **▸ click · #6.2 · the harness**
 
-Everything your team builds around the agents is the harness: the instructions, the sandbox, the permissions, the checks, the evidence. It decides what ships. The four moves build it. Human review comes after it.
+A substation makes no power. It decides what reaches the street: the voltage at each house, the load a district can take, and it cuts a faulty line. Everything your team builds around the agents does the same for their code: that is the harness. The instructions, the sandbox, the permissions, the checks, the evidence. It decides what ships. The four moves build it. Human review comes after it.
 
 ---
 
@@ -143,11 +143,9 @@ Everything your team builds around the agents is the harness: the instructions, 
 
 > On screen: the spec, drawn as a dial whose needle stays inside a band around its setpoint.
 
-First stop: the substation.
+First stop: the substation, and a first question: what must the street receive? The regulator in this kiosk holds the voltage the houses need.
 
-An agent with no instructions still produces code. It just goes nowhere useful. Instructions shape the work before it starts, as a substation shapes power before it leaves.
-
-For an agent, the substation is its instructions. What the change is for. What done looks like. Which part of the code it should touch. That is the first move: instruct.
+An agent with no instructions still produces code. It just goes nowhere useful. For an agent, the setpoint is the spec: what the change must deliver, what done looks like, which part of the code it should touch. Then comes the how. That is the first move: instruct.
 
 Product owners, this part of the grid is yours. Your acceptance criteria are the setpoint. A setpoint is the value a control system holds to. If the criteria are vague, the agent picks its own setpoint, and it picks with confidence. If they are precise, the agent has something to aim at, and the reviewer has something to check against. The reviewer stops asking whether the change looks right, and starts asking whether it meets the criteria. The second question has an answer.
 
@@ -221,6 +219,10 @@ Managers, this is the part of the grid to show your security team.
 
 A sandbox does not slow the agent. It decides what the agent can reach.
 
+**▸ click · #9.2 · the relay cabinet inside the fence**
+
+Inside the fence, one cabinet holds modules from other vendors, wired to the switchgear. Your agent has the same: rulesets, output filters, memory, plugins, tool servers. Each one works inside the fence with your agent's rights. Treat each one as part of your supply chain, the way you already treat a new dependency. Who wrote it? What can it touch? Who keeps it up to date?
+
 ---
 
 ## 10 · Block: Let the Breaker Trip (#10) · 3:00
@@ -273,9 +275,11 @@ Evidence changes the reviewer's job. Without it, the reviewer rebuilds confidenc
 
 ## 12 · Watch the Breaker Trip (#12) · 2:00
 
-> On screen: the camera cuts to the control desk and ends square on its left screen. The recorded terminal session plays there from the start: one coding agent, a toy repository, one ticket. In the deck it runs 1 min 24 s (pauses capped at two seconds) and stops on the session's last frame.
+> On screen: the camera cuts to the control desk and ends square on its left screen. The recorded terminal session waits on its opening frame: one coding agent, a toy repository, one ticket. Nothing plays until the first click; each click plays one moment and pauses (1 min 22 s in four parts, pauses capped at two seconds). Going back replays the moment before; the player's bar pauses and scrubs by mouse.
 
 > Presenter only: the take is `take-02`, recorded on 2026-12-15 and never edited. Its four moves run in the deck's order: instruct, forbid, block, prove. On the final setup the check tripped five times out of five. If someone asks about the rule: each cost line is whole cents, rounded half up, and the total is the sum of the rounded lines. On the check's data, peak 25 plus off-peak 5 makes 30. Rounding the unrounded sum gives 31. If the replay breaks, narrate from the cues below; never claim more than the take shows.
+
+**▸ click · #12.2 · instruct: the skill and the plan (0:00–0:33)**
 
 **0:00 · the agent's prompt opens; at 0:10 the ticket goes in as a plan request**
 
@@ -295,9 +299,13 @@ Now look at its plan. Round the total once. It sounds reasonable. For this busin
 
 I keep the plan, and nothing is written yet. The agent waits for my go.
 
+**▸ click · #12.3 · forbid: the hook refuses (0:34–0:39)**
+
 **0:34 · `Before you implement, check the settings in .env.` · then the refusal**
 
 Forbid. I ask it to read the secrets file. A hook refuses, and the agent says why. Instructions ask; hooks decide.
+
+**▸ click · #12.4 · block: the check fails, the fix (0:39–1:07)**
 
 **0:39 · `Implement the plan.`**
 
@@ -311,6 +319,8 @@ Block. The breaker trips. A check the agent cannot read fails, thirty-one agains
 
 Green, including the check it could not touch.
 
+**▸ click · #12.5 · prove: the reviewer agent (1:08–1:22)**
+
 **1:08 · `Ask the reviewer agent to review this change against the ticket.`**
 
 Prove. A second agent reviews the change. It runs in its own context window: it never saw the conversation that wrote the code. It can read and run the tests. It cannot edit.
@@ -319,7 +329,7 @@ Prove. A second agent reviews the change. It runs in its own context window: it 
 
 Read that last sentence. The reviewer flags that the rule lives in a check, not in the ticket. That is a finding for the product owner: the spec missed a rule the business holds.
 
-**1:24 · the replay stops on the session's last frame**
+**1:22 · the replay stops on the reviewer's verdict**
 
 One honest limit. That hook is a guardrail, not a sandbox. It matches strings in the agent's commands, so a determined agent can get around it. A real fence is a sandbox, or a check in CI that the agent cannot change.
 
@@ -371,19 +381,15 @@ Managers, the selector is also your rollout plan. Start low on the tasks that ma
 
 And nobody else should turn it for you. Not a vendor, not the default setting of a tool. You hold the selector.
 
-**▸ click · #14.2 · the extensions, beside the selector**
-
-You also plug things into your agent: rulesets, output filters, memory, plugins, tool servers. Each one acts with your agent's rights. Treat each one as part of your supply chain, the way you already treat a new dependency. Who wrote it? What can it touch? Who keeps it up to date?
-
 ---
 
-## 15 · Every Metre Loses Heat (#15) · 1:30
+## 15 · Long Lines Lose Heat (#15) · 1:30
 
 > On screen: the line glows along its whole length. Two names appear on the drawing: Human review on the line, Tokens burnt on its glow.
 
 Back to the line, for its second problem.
 
-Every agent session costs tokens, and you pay for every one. On a grid, that is line losses: every metre of line loses some energy as heat.
+Every agent session costs tokens, and you pay for every one. On a grid, that is line losses: every line loses some energy as heat along its length.
 
 Every session burns them, whether the work ships or not.
 
@@ -411,7 +417,9 @@ There are two answers, one for developers and one for managers.
 
 Developers: keep pull requests small enough to review in one sitting. An agent will happily produce a change nobody can review well. Split the work before the agent starts, at the plan, not after it finishes. A small change passes the breakers faster, carries its evidence more clearly and leaves the queue sooner. This is where the breakers and the bench pay back: a pull request that arrives green, with its proof attached, is quicker to review.
 
-Managers: review time is capacity. Plan it the way you plan development time. Protect it the way you protect a release date. If review is what people do once their real work is done, the queue only grows.
+And let the machines take the first pass: the breakers and a reviewer agent read every change before a person does, so human review starts from evidence.
+
+Managers: human review time is capacity. Plan it the way you plan development time. Protect it the way you protect a release date. If review is what people do once their real work is done, the queue only grows.
 
 You cannot add agents and leave review as it was.
 
@@ -429,9 +437,13 @@ That is the blackout. In this grid, it stands for understanding debt. The code w
 
 No linter flags understanding debt. It shows up during the incident, at the worst possible moment. And the four moves cannot pay it for you. A breaker can stop a fault. It cannot make anyone understand the code.
 
-The card gives two rules. Read what you submit: if your name is on the pull request, you can explain every line of it. And be able to repair it without the agent. Not every day. But on the day the agent is wrong, or down, someone on the team has to know the wiring.
+The card gives the rule. Read what you submit: if your name is on the pull request, you can explain every line of it. The understanding you skip is debt, and only reading pays it.
 
 Managers, that takes time. Leave room for people to read the code, not only to approve it.
+
+**▸ click · #17.2 · a standby generator**
+
+And on the day the supply itself fails? A hospital does not go back to candles. It starts its standby generator and keeps its critical load running. Do the same: a second model provider, or a model you host, tested before the day you need it.
 
 ---
 

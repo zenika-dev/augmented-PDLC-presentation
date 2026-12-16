@@ -27,12 +27,16 @@
 }
 
 @layer components {
+  /* s12: the recording's four moments, one lit per beat */
+  .demo-steps { padding-left: 1.3em; }
+  .demo-steps li + li { margin-top: calc(6 * var(--u)); }
 }
 
 /* The s12 recording on the desk's left screen (src/demo.js): a terminal laid on the screen's face in the CSS3D
-   layer; it never takes pointer or keyboard input, so the deck keeps both */
+   layer; only its control bar takes the pointer (to pause and scrub), never the keyboard: the deck keeps the keys */
 @layer deck {
   .demo-screen { pointer-events: none; background: #fbfaf8; overflow: hidden; }
+  .demo-screen .ap-control-bar { pointer-events: auto; }
   .demo-screen .ap-wrapper, .demo-screen .ap-player { width: 100%; height: 100%; }
 }
 
@@ -42,6 +46,8 @@
 .demo-screen .ap-wrapper { background: transparent; }
 .demo-screen .ap-player { border-radius: 0; }
 .demo-screen .ap-overlay-start { display: none; }
+/* The bar keeps play, time and the progress line; the keys' help and fullscreen belong to the deck */
+.demo-screen :is(.ap-kbd-button, .ap-fullscreen-button, .ap-overlay-help) { display: none; }
 .demo-screen pre.ap-term-text .ap-faint { opacity: 1; color: #5e5a66; }
 .ap-player.asciinema-player-theme-grid {
   --term-color-foreground: #1e1e24;

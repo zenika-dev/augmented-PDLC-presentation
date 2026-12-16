@@ -20,9 +20,10 @@ import { buildDesk } from "./engine/desk.js";
 import { buildRegulator } from "./engine/regulator.js";
 import { buildCapacitors } from "./engine/capacitors.js";
 import { buildHarness } from "./engine/harness.js";
+import { buildRelay } from "./engine/relay.js";
 import { demoScreen } from "./demo.js";
 
-const BUILDERS = [buildNuclear, buildGenerators, buildSubstation, buildRegulator, buildCapacitors, buildProtection, buildLine, buildStreet, buildDesk, buildHarness];
+const BUILDERS = [buildNuclear, buildGenerators, buildSubstation, buildRegulator, buildCapacitors, buildRelay, buildProtection, buildLine, buildStreet, buildDesk, buildHarness];
 const NAMED = NAMES.filter((n) => n.text).map((n) => n.id);
 const GENERATORS = ["nuclear", "turbine", "solar"];
 const SCREENS = ["term", "map"];
@@ -51,7 +52,7 @@ function stateOf(data) {
   if (data.gen !== undefined) GENERATORS.forEach((g) => (s.gen[g] = list(data.gen).includes(g) ? 1 : 0));
   if (data.run !== undefined) GENERATORS.forEach((g) => (s.run[g] = list(data.run).includes(g) ? 1 : 0));
   if (data.screens !== undefined) SCREENS.forEach((k) => (s.screens[k] = list(data.screens).includes(k) ? 1 : 0));
-  for (const k of ["sag", "sparks", "queue", "plan", "bank", "fence", "gate", "trip", "bench", "windows", "flicker", "needle", "selector", "pulse"]) {
+  for (const k of ["sag", "sparks", "queue", "plan", "bank", "fence", "gate", "trip", "bench", "windows", "flicker", "backup", "needle", "selector", "pulse"]) {
     s[k] = num(data[k === "pulse" ? "pulseAt" : k], s[k]);
   }
   return s;
@@ -192,6 +193,7 @@ const SHOTS = {
   regulator: shot(186, 15, 15, v(-5.7, 2.2, 4.9), 2.1, 2), // s07: the regulator kiosk, door open
   bank: shot(200, 30, 16, v(-11.3, 2.1, 2.9), 2.3, 2), // s08: the capacitor bank, its three steps across the frame
   forbid: shot(155, 38, 46, v(-8, 1.2, 6.5), 6.5, 3), // s09: the fence, the gate's hasp
+  modules: shot(188, 30, 8, v(-9.2, 1.6, 5.5), 1.4, 1), // s09 beat 2: over the fence into the relay cabinet, its extensions rack
   breakers: shot(180, 6, 3.9, v(-1.5, 1.72, 2.6), -0.5), // s10: the breakers on their rail
   bench: shot(162, 45, 9, v(0.3, 1.3, 5.5), -1.4), // s11: the test bench
   screen: deskShot(169.34, 3, 2.76, v(-0.6461, 1.637, -0.1885), 0.3), // s12: square on the desk's left screen, filling the frame left of the card
@@ -199,6 +201,7 @@ const SHOTS = {
   selector: deskShot(171.34, 45, 4.2, v(0.6, 1.05, 0.25), -0.59), // s14: the selector
   queue: shot(170, 16, 34, v(42, 5, 0), -6, 2), // s16: before the transformer
   blackout: shot(222, 30, 300, v(6, 4, -22), -30, 4), // s17: the whole grid, dark
+  standby: shot(148, 14, 29, v(69.4, 2.3, 6.8), -5.6, 2), // s17 beat 2: the far front house and its standby generator
   street: shot(220, 15, 38, v(62, 3, 4), -4, 2), // s18: the street, one wall meter in front
 };
 
@@ -240,6 +243,7 @@ export default defineScene({
       "data-trip": { check: unit, beat: true, doc: "0–1: the faulty breaker tripped, its wire drained" },
       "data-bench": { check: unit, beat: true, doc: "0–1: the test bench reading the pulse" },
       "data-windows": { check: within(0, LAYOUT.street.windows), beat: true, doc: `0–${LAYOUT.street.windows}: windows lit, in order (default all)` },
+      "data-backup": { check: unit, beat: true, doc: "0–1: the standby generator runs and its house's two windows light, whatever data-windows says (s17 beat 2)" },
       "data-flicker": { check: unit, beat: true, doc: "0–1: one window flickers" },
       "data-needle": { check: unit, beat: true, doc: "0–1: the wall meter's needle (what you feel)" },
       "data-selector": { check: within(0, 4), beat: true, doc: "0–4: human, assisted, executed, autonomous, never delegated" },

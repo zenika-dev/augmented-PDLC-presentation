@@ -1,12 +1,16 @@
 // The s12 demo on the control desk's left screen: the recorded session (src/demos/take-02.js) in a terminal
 // player, laid flat on the screen's face as an element of the scene's CSS3D layer, so it turns and scales with
-// the desk. It shows only while the scene's screens.term state is on (s12) and plays from the start each time the
-// stop's card (data-demo) comes on screen, pausing when it leaves. It never takes the keyboard: the keys stay
-// the deck's. Where WebAssembly is blocked (a sandboxed preview), the screen keeps its drawn terminal lines.
+// the desk. It shows only while the scene's screens.term state is on (s12). The stop's first beat shows the
+// recording's opening frame and plays nothing, while the room reads the card; each later beat plays one moment
+// (the card's item lit on that beat) from its start and pauses at its end, so going back replays the moment before.
+// The player's control bar pauses and scrubs by pointer; it never takes the keyboard: the keys stay the deck's.
+// Where WebAssembly is blocked (a sandboxed preview), the screen keeps its drawn terminal lines.
 import * as THREE from "three";
 import { CSS3DObject } from "three/addons/renderers/CSS3DRenderer.js";
-// Each recording and the played time it stops at (after it, Copilot exits and the terminal redraws)
-const TAKES = { "take-02": { load: () => import("./demos/take-02.js"), until: 83.9 } };
+// Each recording, the played times (pauses capped at idleTimeLimit) where its moments start, and the time it
+// stops at (after it, Copilot exits and the terminal redraws). take-02: the skill and the plan; the hook refusing
+// .env; the hidden check failing and the fix; the reviewer agent. Beat n plays moment n
+const TAKES = { "take-02": { load: () => import("./demos/take-02.js"), moments: [0, 33.6, 39, 67.6], until: 82.8 } };
 const PX = 1000; // the element's width in CSS pixels; the object is scaled down to the screen's width
 
 const PROBE = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 4, 1, 2, 0, 11]);
@@ -54,11 +58,14 @@ export function demoScreen(parent, points) {
       const [{ create }, { default: take }] = await Promise.all([import("asciinema-player"), spec.load()]);
       // The player reads its colours (css/deck.css, theme "grid") once, when created: a theme switch rebuilds it
       // at the time it had reached, playing on if it was playing
+      const ends = [...spec.moments.slice(1), spec.until];
       const build = (startAt) => {
-        const opts = { fit: "both", controls: false, idleTimeLimit: 2, theme: "grid" };
+        const opts = { fit: "both", controls: true, idleTimeLimit: 2, theme: "grid", markers: spec.moments.slice(1) };
         player = create({ data: take }, el, startAt ? { ...opts, startAt } : { ...opts, poster: "npt:0:2" });
         el.querySelectorAll("[tabindex]").forEach((n) => n.setAttribute("tabindex", "-1"));
       };
+      // A click on the control bar must not leave the keys with the player
+      el.addEventListener("pointerup", () => el.contains(document.activeElement) && document.activeElement.blur());
       build(0);
       // The HUD writes the theme at every step, often unchanged: rebuild only on a real switch
       let theme = document.body.dataset.theme;
@@ -70,19 +77,30 @@ export function demoScreen(parent, points) {
         build(at);
         if (playing) player.play();
       }).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+      // The moment on screen: 0 while the card is off or on its first beat, else the lit item's beat
+      let moment = 0;
       const update = () => {
-        const now = card.classList.contains("is-on");
-        if (now === playing) return;
-        playing = now;
-        if (now) player.seek(0).then(() => player.play());
-        else player.pause();
+        const lit = card.classList.contains("is-on") && card.querySelector("[data-beat].is-now");
+        const now = lit ? Number(lit.dataset.beat) : 0;
+        if (now === moment) return;
+        moment = now;
+        playing = now > 0;
+        if (playing) player.seek(spec.moments[now - 1]).then(() => player.play());
+        else player.pause().then(() => player.seek(2)); // back to the opening frame, as the poster shows it
       };
-      // Stop on the session's last frame, before the terminal redraws
+      // Pause at the moment's end, when playback crosses it (a scrub past it plays on, to the session's end)
+      let last = 0;
       const hold = setInterval(() => {
-        if (playing && player.getCurrentTime() >= spec.until) player.pause();
-      }, 200);
+        const t = player.getCurrentTime();
+        const end = moment ? ends[moment - 1] : spec.until;
+        if ((playing && last < end && t >= end) || t >= spec.until) {
+          player.pause();
+          playing = false;
+        }
+        last = t;
+      }, 100);
       addEventListener("pagehide", () => clearInterval(hold));
-      new MutationObserver(update).observe(card, { attributes: true, attributeFilter: ["class"] });
+      new MutationObserver(update).observe(card, { attributes: true, subtree: true, attributeFilter: ["class"] });
       update();
     },
     () => {},

@@ -80,7 +80,7 @@
     <div class="card">
       <p class="card-num">06</p>
       <h2>One Ticket, One <em>Current</em></h2>
-      <p class="card-desc">The red pulse is one ordinary ticket. The substation's floor is the harness: everything around the agents that decides what ships. We build it in four moves: instruct, forbid, block, prove.</p>
+      <p class="card-desc">The red pulse is one ordinary ticket. A substation makes no power: it decides what reaches the street, at what voltage and under what load, and it cuts a faulty line. The harness, its floor, does the same for agent code. We build it in four moves: instruct, forbid, block, prove.</p>
     </div>
   </section>
 
@@ -90,7 +90,7 @@
     <div class="card">
       <p class="card-num">07</p>
       <h2><em>Instruct</em>: Write the Spec First</h2>
-      <p class="card-desc">The substation is your instructions. The spec is the setpoint the agent holds to, and product owners write its acceptance criteria. Before a change across several files, approve the agent's plan. For a one-line fix, skip the ceremony.</p>
+      <p class="card-desc">First, say what the street must receive. The regulator holds the voltage the houses need; the spec holds what the change must deliver, and product owners write its acceptance criteria. Then the how: before a change across several files, approve the agent's plan. For a one-line fix, skip the ceremony.</p>
     </div>
   </section>
 
@@ -106,10 +106,15 @@
   </section>
 
   <section id="s09" class="stop" data-section="build-the-grid" data-crumb="Forbid: Fence the Compound" data-answers="forbid" data-anchor="screen" data-side="right" data-shot="forbid" data-labels="fence, gate" data-energize="conductor" data-focus="fence, gate">
+    <div class="beat"></div>
+    <div class="beat" data-shot="modules" data-move="slow" data-labels="extensions, plugins" data-focus="relay" data-lead-at="extensions=0.14/0.62, plugins=0.4/0.7"></div>
     <div class="card">
       <p class="card-num">09</p>
       <h2><em>Forbid</em>: Fence the Compound</h2>
       <p class="card-desc">The fence is your sandbox; the padlocks on its gate, your permissions. A prompt asks; a sandbox enforces. Limit files, network and credentials.</p>
+      <div class="reveal" data-from="1"><div>
+        <p class="card-desc">Every extension, plugin or tool server you add works inside the fence with your agent's rights: treat it as part of your supply chain.</p>
+      </div></div>
     </div>
   </section>
 
@@ -130,10 +135,21 @@
   </section>
 
   <section id="s12" class="stop" data-section="build-the-grid" data-crumb="Watch the Breaker Trip" data-answers="instruct,forbid,block,prove" data-anchor="screen" data-side="right" data-shot="screen" data-hud="crumb" data-screens="term" data-energize="conductor" data-move="cut" data-focus="desk">
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
     <div class="card card-compact" data-demo="take-02">
       <p class="card-num">12</p>
       <h2><em>Watch</em> the Breaker Trip</h2>
-      <p class="card-desc">A recorded GitHub Copilot CLI session on a toy repository. The agent loads a skill and plans; a hook refuses the secrets file; a check it cannot read fails, so it fixes the code; a reviewer agent with its own context checks the change.</p>
+      <p class="card-desc">A recorded GitHub Copilot CLI session on a toy repository, step by step.</p>
+      <ol class="card-desc demo-steps beats">
+        <li data-beat="1">The agent loads a skill and plans.</li>
+        <li data-beat="2">A hook refuses the secrets file.</li>
+        <li data-beat="3">A check it cannot read fails; the agent fixes the code.</li>
+        <li data-beat="4">A reviewer agent with its own context checks the change.</li>
+      </ol>
     </div>
   </section>
 
@@ -146,19 +162,18 @@
   </section>
 
   <section id="s14" class="stop" data-section="build-the-grid" data-crumb="You Hold the Selector" data-answers="forbid,prove" data-anchor="screen" data-side="left" data-shot="selector" data-selector="3" data-screens="map" data-labels="selector" data-energize="conductor" data-focus="desk">
-    <div class="beat"></div><div class="beat" data-labels="selector, extensions, plugins" data-focus="selector, extensions" data-lead-at="extensions=0.66/0.7, plugins=0.84/0.84"></div>
     <div class="card">
       <p class="card-num">14</p>
       <h2>You Hold the <em>Selector</em></h2>
-      <p class="card-desc">The selector sets how much you delegate: human, assisted, executed, autonomous, never delegated. Turn it up when the evidence earns it, and back down when it does not. Every plugin, tool server or extension you add runs with your agent's rights: treat it as part of your supply chain.</p>
+      <p class="card-desc">The selector sets how much you delegate: human, assisted, executed, autonomous, never delegated. Turn it up when the evidence earns it, and back down when it does not.</p>
     </div>
   </section>
 
-  <section id="s15" class="stop" data-section="keep-the-lights-on" data-crumb="Every Metre Loses Heat" data-anchor="screen" data-side="left" data-shot="losses" data-sag="0.5" data-screens="map" data-labels="review, losses" data-energize="conductor" data-focus="line" data-lead-side="right">
+  <section id="s15" class="stop" data-section="keep-the-lights-on" data-crumb="Long Lines Lose Heat" data-anchor="screen" data-side="left" data-shot="losses" data-sag="0.5" data-screens="map" data-labels="review, losses" data-energize="conductor" data-focus="line" data-lead-side="right">
     <div class="card">
       <p class="card-num">15</p>
-      <h2>Every Metre Loses <em>Heat</em></h2>
-      <p class="card-desc">Every agent session burns tokens, as every metre of line loses heat. Long sessions, bloated context and the largest model on every task all add to the bill.</p>
+      <h2>Long Lines Lose <em>Heat</em></h2>
+      <p class="card-desc">Every agent session burns tokens, as every line loses heat along its length. Long sessions, bloated context and the largest model on every task all add to the bill.</p>
     </div>
   </section>
 
@@ -166,15 +181,20 @@
     <div class="card">
       <p class="card-num">16</p>
       <h2>Your Speed, Their <em>Queue</em></h2>
-      <p class="card-desc">When agents produce faster than people review, pull requests queue for review. Keep them small enough to review in one sitting. Managers, review time is capacity: plan it and protect it.</p>
+      <p class="card-desc">When agents produce faster than people review, pull requests queue for review. Keep them small enough to review in one sitting, and let checks and a reviewer agent take the first pass. Managers, human review time is capacity: plan it and protect it.</p>
     </div>
   </section>
 
   <section id="s17" class="stop" data-section="keep-the-lights-on" data-crumb="When Nobody Knows the Wiring" data-source="(Im)Paired Programming 2026" data-anchor="screen" data-side="left" data-shot="blackout" data-windows="0" data-labels="street, desk" data-move="cut">
+    <div class="beat"></div>
+    <div class="beat" data-shot="standby" data-move="slow" data-backup="1" data-energize="backup" data-labels="standby"></div>
     <div class="card">
       <p class="card-num">17</p>
       <h2>When Nobody Knows the <em>Wiring</em></h2>
-      <p class="card-desc">In a study of 54 students, a coding agent helped them finish the first task and harmed their understanding of the code. A blackout is understanding debt: read what you submit, and be able to repair it without the agent.</p>
+      <p class="card-desc">In a study of 54 students, a coding agent helped them finish the first task and harmed their understanding of the code. Read what you submit: the understanding you skip is debt.</p>
+      <div class="reveal" data-from="1"><div>
+        <p class="card-desc">When the supply fails, a hospital starts its standby generator; it does not go back to candles. Plan your backup supply: a second model provider, or a model you host.</p>
+      </div></div>
     </div>
   </section>
 

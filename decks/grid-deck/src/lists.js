@@ -49,4 +49,5 @@ export const NAMES = [
   { id: "meter", text: "Delivered work" },
   { id: "street", text: "Users" },
   { id: "windows", text: "Work reaching users" },
+  { id: "standby", text: "Backup model" },
 ];

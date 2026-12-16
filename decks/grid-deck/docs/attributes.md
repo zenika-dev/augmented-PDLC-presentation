@@ -17,6 +17,7 @@ What the scene adds to stops and beats, on top of the core's (`framework/docs/co
 | `data-trip` | yes | 0–1: the faulty breaker tripped, its wire drained |
 | `data-bench` | yes | 0–1: the test bench reading the pulse |
 | `data-windows` | yes | 0–12: windows lit, in order (default all) |
+| `data-backup` | yes | 0–1: the standby generator runs and its house's two windows light, whatever data-windows says (s17 beat 2) |
 | `data-flicker` | yes | 0–1: one window flickers |
 | `data-needle` | yes | 0–1: the wall meter's needle (what you feel) |
 | `data-selector` | yes | 0–4: human, assisted, executed, autonomous, never delegated |
@@ -24,6 +25,6 @@ What the scene adds to stops and beats, on top of the core's (`framework/docs/co
 | `data-demo` |  | on a card: the recording its stop plays on the desk's left screen (src/demo.js) |
 | `data-screens` | yes | desk screens on: term (the replay), map (the grid map) |
 
-Shots (`data-shot`): `wide`, `meter`, `generators`, `line`, `losses`, `spark`, `ride`, `harness`, `substation`, `regulator`, `bank`, `forbid`, `breakers`, `bench`, `screen`, `desk`, `selector`, `queue`, `blackout`, `street`.
+Shots (`data-shot`): `wide`, `meter`, `generators`, `line`, `losses`, `spark`, `ride`, `harness`, `substation`, `regulator`, `bank`, `forbid`, `modules`, `breakers`, `bench`, `screen`, `desk`, `selector`, `queue`, `blackout`, `standby`, `street`.
 
 <!-- /generated -->
